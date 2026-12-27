@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forbidden Realms v0.1.0 — Forsaken Province</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07060a;color:#e8e0cf;font-family:Georgia,serif;overflow:hidden}
+#wrap{width:min(1100px,100vw);margin:0 auto;padding:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:4px 0;font-size:26px;letter-spacing:2px;color:#d8b45a}button{background:#241a33;color:#f0e2bb;border:1px solid #8a6d2f;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover{background:#38265a}button:disabled{opacity:.4;cursor:not-allowed}
+.screen{display:none}.screen.on{display:block}
+.panel{background:linear-gradient(180deg,#171126,#0d0a16);border:1px solid #55406e;border-radius:14px;padding:22px;min-height:560px;box-shadow:0 0 40px #000}
+#introText{font-size:23px;line-height:1.65;max-width:850px;margin:50px auto;min-height:300px;text-align:center}
+.bar{height:14px;background:#221a30;border:1px solid #6b5320;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#7b2d8b,#d8b45a);width:0}
+.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{border:2px solid #44365c;border-radius:12px;padding:14px;background:#120e1e;cursor:pointer}.card.sel{border-color:#ffd75e;box-shadow:0 0 14px #8a6d2f}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff3;display:inline-block;margin:4px;cursor:pointer}.swatch.sel{outline:3px solid #fff}
+.portal{font-size:18px}.locked{opacity:.45}
+canvas{display:block;width:100%;background:#111;border:2px solid #55406e;border-radius:10px}
+#hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0;font-family:system-ui}
+.meter{width:170px}.meter .bar{height:12px}
+#feed{min-height:24px;color:#ffd75e;font-family:system-ui}
+#debug{display:none;background:#0a0f14;border:1px solid #2e7d6b;border-radius:10px;padding:12px;font-family:system-ui;margin-top:8px}
+#debug.on{display:block}label{display:block;margin:7px 0}input[type=range]{width:220px}
+small{color:#b9a9c9}.keys{font-family:system-ui;color:#cdbfe0}
+</style></head><body><div id="wrap">
+<header><h1>FORBIDDEN REALMS</h1><div><span id="ver">v0.1.0</span> <button id="shareLog">Share Log</button> <button id="dbgBtn">Debug</button></div></header>
+
+<section id="intro" class="screen on"><div class="panel"><div id="introText"></div>
+<div class="bar"><i id="loadBar"></i></div><p class="center" id="loadMsg">Loading the eight realms…</p>
+<p class="center"><button id="toMenu" disabled>Enter</button></p></div></section>
+
+<section id="menu" class="screen"><div class="panel center"><h2 style="font-size:42px;color:#d8b45a">Forbidden Realms</h2>
+<p>Eight seals. Eight bargains. One devil holding every contract.</p>
+<p><button id="playBtn" style="font-size:22px">▶ Play — Forsaken Province</button></p>
+<p><button id="heroBtn">Choose Hero</button> <button id="howBtn">How to Play</button></p>
+<div id="how" style="display:none;text-align:left;max-width:700px;margin:auto"><p class="keys">
+Move: WASD / Arrow keys &nbsp; Attack: J or Left Click &nbsp; Turbo: K or Space (when gauge has charge)<br>
+Use Potion: E or F &nbsp; Interact/Door: walk into it with a key &nbsp; Debug: ` key<br>
+Destroy every bone generator to stop the skeletons. Find keys, open doors, reach the Bone King, break his bargain, take the seal shard.</p></div>
+<p><small>Vertical slice v0.1.0 · Original designs · Forsaken Province first</small></p></div></section>
+
+<section id="heroes" class="screen"><div class="panel"><h2>Choose Your Hero</h2>
+<p>Duplicate classes are allowed in co-op — color tells you apart. Callouts use color + class: “Green Jester needs help.”</p>
+<div id="heroGrid" class="grid"></div><h3>Team Color (7)</h3><div id="colors"></div>
+<p id="heroInfo"></p><p><button id="confirmHero">Confirm Hero</button> <button data-go="menu">Back</button></p></div></section>
+
+<section id="hub" class="screen"><div class="panel"><h2>Hub Tower</h2>
+<p id="hubInfo"></p><div id="portals" class="grid"></div>
+<p><button data-go="menu">Main Menu</button> <button data-go="heroes">Change Hero</button></p></div></section>
+
+<section id="game" class="screen">
+<div id="hud"></div><div id="feed"></div>
+<canvas id="cv" width="1040" height="600"></canvas>
+<p class="keys">WASD/Arrows move · J/Click attack · K/Space turbo · E/F potion · ` debug</p></section>
+
+<section id="victory" class="screen"><div class="panel center"><h2 style="color:#ffd75e;font-size:38px">Bargain Broken</h2>
+<p id="victoryText"></p><p style="font-size:60px">◆</p><p>Seal Shard recovered: <b>1 / 8</b></p>
+<button id="returnHub">Return to Hub Tower</button></div></section>
+
+<div id="debug"><b>Debug — Forbidden Realms v0.1.0</b>
+<label>Player speed <span id="vSpeed"></span><input id="dSpeed" type="range" min="0.5" max="2.5" step="0.1"></label>
+<label>Player damage <span id="vDamage"></span><input id="dDamage" type="range" min="0.5" max="4" step="0.25"></label>
+<label>Spawn rate <span id="vSpawn"></span><input id="dSpawn" type="range" min="0.25" max="3" step="0.25"></label>
+<label><input id="dGod" type="checkbox"> God mode</label>
+<button id="dReset">Reset Defaults</button> <span id="dbgState"></span>
+<pre id="logView" style="max-height:130px;overflow:auto;white-space:pre-wrap"></pre></div>
+</div>
+<script>
+"use strict";
+const VERSION="0.1.0";
+const INTRO="In an age before memory, the eight realms were one kingdom, bound by eight seals. Diablo could not break them from without, so he whispered bargains within. To Ares he gave endless war, to the Bone King a kingdom that never falls, to the others a pass uncrossed, a sky unclaimed, a forest uncut, prey without end, an ice throne that never melts, dreams that never end. Each guardian took the gift and shattered its seal from within, and the world twisted around their greed. Now the last free fighters of those realms are dragged through the final portal, not chosen, just left. Their secret kin who refused the deals stand with them. Break the guardians, gather the shards, strike down Ares at the gate and free the Warlock from his breastplate, then face Diablo himself, and shatter every contract at once. No one has dared until now.";
+const COLORS=[["Red","#e33"],["Blue","#36f"],["Green","#2c4"],["Yellow","#fd2"],["Purple","#a4f"],["Orange","#f80"],["White","#f2f2f2"]];
+const HEROES=[
+{name:"Dwarf",icon:"⛏",str:10,spd:4,arm:10,mag:3,desc:"Strength specialist. Potions turn junk to silver/gold at high level."},
+{name:"Jester",icon:"♞",str:5,spd:10,arm:4,mag:6,desc:"Speed specialist. Potions reveal secret walls at high level."},
+{name:"Wizard",icon:"✦",str:3,spd:6,arm:3,mag:10,desc:"Ranged magic. Potions cleanse poisoned food at high level."},
+{name:"Sorceress",icon:"☾",str:3,spd:6,arm:3,mag:10,desc:"Ranged magic, partner of Medusa."},
+{name:"Warrior",icon:"⚔",str:9,spd:5,arm:7,mag:2,desc:"Strength specialist, partner of Minotaur."},
+{name:"Valkyrie",icon:"🪽",str:6,spd:6,arm:9,mag:5,desc:"Armor specialist, partner of Falconess."},
+{name:"Archer",icon:"➶",str:5,spd:9,arm:4,mag:4,desc:"Speed specialist, partner of Tigress."},
+{name:"Knight",icon:"♜",str:7,spd:4,arm:10,mag:3,desc:"Armor specialist, partner of Unicorn."},
+{name:"Warlock",icon:"🔒",str:7,spd:4,arm:10,mag:7,desc:"LOCKED — beat Fallen Angel Ares to free him.",locked:true}];
+const REALMS=[["Forsaken Province","Bone King"],["Mountain Kingdom","Frost Giant"],["Castle Stronghold","Armored Warlord"],["Sky Dominion","Vermilion-Eyes Obsidian Dragon"],["Forest Realm","Violet-Heart Blackwood Oak"],["Desert Lands","Spider Queen"],["Ice Domain","Lich King"],["Dream World","Vesperine, the Weaver"]];
+let heroIdx=1,colorIdx=2,cleared=false,shards=0;
+const DEFAULTS={speed:1,damage:1,spawn:1,god:false};let dbg={...DEFAULTS};
+let LOG=[];function log(m){const s=new Date().toISOString()+" "+m;LOG.push(s);const el=document.getElementById("logView");if(el)el.textContent=LOG.slice(-40).join("\n");console.log("[FR]",m)}
+log("Forbidden Realms v"+VERSION+" boot; Forsaken Province vertical slice");
+function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id===id));log("screen "+id)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+/* Intro: forced monologue while loading */
+(function(){let i=0;const t=document.getElementById("introText"),bar=document.getElementById("loadBar");
+const iv=setInterval(()=>{i=Math.min(INTRO.length,i+4);t.textContent=INTRO.slice(0,i);
+bar.style.width=Math.round(i/INTRO.length*100)+"%";
+if(i>=INTRO.length){clearInterval(iv);document.getElementById("loadMsg").textContent="Loaded. No one has dared until now.";
+document.getElementById("toMenu").disabled=false;log("intro monologue complete, load 100%")}},28);})();
+document.getElementById("toMenu").onclick=()=>show("menu");
+document.getElementById("howBtn").onclick=()=>{const h=document.getElementById("how");h.style.display=h.style.display==="none"?"block":"none"};
+document.getElementById("heroBtn").onclick=()=>show("heroes");
+document.getElementById("playBtn").onclick=()=>{renderHub();show("hub")};
+/* Hero select */
+function renderHeroes(){const g=document.getElementById("heroGrid");g.innerHTML="";
+HEROES.forEach((h,i)=>{const d=document.createElement("div");d.className="card"+(i===heroIdx?" sel":"")+(h.locked?" locked":"");
+d.innerHTML=`<div style="font-size:34px">${h.icon}</div><b>${h.name}</b><br><small>STR ${h.str} SPD ${h.spd} ARM ${h.arm} MAG ${h.mag}<br>${h.desc}</small>`;
+d.onclick=()=>{if(h.locked){feed(h.name+" is locked — beat Ares first");return}heroIdx=i;renderHeroes()};g.appendChild(d)});
+const c=document.getElementById("colors");c.innerHTML="";
+COLORS.forEach((col,i)=>{const s=document.createElement("span");s.className="swatch"+(i===colorIdx?" sel":"");s.style.background=col[1];s.title=col[0];
+s.onclick=()=>{colorIdx=i;renderHeroes()};c.appendChild(s)});
+document.getElementById("heroInfo").textContent=`Selected: ${COLORS[colorIdx][0]} ${HEROES[heroIdx].name} — HUD callout: “${COLORS[colorIdx][0]} ${HEROES[heroIdx].name} needs help.”`;}
+renderHeroes();
+document.getElementById("confirmHero").onclick=()=>{log("hero "+COLORS[colorIdx][0]+" "+HEROES[heroIdx].name);renderHub();show("hub")};
+/* Hub */
+function renderHub(){document.getElementById("hubInfo").textContent=
+`${COLORS[colorIdx][0]} ${HEROES[heroIdx].name} · Seal shards ${shards}/8 · Forsaken Province ${cleared?"CLEARED ◆":"unlocked"}`;
+const p=document.getElementById("portals");p.innerHTML="";
+REALMS.forEach((r,i)=>{const d=document.createElement("div");d.className="card portal"+(i?" locked":"");
+d.innerHTML=`<b>${i+1}. ${r[0]}</b><br><small>Guardian: ${r[1]}<br>${i===0?(cleared?"Cleared — replay":"▶ Enter portal"):"🔒 Locked in v0.1.0"}</small>`;
+if(i===0)d.onclick=startLevel;p.appendChild(d)});}
+/* Debug + log */
+function syncDebug(){dSpeed.value=dbg.speed;dDamage.value=dbg.damage;dSpawn.value=dbg.spawn;dGod.checked=dbg.god;
+vSpeed.textContent=dbg.speed+"×";vDamage.textContent=dbg.damage+"×";vSpawn.textContent=dbg.spawn+"×";
+dbgState.textContent="state "+JSON.stringify(dbg)}
+const dSpeed=document.getElementById("dSpeed"),dDamage=document.getElementById("dDamage"),dSpawn=document.getElementById("dSpawn"),dGod=document.getElementById("dGod");
+const vSpeed=document.getElementById("vSpeed"),vDamage=document.getElementById("vDamage"),vSpawn=document.getElementById("vSpawn"),dbgState=document.getElementById("dbgState");
+[dSpeed,dDamage,dSpawn].forEach(el=>el.oninput=()=>{dbg.speed=+dSpeed.value;dbg.damage=+dDamage.value;dbg.spawn=+dSpawn.value;syncDebug()});
+dGod.onchange=()=>{dbg.god=dGod.checked;syncDebug();log("god mode "+dbg.god)};
+document.getElementById("dReset").onclick=()=>{dbg={...DEFAULTS};syncDebug();log("debug reset to defaults")};
+document.getElementById("dbgBtn").onclick=()=>document.getElementById("debug").classList.toggle("on");
+syncDebug();
+document.getElementById("shareLog").onclick=async()=>{log("share log; debug="+JSON.stringify(dbg)+" hero="+COLORS[colorIdx][0]+" "+HEROES[heroIdx].name+" shards="+shards);
+const text="Forbidden Realms v"+VERSION+" log\n"+LOG.join("\n");
+try{if(navigator.share){await navigator.share({title:"Forbidden Realms log",text});return}}catch(e){}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+a.download="forbidden-realms-v"+VERSION+"-log.txt";a.click();log("log downloaded (share fallback)")};
+/* Game */
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const TILE=40,COLS=26,ROWS=15;
+let keys={},running=false,last=0,calloutTimer=0;
+let P,enemies,gens,items,doors,projectiles,boss,stats;
+function feed(m){document.getElementById("feed").textContent=m;log("callout: "+m)}
+function callName(){return COLORS[colorIdx][0]+" "+HEROES[heroIdx].name}
+// Map: # wall, . floor. Boss arena top rows, doors as objects.
+const MAP=[
+"##########################",
+"#........................#",
+"#........................#",
+"#........................#",
+"############..############",
+"#........................#",
+"#....##..........##......#",
+"#....##..........##......#",
+"#........................#",
+"#......##........##......#",
+"#......##........##......#",
+"#........................#",
+"#........................#",
+"#........................#",
+"##########################"];
+function solid(x,y){const c=Math.floor(x/TILE),r=Math.floor(y/TILE);
+if(r<0||r>=ROWS||c<0||c>=COLS)return true;if(MAP[r][c]==="#")return true;
+return doors.some(d=>!d.open&&Math.abs(x-d.x)<26&&Math.abs(y-d.y)<26)}
+function move(e,dx,dy){if(!solid(e.x+dx,e.y))e.x+=dx;if(!solid(e.x,e.y+dy))e.y+=dy}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function startLevel(){const h=HEROES[heroIdx];
+P={x:520,y:540,r:16,hp:100+h.arm*8,maxhp:100+h.arm*8,face:1,atkCd:0,turbo:50,keys:0,potions:1,treasure:0,level:1,xp:0};
+enemies=[];projectiles=[];boss=null;stats={kills:0,gens:0};
+gens=[{x:150,y:470,hp:90,max:90,t:0},{x:890,y:470,hp:90,max:90,t:0},{x:520,y:300,hp:120,max:120,t:0}];
+doors=[{x:520,y:180,open:false,name:"Boss Gate"},{x:180,y:300,open:false,name:"Treasure Door"}];
+items=[
+{x:120,y:540,type:"key",icon:"🗝"},{x:920,y:540,type:"key",icon:"🗝"},
+{x:520,y:500,type:"potion",icon:"🧪"},{x:300,y:250,type:"potion",icon:"🧪"},
+{x:760,y:250,type:"food",icon:"🍗"},{x:240,y:420,type:"food",icon:"🍎"},
+{x:180,y:250,type:"treasure",icon:"💰"},{x:860,y:420,type:"treasure",icon:"💎"},
+{x:520,y:420,type:"treasure",icon:"💰"}];
+show("game");running=true;last=performance.now();
+feed(callName()+" entered Forsaken Province. Destroy the bone generators!");
+log("level start Forsaken Province");requestAnimationFrame(loop)}
+function spawnSkeleton(g){enemies.push({x:g.x+(Math.random()*50-25),y:g.y+34,r:14,hp:g.hp<50?22:38,spd:55+Math.random()*35,dmg:8,hitCd:0})}
+function damagePlayer(n){if(dbg.god||P.hp<=0)return;P.hp-=Math.max(1,n-HEROES[heroIdx].arm*0.4);
+if(P.hp<P.maxhp*0.3&&calloutTimer<=0){feed(callName()+" needs help!");calloutTimer=5}
+if(P.hp<=0){feed(callName()+" has fallen! Respawning at the gate…");log("player death/respawn");
+P.hp=P.maxhp;P.x=520;P.y=540;P.treasure=Math.max(0,P.treasure-50)}}
+function attack(turbo){if(P.atkCd>0)return;const h=HEROES[heroIdx];
+if(turbo){if(P.turbo<25){feed(callName()+" — turbo not ready");return}P.turbo-=25;P.atkCd=0.45;
+projectiles.push({x:P.x,y:P.y,vx:P.face*520,vy:0,r:12,dmg:(18+h.str*3)*dbg.damage,pierce:true,color:COLORS[colorIdx][1]});
+feed(callName()+" used a turbo attack!");return}
+P.atkCd=0.28;const dmg=(10+h.str*2.2)*dbg.damage;
+let hit=false;enemies.forEach(e=>{if(dist(P,e)<58){e.hp-=dmg;hit=true}});
+gens.forEach(g=>{if(g.hp>0&&dist(P,g)<64){g.hp-=dmg;hit=true;if(g.hp<=0){stats.gens++;feed("Generator destroyed! "+stats.gens+"/3 — the flow weakens.");log("generator destroyed "+stats.gens)}}});
+if(boss&&dist(P,boss)<95){boss.hp-=dmg;hit=true}
+if(!hit)projectiles.push({x:P.x,y:P.y,vx:P.face*430,vy:0,r:7,dmg,pierce:false,color:COLORS[colorIdx][1]})}
+function usePotion(){if(P.potions<=0){feed(callName()+" has no potions!");return}P.potions--;
+const rad=90+HEROES[heroIdx].mag*14,dmg=(35+HEROES[heroIdx].mag*6)*dbg.damage;
+enemies.forEach(e=>{if(dist(P,e)<rad)e.hp-=dmg});if(boss&&dist(P,boss)<rad+40)boss.hp-=dmg;
+feed(callName()+" used a potion!")}
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;
+if(e.key==="`")document.getElementById("debug").classList.toggle("on");
+if([" ","arrowup","arrowdown"].includes(e.key.toLowerCase()))e.preventDefault()});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+cv.addEventListener("mousedown",()=>{if(running)attack(false)});
+function update(dt){const h=HEROES[heroIdx];calloutTimer-=dt;P.atkCd-=dt;P.turbo=Math.min(100,P.turbo+dt*7);
+let dx=0,dy=0;if(keys.a||keys.arrowleft)dx-=1;if(keys.d||keys.arrowright)dx+=1;
+if(keys.w||keys.arrowup)dy-=1;if(keys.s||keys.arrowdown)dy+=1;
+const len=Math.hypot(dx,dy)||1,sp=(105+h.spd*13)*dbg.speed;
+if(dx)P.face=dx>0?1:-1;move(P,dx/len*sp*dt,dy/len*sp*dt);
+if(keys.j)attack(false);if(keys.k||keys[" "])attack(true);
+if(keys.e||keys.f){usePotion();keys.e=keys.f=false}
+// generators
+gens.forEach(g=>{if(g.hp<=0)return;g.t-=dt;
+if(g.t<=0&&enemies.length<26){spawnSkeleton(g);g.t=(g.hp<g.max/2?3.4:2.2)/dbg.spawn}});
+// enemies
+enemies.forEach(e=>{e.hitCd-=dt;const d=dist(e,P)||1;
+move(e,(P.x-e.x)/d*e.spd*dt,(P.y-e.y)/d*e.spd*dt);
+if(d<32&&e.hitCd<=0){damagePlayer(e.dmg);e.hitCd=0.8}});
+enemies=enemies.filter(e=>{if(e.hp>0)return true;stats.kills++;P.xp+=10;P.treasure+=5;
+if(P.xp>=100){P.xp-=100;P.level++;P.maxhp+=12;P.hp=P.maxhp;feed(callName()+" reached level "+P.level+"!")}return false});
+// projectiles
+projectiles.forEach(pr=>{pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;
+enemies.forEach(e=>{if(dist(pr,e)<pr.r+e.r){e.hp-=pr.dmg;if(!pr.pierce)pr.dead=true}});
+gens.forEach(g=>{if(g.hp>0&&dist(pr,g)<pr.r+26){g.hp-=pr.dmg;if(g.hp<=0){stats.gens++;feed("Generator destroyed! "+stats.gens+"/3")}if(!pr.pierce)pr.dead=true}});
+if(boss&&dist(pr,boss)<pr.r+46){boss.hp-=pr.dmg;if(!pr.pierce)pr.dead=true}
+if(solid(pr.x,pr.y))pr.dead=true});
+projectiles=projectiles.filter(p=>!p.dead);
+// items
+items=items.filter(it=>{if(dist(P,it)>30)return true;
+if(it.type==="key"){P.keys++;feed(callName()+" found a key! ("+P.keys+")")}
+if(it.type==="potion"){P.potions++;feed(callName()+" picked up a potion")}
+if(it.type==="food"){P.hp=Math.min(P.maxhp,P.hp+45);feed(callName()+" ate food (+45 health)")}
+if(it.type==="treasure"){P.treasure+=100;feed(callName()+" found treasure (+100)")}
+log("pickup "+it.type);return false});
+// doors
+doors.forEach(d=>{if(!d.open&&dist(P,d)<46){if(P.keys>0){P.keys--;d.open=true;feed(callName()+" opened the "+d.name+"!");
+log("door opened "+d.name);if(d.name==="Boss Gate"&&!boss)spawnBoss()}
+else if(calloutTimer<=0){feed(d.name+" is locked — find a key!");calloutTimer=3}}});
+// boss
+if(boss){boss.t-=dt;boss.slamT-=dt;const d=dist(boss,P)||1;
+if(d>120)move(boss,(P.x-boss.x)/d*42*dt,(P.y-boss.y)/d*42*dt);
+if(boss.t<=0){boss.t=4;for(let i=0;i<3;i++)enemies.push({x:boss.x+(Math.random()*160-80),y:boss.y+70,r:14,hp:30,spd:70,dmg:9,hitCd:0});
+feed("Bone King: “My kingdom never falls!”")}
+if(boss.slamT<=0){boss.slamT=3.2;boss.slam={x:P.x,y:P.y,t:0.8}}
+if(boss.slam){boss.slam.t-=dt;if(boss.slam.t<=0){if(Math.hypot(P.x-boss.slam.x,P.y-boss.slam.y)<85)damagePlayer(26);boss.slam=null}}
+if(boss.hp<=0){boss=null;cleared=true;shards=Math.max(shards,1);running=false;
+document.getElementById("victoryText").textContent=callName()+" shattered the Bone King's bargain. Kills "+stats.kills+" · Treasure "+P.treasure+" · Level "+P.level;
+log("Bone King defeated; seal shard 1/8");show("victory");return}}
+draw();hud()}
+function spawnBoss(){boss={x:520,y:90,r:46,hp:650,max:650,t:2,slamT:3,slam:null};
+feed("☠ THE BONE KING ☠ — break his bargain!");log("boss spawned Bone King")}
+document.getElementById("returnHub").onclick=()=>{renderHub();show("hub")};
+function hud(){document.getElementById("hud").innerHTML=
+`<b style="color:${COLORS[colorIdx][1]}">● ${callName()}</b> Lv ${P.level}
+<span class="meter">Health <span class="bar"><i style="width:${Math.max(0,P.hp/P.maxhp*100)}%;background:#c33"></i></span></span>
+<span class="meter">Turbo <span class="bar"><i style="width:${P.turbo}%;background:#fd2"></i></span></span>
+<span>🗝 ${P.keys}</span><span>🧪 ${P.potions}</span><span>💰 ${P.treasure}</span>
+<span>Generators ${stats.gens}/3</span><span>☠ ${stats.kills}</span><span>◆ ${shards}/8</span>`}
+function draw(){ctx.clearRect(0,0,1040,600);
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){ctx.fillStyle=MAP[r][c]==="#"?"#2b2138":((r+c)%2?"#181222":"#1d162b");
+ctx.fillRect(c*TILE,r*TILE,TILE,TILE);if(MAP[r][c]==="#"){ctx.strokeStyle="#4a3866";ctx.strokeRect(c*TILE+2,r*TILE+2,TILE-4,TILE-4)}}
+ctx.font="24px serif";ctx.textAlign="center";
+items.forEach(it=>ctx.fillText(it.icon,it.x,it.y+8));
+doors.forEach(d=>{if(d.open)return;ctx.fillStyle="#5a3d16";ctx.fillRect(d.x-24,d.y-20,48,40);
+ctx.fillStyle="#ffd75e";ctx.fillText("🔒",d.x,d.y+8)});
+gens.forEach(g=>{if(g.hp<=0){ctx.fillText("🦴",g.x,g.y);return}
+ctx.fillStyle="#3a2b4d";ctx.beginPath();ctx.arc(g.x,g.y,27,0,7);ctx.fill();
+ctx.strokeStyle="#9f6";ctx.stroke();ctx.fillText("☠",g.x,g.y+8);
+ctx.fillStyle="#000";ctx.fillRect(g.x-27,g.y-38,54,7);ctx.fillStyle="#9f6";ctx.fillRect(g.x-27,g.y-38,54*g.hp/g.max,7)});
+enemies.forEach(e=>{ctx.fillStyle="#ddd6c2";ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fill();
+ctx.fillStyle="#111";ctx.fillText("💀",e.x,e.y+7)});
+projectiles.forEach(pr=>{ctx.fillStyle=pr.color;ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r,0,7);ctx.fill()});
+if(boss){if(boss.slam){ctx.strokeStyle="#f33";ctx.lineWidth=3;ctx.beginPath();ctx.arc(boss.slam.x,boss.slam.y,85,0,7);ctx.stroke()}
+ctx.fillStyle="#e8dfc8";ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r,0,7);ctx.fill();
+ctx.font="54px serif";ctx.fillText("👑",boss.x,boss.y-28);ctx.fillText("💀",boss.x,boss.y+24);
+ctx.font="bold 18px system-ui";ctx.fillStyle="#ffd75e";ctx.fillText("BONE KING",boss.x,28);
+ctx.fillStyle="#000";ctx.fillRect(320,36,400,14);ctx.fillStyle="#c33";ctx.fillRect(320,36,400*Math.max(0,boss.hp/boss.max),14)}
+// player
+ctx.fillStyle=COLORS[colorIdx][1];ctx.beginPath();ctx.arc(P.x,P.y,P.r+4,0,7);ctx.fill();
+ctx.fillStyle="#171126";ctx.beginPath();ctx.arc(P.x,P.y,P.r,0,7);ctx.fill();
+ctx.font="24px serif";ctx.fillStyle="#fff";ctx.fillText(HEROES[heroIdx].icon,P.x,P.y+8);
+ctx.font="bold 13px system-ui";ctx.fillStyle=COLORS[colorIdx][1];ctx.fillText(callName(),P.x,P.y-24)}
+function loop(t){if(!running)return;const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);
+if(running)requestAnimationFrame(loop)}
+log("ready");
+</script></body></html>
