@@ -1,0 +1,107 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/HUD.h"
+#include "Components/StaticMeshComponent.h"
+#include "FRGame.generated.h"
+
+// Forbidden Realms v0.3.3 - first UNREAL build (browser builds were prototype only)
+// Vision: Alexander "Legendary Godking" Lerbakken. Build: Clifford.
+// Original world/characters. Pure C++ procedural world in Entry map.
+
+UCLASS()
+class AFRHero : public ACharacter
+{
+	GENERATED_BODY()
+public:
+	AFRHero();
+	UPROPERTY() class UCameraComponent* Camera;
+	UPROPERTY() class USpringArmComponent* Arm;
+	UPROPERTY() TArray<UStaticMeshComponent*> Parts;
+	void BuildBody(int32 TeamColorIdx);
+};
+
+struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; };
+struct FRGen { AActor* Actor=nullptr; FVector Pos; float HP=120; float MaxHP=120; float Timer=2; bool bAlive=true; };
+struct FRPickup { AActor* Actor=nullptr; FVector Pos; FString Type; bool bTaken=false; float Bob=0; };
+struct FRProj { AActor* Actor=nullptr; FVector Vel; float Life=0; float Dmg=20; bool bPierce=false; };
+struct FREffect { AActor* Actor=nullptr; float Life=0; float MaxLife=0.5f; float Grow=600; };
+
+UCLASS()
+class AFRGameMode : public AGameModeBase
+{
+	GENERATED_BODY()
+public:
+	AFRGameMode();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+
+	bool bInHub = true;
+	bool bDebug = false;
+	bool bGod = false;
+	bool bTestMode = false;
+	float TestTimer = 0; int32 TestStep = 0;
+	float TimeNow = 0;
+	// hero state
+	float HP = 100, MaxHP = 100, Turbo = 50, XP = 0;
+	int32 Level = 1, Keys = 0, Potions = 1, Gold = 0, TeamColor = 2; // green
+	float AtkCd = 0, HurtCd = 0;
+	bool bDead=false; float DeathTimer=0; int32 Deaths=0;
+	float AnimT=0, AtkAnimT=0;
+	bool bForsaken1Done = false;
+	FString EventText; float EventTimer = 0;
+	FString LogPath;
+	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
+
+	UPROPERTY() TArray<AActor*> WorldActors;
+	UPROPERTY() TArray<AActor*> FlickerLights;
+	TArray<FREnemy> Enemies;
+	TArray<FRGen> Gens;
+	TArray<FRPickup> Pickups;
+	TArray<FRProj> Projs;
+	TArray<FREffect> Effects;
+	UPROPERTY() AActor* ExitDoor = nullptr;
+	UPROPERTY() AActor* TreasureDoor = nullptr;
+	FVector ExitPos = FVector(1500,0,0);
+	bool bExitOpen = false;
+
+	void Log(const FString& Msg);
+	void SetEvent(const FString& S);
+	void ClearWorld();
+	void BuildHub();
+	void BuildLevel1();
+	void EnterLevel1();
+	void ReturnHub(bool bComplete);
+	AFRHero* Hero() const;
+	void Attack(bool bTurbo);
+	void DamageHero(float Dmg);
+	void UsePotion();
+	void DamageEnemy(int32 Idx, float Dmg);
+	void Shot(const FString& Name);
+	void TickTest(float Dt);
+};
+
+UCLASS()
+class AFRPlayerController : public APlayerController
+{
+	GENERATED_BODY()
+public:
+	virtual void BeginPlay() override;
+	virtual void PlayerTick(float Dt) override;
+	bool KeyDown(FKey K) const;
+	bool KeyPressed(FKey K);
+	TMap<FName,bool> PrevKeys;
+};
+
+UCLASS()
+class AFRHUD : public AHUD
+{
+	GENERATED_BODY()
+public:
+	virtual void DrawHUD() override;
+	void Text(const FString& S, float X, float Y, FColor C, float Scale=1.f);
+	void Panel(float X, float Y, float W, float H, FColor C);
+	void Bar(float X, float Y, float W, float H, float Frac, FColor Fill);
+};

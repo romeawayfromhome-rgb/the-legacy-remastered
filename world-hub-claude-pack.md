@@ -1,0 +1,2 @@
+# World Hub Claude pack Dec 26 2026
+Sealwright's Spire two floors, hearth, lift, forge/market/font/training, seal display, co-op ready-up, secrets, Blender blockout, NPC rigs. NOTE Claude invented Drowned Deep realm and reordered realms - NOT Alexander canon. Canon eight: Forsaken, Mountain, Castle, Sky, Forest, Desert, Ice, Dream, then Ares, Diablo. Pathways 5 levels then boss per Alexander Dec 26.

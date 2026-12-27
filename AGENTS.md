@@ -9,7 +9,9 @@ Modern Gauntlet Dark Legacy-style 4-player co-op dungeon crawler, remade for 202
 - **Unreal Engine** (5.8 on Randy Marsh) is the real build. Browser builds are prototypes/reference only.
 - **PS5 / 2026 quality bar.** Must not look PS2-era or amateur. Lumen, Virtual Shadow Maps, DX12, HDR glow, polished lighting/materials within RTX 2080 budgets.
 - Every build ships **log + debug section**: Share Log, log created at launcher open, live debug sliders/toggles, reset-to-default, values written to log on share. Bump version every update.
-- Private until verified working; public only on Alexander's word. "We don't provide shit code, we provide shit that works."
+- **Public / open source** (Alexander, Dec 27, 2026): repo is public so other AIs/people can read AGENTS.md and help. Not for money, no copyright misconstrual. "We don't provide shit code, we provide shit that works."
+- **9/10 acceptance gate** (Alexander, Dec 27, 2026): do not accept AI packs/assets below 9/10 — send back, redo, make it perfect, no mistakes. Script-only / unrendered packs are below gate until run and pictured.
+- **Elden Ring-level texture detail**, consistent across the board (Alexander, Dec 27, 2026). No balloon/cartoon/PS2-era assets. First Blender heroes scored 4.5/10 by Alexander (elements present, too cartoonish/balloon); v0.3.2 level scored 0/10 (no color differentiation), concept 1/10, death mechanic works. Can die on level 1, no tutorial — just not instant.
 
 ## Heroes and secret partners (canon)
 - Magic: **Wizard / Jackal**, **Sorceress / Medusa**
@@ -34,12 +36,19 @@ Modern Gauntlet Dark Legacy-style 4-player co-op dungeon crawler, remade for 202
 
 ## World Hub (canon)
 - Eight realm lanes, each **5 glowing level pads, then a boss arch/portal**.
-- **One finale lane only: 2 levels → Ares → 2 levels → Diablo.**
+- **Gated portals, sequential unlock** (Alexander, Dec 27, 2026): sealed/visible gates, players cannot wander into dead portals. First realm opens automatically; finishing a realm opens the next portal, and so on.
+- **13 hidden runes** hidden throughout the levels/worlds (Alexander, Dec 27, 2026). Collect all 13 to open the gate to Ares, then Diablo. Hub shows a **circle of the 13 runes on the entranceway to the Ares sector**.
+- **One finale lane only: 2 levels → Ares → 2 hell levels → Diablo.** Beating Ares unlocks secret character Warlock; the two post-Ares levels are hell.
 - Realms in order: Forsaken Province, Mountain Kingdom, Castle Stronghold, Sky Dominion, Forest Realm, Desert Lands, Ice Domain, Dream World, then finale lane.
 - Intro monologue plays forced during load into main menu (exact text in design-notes.md).
 
 ## Characters: skeleton-first
-Build every character/enemy/boss from a skeletal armature/rig, wrap/skin mesh around it, animate the skeleton, **ragdoll on death**. No static statues. Front/side/back turnaround profiles before modeling. Pictures for Alexander's 0–10 score before implementation; 9/10 is the usual usable bar.
+Build every character/enemy/boss from a skeletal armature/rig, wrap/skin mesh around it, animate the skeleton, **ragdoll on death**. No static statues. Front/side/back turnaround profiles before modeling. Pictures for Alexander's 0–10 score before implementation; **9/10 gate** (see above).
+- **Playable heroes share one standardized skeleton** (same bone names/structure, proportions scaled; Dwarf shorter/wider on same rig) so animations are shared — do not reanimate per character. See shared-skeleton-spec.md.
+- **Bosses get differential/individual skeletons**, animated individually (Spider Queen, Dream Weaver, Lich King differ from players/each other). **Ares and Diablo each have their very own individual rig.**
+- Enemy rig families: humanoid; dog/cat quadruped; horse/deer quadruped; winged/flying; spider/octoped; scorpion; snake; dragon.
+- Turnaround trick: remove shield, give dagger as hand/hold-point reference so body is not obscured.
+- Blender assets first, matching concept/turnaround photos, then into Unreal. Python-primitive balloon meshes are the known bottleneck — sculpt/detail + texture projection from turnarounds is the route to 9/10.
 
 ## Seven colors
 Every hero recolorable in **seven colors** (working list: red, blue, green, yellow, purple, orange, white) for duplicate-class readability. Color on trim, weapon glow, projectiles, marker, HUD. Callouts are color + class: "green Jester needs help", "blue Jester used a potion".
@@ -59,4 +68,4 @@ Eight realms were one kingdom bound by eight seals. Diablo could not break them 
 - Report honestly: claim only what was checked. Say "I don't know" over bluffing.
 
 ## Repo
-Private backup: `romeawayfromhome-rgb/the-legacy-remastered` (Clifford's GitHub). Verify private before every push. Do not make public without Alexander's explicit approval.
+**Public / open source:** https://github.com/romeawayfromhome-rgb/the-legacy-remastered (Clifford's GitHub, made public on Alexander's explicit approval Dec 27, 2026). Read AGENTS.md there first. Push via Randy Marsh `gh` (already logged in as romeawayfromhome-rgb) to avoid consent taps. Verify public after push.

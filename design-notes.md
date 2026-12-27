@@ -94,3 +94,18 @@ Plays as forced dialogue on intro screen while game loads into main menu, like l
 - Dec 26 23:08 PT: Alexander blanket approval next two days, all Horsemen help Blender/rendering/ideas, use as much as wanted.
 - First realm vertical slice: Forsaken Province (Alexander tap).
 - ALL characters skeleton-first, mesh wrapped/skinned, ragdoll physics on death, animate skeleton not every mesh move (Alexander Dec 26 23:08 PT).
+- World Hub pathways: each realm path shows 7 levels then boss fight (Alexander Dec 26 23:18 PT, Gauntlet structure). Hub references staged references/hub-ref-1.jpg, hub-ref-2.jpg, mood only, upgraded original.
+- Finale ONE lane: 2 levels, then Ares, then 2 levels, then Diablo (Alexander Dec 26 23:20 PT). Hub = 8 realm lanes (5 pads+boss) + 1 finale lane.
+- Alexander Dec 26 23:21 PT: Forbidden Realms is Dark Legacy feel remade 2026, original, no ripped assets/code/copyright, doing better. Hub finale lane approved as main hub level.
+- Why: sequel Dark Sorrows lost the magic chasing new gamer style, nobody wanted it (Alexander Dec 26 23:25 PT). Forbidden Realms keeps original magic.
+- Backup: private GitHub repo `romeawayfromhome-rgb/the-legacy-remastered` (Clifford's account; Alexander's own GitHub is Legendary Godking), created Dec 26 2026 at Alexander's direction, reference renders included. Keep backing up there; verify private before every push.
+- Swarm order Dec 26 2026: all Horsemen loaded with realm ideas — maps, secrets, Easter eggs for every realm; Alexander: burn whatever tokens it takes, keep everyone working.
+- World Hub liked Dec 26 2026: glowing-circle pathways to each boss door (realm lanes of level pads then boss; exact pad count per realm to confirm — Alexander was unsure 7 vs 5, reference structure is 4–5 levels then boss). Finale is ONE lane: 2 levels → Ares → 2 levels → Diablo. This is the main hub level.
+- Alexander has beaten Gauntlet Dark Legacy three times (Dec 26 2026) and offered Clifford a full day playing it on one of his computers to learn the feel; build to his hands-on knowledge, not screenshots alone.
+- Gemini note Dec 26 2026: only AI Alexander pays for; most tokens, but that night slow/unresponsive — he expects fastest/most responsive from the paid one.
+- CORRECTION Alexander Dec 26 23:33 PT: Forbidden Realms is UNREAL ENGINE, not browser game. Browser builds are prototype only. Real build on Randy Unreal.
+- Quality target PS5 game, not PS2/browser (Alexander Dec 26 23:34 PT).
+Runes hidden levels open gate Ares then Diablo
+Collect all 13 runes
+Hub circle 13 runes entrance Ares sector
+Hub gated portals sequential unlock, 13 runes -> Ares -> secret Warlock -> 2 hell levels -> Diablo
