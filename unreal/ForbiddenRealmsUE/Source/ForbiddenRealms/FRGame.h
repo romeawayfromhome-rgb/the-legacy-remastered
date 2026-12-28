@@ -52,9 +52,9 @@ public:
 	float AnimT=0, AtkAnimT=0;
 	FVector AimDir=FVector(1,0,0); // twin-stick aim, independent of movement
 	float TestAttackT=0; int32 TestAttacks=0; bool bTestPassLogged=false; FVector TestTwinStart=FVector::ZeroVector;
-	bool bForsaken1Done = false;
+	bool bForsaken1Done = false; bool bForsaken2Done = false; int32 CurrentLevel = 1; // v0.8.0 Forsaken L2
 	bool bMountain1Done = false; bool bCastle1Done = false; bool bSky1Done = false; bool bForest1Done = false; bool bDesert1Done = false; bool bIce1Done = false; bool bDream1Done = false; int32 CurrentRealm = 0; // 0 Forsaken, 1 Mountain, 2 Castle, 3 Sky, 4 Forest, 5 Desert, 6 Ice, 7 Dream (v0.7.9)
-	bool bMountainTestLogged=false; bool bCastleTestLogged=false; bool bSkyTestLogged=false; bool bForestTestLogged=false; bool bDesertTestLogged=false; bool bIceTestLogged=false; bool bDreamTestLogged=false; int32 TestAttacksMountain=0;
+	bool bForsaken2TestLogged=false; bool bMountainTestLogged=false; bool bCastleTestLogged=false; bool bSkyTestLogged=false; bool bForestTestLogged=false; bool bDesertTestLogged=false; bool bIceTestLogged=false; bool bDreamTestLogged=false; int32 TestAttacksMountain=0;
 	FString EventText; float EventTimer = 0;
 	FString LogPath;
 	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
@@ -75,8 +75,9 @@ public:
 	void SetEvent(const FString& S);
 	void ClearWorld();
 	void BuildHub();
-	void BuildLevel1(int32 Realm=0);
+	void BuildLevel1(int32 Realm=0,int32 LevelNum=1);
 	void EnterLevel1();
+	void EnterForsaken2();
 	void EnterMountain1();
 	void EnterCastle1();
 	void EnterSky1();
