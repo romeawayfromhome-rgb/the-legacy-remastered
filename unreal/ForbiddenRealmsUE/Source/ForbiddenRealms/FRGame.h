@@ -53,6 +53,8 @@ public:
 	FVector AimDir=FVector(1,0,0); // twin-stick aim, independent of movement
 	float TestAttackT=0; int32 TestAttacks=0; bool bTestPassLogged=false; FVector TestTwinStart=FVector::ZeroVector;
 	bool bForsaken1Done = false;
+	bool bMountain1Done = false; int32 CurrentRealm = 0; // 0 Forsaken, 1 Mountain (v0.7.3)
+	bool bMountainTestLogged=false; int32 TestAttacksMountain=0;
 	FString EventText; float EventTimer = 0;
 	FString LogPath;
 	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
@@ -73,8 +75,9 @@ public:
 	void SetEvent(const FString& S);
 	void ClearWorld();
 	void BuildHub();
-	void BuildLevel1();
+	void BuildLevel1(bool bMountain=false);
 	void EnterLevel1();
+	void EnterMountain1();
 	void ReturnHub(bool bComplete);
 	AFRHero* Hero() const;
 	void Attack(bool bTurbo);

@@ -140,3 +140,6 @@ Announcer 63 WAVs imported as SoundWave assets, audio plays (log ANNOUNCER PLAY)
 
 ## v0.7.2 (Dec 28, 2026)
 Hub promenade ring + grand colonnade + buttresses + 8 realm statues + candle ring + tile grid; male/female variant selectable (V key, all classes, same rig/stats); 12 procedural spawner kinds with kind labels; level density (divider statues/chains/tufts/puddles). Build/package/test PASS single instance, zero verified, report unreal/V072-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.3 (Dec 28, 2026)
+Mountain Kingdom L1 playable via hub portal, sequential unlock after Forsaken L1 (locked message before), linear snow/rock ascent over proven S-path nav, 6 destroyable weakened spawners no keys, announcer plays, Frost Giant foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V073-REPORT.md. Below 9/10 gate, Alexander score pending.
