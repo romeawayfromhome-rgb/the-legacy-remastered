@@ -143,3 +143,6 @@ Hub promenade ring + grand colonnade + buttresses + 8 realm statues + candle rin
 
 ## v0.7.3 (Dec 28, 2026)
 Mountain Kingdom L1 playable via hub portal, sequential unlock after Forsaken L1 (locked message before), linear snow/rock ascent over proven S-path nav, 6 destroyable weakened spawners no keys, announcer plays, Frost Giant foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V073-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.4 (Dec 28, 2026)
+Castle Stronghold L1 playable via hub portal, sequential unlock after Mountain L1 (locked message before), fortress dressing over proven S-path (warm stone, red carpet route, corner towers, portcullis arches, banners, weapon racks), 6 destroyable weakened spawners no keys, announcer plays, Armored Warlord foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V074-REPORT.md. Below 9/10 gate, Alexander score pending.
