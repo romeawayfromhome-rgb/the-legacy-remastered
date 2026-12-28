@@ -146,3 +146,6 @@ Mountain Kingdom L1 playable via hub portal, sequential unlock after Forsaken L1
 
 ## v0.7.4 (Dec 28, 2026)
 Castle Stronghold L1 playable via hub portal, sequential unlock after Mountain L1 (locked message before), fortress dressing over proven S-path (warm stone, red carpet route, corner towers, portcullis arches, banners, weapon racks), 6 destroyable weakened spawners no keys, announcer plays, Armored Warlord foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V074-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.5 (Dec 28, 2026)
+Sky Dominion L1 playable via hub portal, sequential unlock after Castle L1 (locked message before), floating-isle dressing over proven S-path (cloud sea, floating shards, crystal spires, chain arches, vermilion accent), 6 destroyable weakened spawners no keys, announcer plays, Vermilion-Eyes Obsidian Dragon foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V075-REPORT.md. Below 9/10 gate, Alexander score pending.
