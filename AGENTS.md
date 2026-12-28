@@ -104,3 +104,36 @@ Individual worlds/maps 4x, 6x, or 8x bigger than Gauntlet Dark Legacy originals.
 
 ## Visual target (Alexander Dec 27 2026)
 Elden Ring transformed into Gauntlet Dark Legacy. PS5 graphics, 2026 rendering/view distance/texture detail, modern game refreshing old idea.
+
+## Spawners variety (Alexander Dec 27 2026)
+Well over 1000 different spawner kinds, procedural. Tombstone, garbage can, mailbox examples. Never all same.
+
+## v0.6.1 playtest (Alexander Dec 27 2026)
+Mouse aiming works correctly. Enemies wander through walls - bug, fix collision/nav.
+
+## Attacks (Alexander Dec 27 2026)
+Not all ranged. Jester throws bombs. Dwarf hammer swing, Knight sword swing melee. Sorceress, Jester, Archer ranged.
+
+## Deadline (Alexander Dec 27 2026 11pm)
+Keep generating enemies spawners worlds, orchestrate Horsemen, finalized game by Dec 29 3AM, about one day left.
+
+## Sellable fantasy + variants (Alexander Dec 27 2026)
+Fantasy magic bombs unrealistic ok, not 1:1 realistic, must look sellable. Not Bubble Minecraft. All characters male and female variants.
+
+## Turnaround proof renders (Dec 27 2026 night)
+Playtest v0.6.1 closed on Randy, count verified 0. Gemini build_dwarf_archer_turnaround.py still only in Gemini chat, pull pending. Fallback v2 builder run single Blender on Randy: Dwarf/Archer front/side/back/hero in blender/renders-turnaround-proof/, EXIT=0, counts 0 after. Honest ~5.5/5, below 9/10 gate, Alexander score pending.
+
+## Scores Dec 27 2026
+Dwarf render 4/10 Archer 4/10 bubbly. Skeleton better than render.
+Beard floating fix
+Callouts Jester Down the hatch
+
+## Randy pileup — Dec 28, 2026 12:02 AM PT
+Alexander: "You have permission to use the computer. You don't have permission to abuse the computer. There's a difference." One PowerShell at a time, one Unreal/game/Blender instance at a time. Cause: 32 leftover FR one-shot scheduled tasks all triggered Dec 27 23:59 PT, opening ~30 cmd/PowerShell windows plus multiple Unreal/ForbiddenRealms/Blender. All 32 FR tasks stopped and disabled, all those processes killed and verified zero, 21.5 GB RAM free, transfer untouched. Do not re-enable FR tasks; delete/disable one-shot Randy tasks immediately after their run and check for leftovers before any launch.
+Hard limit clarified Dec 28, 2026 12:03 AM PT: at most two PowerShells and two game instances total on Randy; more than two instances of anything is fucking up. Default one, two is ceiling.
+
+## v0.7.0 (Dec 28, 2026)
+Enemy wall-wandering fixed (lane waypoint nav + swept collision slide + spawn validation), melee/ranged split (Dwarf/Warrior/Knight/Valkyrie melee, Archer/Wizard/Sorceress ranged, Jester bombs), 6 varied spawners (tombstone/mailbox/garbage-can kinds), weakened spawners spawn weaker enemies, announcer needs-health trigger wired (63 WAVs staged on Randy, SoundWave import pending), Share Log clipboard+Downloads. Build/package/test PASS single instance, report unreal/V070-REPORT.md, commit 9f9b92b. Below 9/10 gate, Alexander score pending. Deadline Dec 29 2026 3AM PT.
+
+## v0.7.1 (Dec 28, 2026)
+Announcer 63 WAVs imported as SoundWave assets, audio plays (log ANNOUNCER PLAY). De-washed materials/lighting, anti-bubble angular hero + beard rooted, hub colonnade ring. Build/package/test PASS single instance, zero verified, report unreal/V071-REPORT.md. Below 9/10 gate, Alexander score pending.

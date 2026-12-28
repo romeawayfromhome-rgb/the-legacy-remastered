@@ -28,7 +28,7 @@
 #include "Sound/SoundWave.h"
 #include "Kismet/GameplayStatics.h"
 
-static const TCHAR* VERSION = TEXT("0.7.0");
+static const TCHAR* VERSION = TEXT("0.7.1");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("VESPERINE THE WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -63,11 +63,11 @@ static void SetColorSlot(UStaticMeshComponent* C,int32 Slot,FLinearColor Col,EFR
 		FVector L=C->GetComponentLocation(); FVector Sc=C->GetRelativeScale3D();
 		float H=FMath::Frac(FMath::Sin(L.X*0.013f+L.Y*0.017f+L.Z*0.019f+Sc.X*3.1f+Sc.Y*5.3f+Sc.Z*7.7f+Slot*11.3f)*43758.5453f);
 		float K=0.86f+H*0.26f;
-		float Gain=(Mat==EFRMat::Bone)?2.4f:(Mat==EFRMat::Cloth||Mat==EFRMat::Flesh)?3.6f:(Mat==EFRMat::Wood)?7.0f:(Mat==EFRMat::Moss)?8.0f:(Mat==EFRMat::Metal)?9.5f:4.6f; // v0.5.9 stone gain down pale-cyan floor fix (was 7.5) cut, checker-green floor fix
+		float Gain=(Mat==EFRMat::Bone)?1.7f:(Mat==EFRMat::Cloth||Mat==EFRMat::Flesh)?2.5f:(Mat==EFRMat::Wood)?4.6f:(Mat==EFRMat::Moss)?5.2f:(Mat==EFRMat::Metal)?6.2f:3.1f; // v0.7.1 de-wash // v0.5.9 stone gain down pale-cyan floor fix (was 7.5) cut, checker-green floor fix
 		float Bright=FMath::Clamp(Mx*Gain,Gain*0.12f,Gain*0.45f)*K;
 		float Inv=Mx>0.001f?Bright/Mx:1.f;
 		// pull hue 35% toward white so albedo colour still reads
-		V=FLinearColor(FMath::Lerp(V.R*Inv,Bright,0.35f),FMath::Lerp(V.G*Inv,Bright,0.35f),FMath::Lerp(V.B*Inv,Bright,0.35f),1.f);
+		V=FLinearColor(FMath::Lerp(V.R*Inv,Bright,0.16f),FMath::Lerp(V.G*Inv,Bright,0.16f),FMath::Lerp(V.B*Inv,Bright,0.16f),1.f); // v0.7.1 keep hue, less pale wash
 	}
 	float Rough=1.0f, Metal=0.0f, TexScale=1.05f; // v0.3.8 larger tiles
 	const TCHAR* Tex=TEXT("T_FR_Stone");
@@ -82,7 +82,7 @@ static void SetColorSlot(UStaticMeshComponent* C,int32 Slot,FLinearColor Col,EFR
 		default: break;
 	}
 	TexScale*=FMath::Clamp(52.f/FMath::Max(1.f,FMath::Max(C->GetRelativeScale3D().X,C->GetRelativeScale3D().Y)),0.35f,2.6f); // v0.5.4 TexScale is repeat count: large slabs need LOW repeat for big tiles
-	FLinearColor BV=bGlow?V*2.4f:V;
+	FLinearColor BV=bGlow?V*1.45f:V; // v0.7.1 glow strips no longer blow out
 	if(D){ D->SetVectorParameterValue(TEXT("Color"),BV); D->SetVectorParameterValue(TEXT("BaseColor"),BV);
 		D->SetScalarParameterValue(TEXT("Roughness"),Rough);
 		D->SetScalarParameterValue(TEXT("Metallic"),Metal);
@@ -91,7 +91,7 @@ static void SetColorSlot(UStaticMeshComponent* C,int32 Slot,FLinearColor Col,EFR
 		if(UTexture2D* A=FRTex(*(T+TEXT("_D")))) D->SetTextureParameterValue(TEXT("AlbedoTex"),A);
 		if(UTexture2D* N=FRTex(*(T+TEXT("_N")))) D->SetTextureParameterValue(TEXT("NormalTex"),N);
 		if(UTexture2D* R=FRTex(*(T+TEXT("_R")))) D->SetTextureParameterValue(TEXT("RoughTex"),R);
-		D->SetVectorParameterValue(TEXT("EmissiveColor"),bGlow?V*1.8f:FLinearColor(0.f,0.f,0.f,1.f));
+		D->SetVectorParameterValue(TEXT("EmissiveColor"),bGlow?V*1.05f:FLinearColor(0.f,0.f,0.f,1.f));
 		C->SetMaterial(Slot,D); }
 }
 static void SetColor(UStaticMeshComponent* C,FLinearColor Col,EFRMat Mat=EFRMat::Stone){ SetColorSlot(C,0,Col,Mat); }
@@ -187,16 +187,16 @@ AFRHero::AFRHero(){
 	Camera->FieldOfView=55.f;
 	// post-process: PS5-bar bloom/vignette/grade on RTX 2080
 	Camera->PostProcessSettings.bOverride_MotionBlurAmount=true; Camera->PostProcessSettings.MotionBlurAmount=0.f;
-	Camera->PostProcessSettings.bOverride_BloomIntensity=true; Camera->PostProcessSettings.BloomIntensity=0.55f;
-	Camera->PostProcessSettings.bOverride_BloomThreshold=true; Camera->PostProcessSettings.BloomThreshold=0.55f;
+	Camera->PostProcessSettings.bOverride_BloomIntensity=true; Camera->PostProcessSettings.BloomIntensity=0.32f;
+	Camera->PostProcessSettings.bOverride_BloomThreshold=true; Camera->PostProcessSettings.BloomThreshold=0.90f;
 	Camera->PostProcessSettings.bOverride_VignetteIntensity=true; Camera->PostProcessSettings.VignetteIntensity=0.42f;
-	Camera->PostProcessSettings.bOverride_ColorSaturation=true; Camera->PostProcessSettings.ColorSaturation=FVector4(1.12f,1.12f,1.12f,1.f); // v0.5.2 un-wash
-	Camera->PostProcessSettings.bOverride_ColorContrast=true; Camera->PostProcessSettings.ColorContrast=FVector4(1.10f,1.10f,1.10f,1.f);
+	Camera->PostProcessSettings.bOverride_ColorSaturation=true; Camera->PostProcessSettings.ColorSaturation=FVector4(1.05f,1.05f,1.05f,1.f); // v0.5.2 un-wash
+	Camera->PostProcessSettings.bOverride_ColorContrast=true; Camera->PostProcessSettings.ColorContrast=FVector4(1.07f,1.07f,1.07f,1.f);
 	// v0.5.1 spawn near-black fix: old min/max brightness clamp (0.35/0.85)
 	// pinned adaptation dark at hub spawn. Wide range + positive bias.
 	Camera->PostProcessSettings.bOverride_AutoExposureMinBrightness=true; Camera->PostProcessSettings.AutoExposureMinBrightness=-2.0f;
 	Camera->PostProcessSettings.bOverride_AutoExposureMaxBrightness=true; Camera->PostProcessSettings.AutoExposureMaxBrightness=2.0f;
-	Camera->PostProcessSettings.bOverride_AutoExposureBias=true; Camera->PostProcessSettings.AutoExposureBias=0.55f; // v0.5.2 dial back half
+	Camera->PostProcessSettings.bOverride_AutoExposureBias=true; Camera->PostProcessSettings.AutoExposureBias=0.12f; // v0.5.2 dial back half
 	Camera->PostProcessSettings.bOverride_AutoExposureSpeedUp=true; Camera->PostProcessSettings.AutoExposureSpeedUp=6.0f;
 	Camera->PostProcessSettings.bOverride_AutoExposureSpeedDown=true; Camera->PostProcessSettings.AutoExposureSpeedDown=6.0f;
 }
@@ -220,13 +220,14 @@ void AFRHero::BuildBody(int32 Team,int32 HeroClassIdx){
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,16,-58),FRotator::ZeroRotator,Cyl(13,62),Dark,false,EFRMat::Cloth));
 	Parts.Add(AddPart(this,R,"Cube",FVector(6,-16,-90),FRotator::ZeroRotator,Box(34,20,12),Armor,false,EFRMat::Metal));
 	Parts.Add(AddPart(this,R,"Cube",FVector(6,16,-90),FRotator::ZeroRotator,Box(34,20,12),Armor,false,EFRMat::Metal));
-	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,-2),FRotator::ZeroRotator,Cyl(30,72),Armor,false,EFRMat::Metal));
+	Parts.Add(AddPart(this,R,"Cube",FVector(0,0,-6),FRotator::ZeroRotator,Box(46,58,66),Armor,false,EFRMat::Metal)); // v0.7.1 angular torso, no balloon cylinder
+	Parts.Add(AddPart(this,R,"Cube",FVector(2,0,30),FRotator::ZeroRotator,Box(52,66,26),Armor*1.12f,false,EFRMat::Metal)); // broad chest shelf
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,8),FRotator::ZeroRotator,Cyl(31,14),TC*1.6f,false,EFRMat::Glow));
-	Parts.Add(AddPart(this,R,"Sphere",FVector(0,-38,34),FRotator::ZeroRotator,Cyl(21,21),Armor,false,EFRMat::Metal));
-	Parts.Add(AddPart(this,R,"Sphere",FVector(0,38,34),FRotator::ZeroRotator,Cyl(21,21),Armor,false,EFRMat::Metal));
+	Parts.Add(AddPart(this,R,"Cube",FVector(0,-40,36),FRotator(0,0,-18),Box(44,34,26),Armor,false,EFRMat::Metal)); // v0.7.1 faceted pauldrons
+	Parts.Add(AddPart(this,R,"Cube",FVector(0,40,36),FRotator(0,0,18),Box(44,34,26),Armor,false,EFRMat::Metal));
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,-46,-6),FRotator(0,0,12),Cyl(11,58),Armor,false,EFRMat::Metal));
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,46,-6),FRotator(0,0,-12),Cyl(11,58),Armor,false,EFRMat::Metal));
-	Parts.Add(AddPart(this,R,"Sphere",FVector(0,0,62),FRotator::ZeroRotator,Cyl(20,22),Skin,false,EFRMat::Flesh));
+	Parts.Add(AddPart(this,R,"Sphere",FVector(0,0,60),FRotator::ZeroRotator,Cyl(17,19),Skin,false,EFRMat::Flesh)); // v0.7.1 smaller head
 	Parts.Add(AddPart(this,R,"Sphere",FVector(-2,0,72),FRotator::ZeroRotator,Cyl(22,16),Armor,false,EFRMat::Metal));
 	Parts.Add(AddPart(this,R,"Cube",FVector(-2,0,92),FRotator::ZeroRotator,Box(44,6,20),TC*1.8f,false,EFRMat::Glow)); // crest
 	Parts.Add(AddPart(this,R,"Cube",FVector(-30,0,-8),FRotator(10,0,0),Box(6,54,105),Accent*0.95f,false,EFRMat::Glow)); // cape
@@ -246,12 +247,14 @@ void AFRHero::BuildBody(int32 Team,int32 HeroClassIdx){
 	if(bShield) Parts.Add(AddPart(this,R,"Cube",FVector(40,52,-16),FRotator(0,0,45),Box(6,30,30),Accent*1.7f,false,EFRMat::Glow)); // shield emblem
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,-38,52),FRotator::ZeroRotator,Cyl(13,10),TC*1.4f,false,EFRMat::Glow)); // pauldron trim L
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,38,52),FRotator::ZeroRotator,Cyl(13,10),TC*1.4f,false,EFRMat::Glow)); // pauldron trim R
-	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,-88),FRotator::ZeroRotator,Cyl(64,7),TC*2.2f,false,EFRMat::Glow)); // team ring v0.4.4
+	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,-88),FRotator::ZeroRotator,Cyl(58,5),TC*1.25f,false,EFRMat::Glow)); // team ring v0.4.4
 	Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,-84),FRotator::ZeroRotator,Cyl(46,6),FLinearColor(0.95f,0.97f,1.f)*1.4f,false,EFRMat::Glow));
 
 	// v0.5.3 class props/silhouette (no balloon: tapered boxes/cones/cylinders)
 	if(CI==0){ // Dwarf: red beard braids, horned helm, axe head
-		Parts.Add(AddPart(this,R,"Cube",FVector(20,0,34),FRotator(8,0,0),Box(18,34,58),FLinearColor(0.62f,0.20f,0.08f),false,EFRMat::Cloth));
+		Parts.Add(AddPart(this,R,"Cube",FVector(14,0,36),FRotator(8,0,0),Box(20,36,66),FLinearColor(0.62f,0.20f,0.08f),false,EFRMat::Cloth)); // v0.7.1 beard rooted into face, overlaps jaw/cheeks
+		Parts.Add(AddPart(this,R,"Cube",FVector(16,-14,52),FRotator(0,0,10),Box(16,12,30),FLinearColor(0.55f,0.17f,0.07f),false,EFRMat::Cloth));
+		Parts.Add(AddPart(this,R,"Cube",FVector(16,14,52),FRotator(0,0,-10),Box(16,12,30),FLinearColor(0.55f,0.17f,0.07f),false,EFRMat::Cloth));
 		Parts.Add(AddPart(this,R,"Cylinder",FVector(0,-30,84),FRotator(0,0,55),Cyl(7,44),FLinearColor(0.85f,0.80f,0.68f),false,EFRMat::Bone));
 		Parts.Add(AddPart(this,R,"Cylinder",FVector(0,30,84),FRotator(0,0,-55),Cyl(7,44),FLinearColor(0.85f,0.80f,0.68f),false,EFRMat::Bone));
 		Parts.Add(AddPart(this,R,"Cube",FVector(88,-52,6),FRotator(0,-35,0),Box(30,8,44),Accent*1.4f,false,EFRMat::Metal));
@@ -320,13 +323,13 @@ void AFRGameMode::BeginPlay(){
 	UWorld* W=GetWorld();
 	// Lighting rig: dusk sun + sky + atmosphere + fog (Lumen/VSM via DefaultEngine.ini)
 	ADirectionalLight* Sun=W->SpawnActor<ADirectionalLight>(FVector::ZeroVector,FRotator(-48,32,0));
-	if(Sun&&Sun->GetLightComponent()){ Sun->GetLightComponent()->SetIntensity(1.95f); Sun->GetLightComponent()->SetLightColor(FLinearColor(0.72f,0.78f,1.f)); Sun->GetLightComponent()->SetCastShadows(true); }
+	if(Sun&&Sun->GetLightComponent()){ Sun->GetLightComponent()->SetIntensity(2.35f); Sun->GetLightComponent()->SetLightColor(FLinearColor(1.f,0.86f,0.68f)); Sun->GetLightComponent()->SetCastShadows(true); }
 	ASkyLight* Sky=W->SpawnActor<ASkyLight>(FVector::ZeroVector,FRotator::ZeroRotator);
-	if(Sky&&Sky->GetLightComponent()){ Sky->GetLightComponent()->SetIntensity(0.38f); Sky->GetLightComponent()->SetLightColor(FLinearColor(0.30f,0.24f,0.55f)); }
+	if(Sky&&Sky->GetLightComponent()){ Sky->GetLightComponent()->SetIntensity(0.55f); Sky->GetLightComponent()->SetLightColor(FLinearColor(0.38f,0.34f,0.62f)); }
 	// v0.4.3: NO SkyAtmosphere -- hub floats in space-time continuum, black
 	// space + stars/nebula, not blue daytime. Fog inscattering near-black.
 	AExponentialHeightFog* Fog=W->SpawnActor<AExponentialHeightFog>(FVector::ZeroVector,FRotator::ZeroRotator);
-	if(Fog&&Fog->GetComponent()){ Fog->GetComponent()->SetFogDensity(0.0016f); Fog->GetComponent()->SetFogInscatteringColor(FLinearColor(0.012f,0.008f,0.035f)); Fog->GetComponent()->SetFogHeightFalloff(0.12f); }
+	if(Fog&&Fog->GetComponent()){ Fog->GetComponent()->SetFogDensity(0.0009f); Fog->GetComponent()->SetFogInscatteringColor(FLinearColor(0.012f,0.008f,0.035f)); Fog->GetComponent()->SetFogHeightFalloff(0.12f); }
 	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-1250,0,140)); } ApplyClass(true); HP=MaxHP;
 	BuildHub();
 	SetEvent(TEXT("FORBIDDEN REALMS - Walk to the glowing Forsaken pad 1"));
@@ -464,8 +467,15 @@ void AFRGameMode::BuildHub(){
 		Prop(this,"Cube",P,FRotator(0,A+90,0),Box(330,44,22),GoldTrim,false,EFRMat::Metal);
 		FVector Q(FMath::Cos(FMath::DegreesToRadians(A))*(Rx-230),FMath::Sin(FMath::DegreesToRadians(A))*(Ry-230),24);
 		Prop(this,"Cube",Q,FRotator(0,A+90,0),Box(300,26,14),Teal*1.5f,false,EFRMat::Glow); }
+	// v0.7.1 hub scale dressing: outer colonnade ring + floor inlay rings so
+	// the oval reads full 2026 PC scale, pathways stay clear (no collision)
+	for(int i=0;i<28;i++){ float A=i*(360.f/28.f);
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*3050,FMath::Sin(FMath::DegreesToRadians(A))*2050,0);
+		Prop(this,"Cube",P+FVector(0,0,520),FRotator(0,A+90,0),Box(90,90,1040),Stone(1.25f));
+		Prop(this,"Cube",P+FVector(0,0,1085),FRotator(0,A+90,0),Box(150,150,90),GoldTrim,false,EFRMat::Metal);
+		if(i%2==0) Prop(this,"Sphere",P+FVector(0,0,1200),FRotator::ZeroRotator,Cyl(24,30),Teal*1.2f,false,EFRMat::Glow); }
 	// nave carpet west door -> altar east
-	Prop(this,"Cube",FVector(-250,0,22),FRotator::ZeroRotator,Box(3900,520,10),FLinearColor(0.42f,0.08f,0.14f),false,EFRMat::Cloth);
+	Prop(this,"Cube",FVector(-250,0,22),FRotator::ZeroRotator,Box(3900,520,10),FLinearColor(0.16f,0.02f,0.05f),false,EFRMat::Cloth);
 	Prop(this,"Cube",FVector(-250,0,28),FRotator::ZeroRotator,Box(3900,60,8),GoldTrim*1.3f,false,EFRMat::Metal);
 	// X inlay at oval centre (Alexander reference drawing)
 	Prop(this,"Cube",FVector(0,0,34),FRotator(0,38,0),Box(1500,90,12),GoldTrim*1.4f,false,EFRMat::Metal);
@@ -950,7 +960,7 @@ void AFRGameMode::AnnounceNeedsHealth(){
 		*Color.ToLower(),*Hero.ToLower(),*Color.ToLower(),*Hero.ToLower());
 	USoundWave* W=LoadObject<USoundWave>(nullptr,*Asset);
 	if(W){ UGameplayStatics::PlaySound2D(GetWorld(),W,1.f); Log(TEXT("ANNOUNCER PLAY ")+Line); }
-	else Log(TEXT("ANNOUNCER (audio asset not imported yet) ")+Line);
+	else Log(TEXT("ANNOUNCER MISSING ASSET ")+Line);
 }
 void AFRGameMode::DamageEnemy(int32 Idx,float Dmg){
 	if(!Enemies.IsValidIndex(Idx)) return;
