@@ -28,7 +28,7 @@
 #include "Sound/SoundWave.h"
 #include "Kismet/GameplayStatics.h"
 
-static const TCHAR* VERSION = TEXT("0.7.5");
+static const TCHAR* VERSION = TEXT("0.7.6");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("VESPERINE THE WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -629,7 +629,7 @@ void AFRGameMode::BuildHub(){
 	for(int r=0;r<8;r++){
 		float A=Angles[r]; FVector Dir(FMath::Cos(FMath::DegreesToRadians(A)),FMath::Sin(FMath::DegreesToRadians(A)),0);
 		FVector Side(-Dir.Y,Dir.X,0); FLinearColor C=RealmCol(r);
-		bool bOpen=(r==0)||(r==1&&bForsaken1Done)||(r==2&&bMountain1Done)||(r==3&&bCastle1Done); // sequential gates (v0.7.5 Sky after Castle)
+		bool bOpen=(r==0)||(r==1&&bForsaken1Done)||(r==2&&bMountain1Done)||(r==3&&bCastle1Done)||(r==4&&bSky1Done); // sequential gates (v0.7.6 Forest after Sky)
 		FVector Center=Dir*5450;
 		// realm circle island + underside
 		Prop(this,"Cylinder",Center+FVector(0,0,-34),FRotator::ZeroRotator,Cyl(1250,68),RealmStone(r,1.0f),true);
@@ -662,8 +662,8 @@ void AFRGameMode::BuildHub(){
 		// 5 level pads in arc on the circle + boss arch far side
 		for(int p=0;p<5;p++){ float PA=A+180+(p-2)*38.f;
 			FVector P=Center+FVector(FMath::Cos(FMath::DegreesToRadians(PA))*720,FMath::Sin(FMath::DegreesToRadians(PA))*720,0);
-			if(p==0&&r<=3) P=Dir*4550; // playable pad 1 at bridge landing (v0.7.5)
-			bool bDone=(p==0&&((r==0&&bForsaken1Done)||(r==1&&bMountain1Done)||(r==2&&bCastle1Done)||(r==3&&bSky1Done)));
+			if(p==0&&r<=4) P=Dir*4550; // playable pad 1 at bridge landing (v0.7.6)
+			bool bDone=(p==0&&((r==0&&bForsaken1Done)||(r==1&&bMountain1Done)||(r==2&&bCastle1Done)||(r==3&&bSky1Done)||(r==4&&bForest1Done)));
 			FLinearColor PC=bDone?FLinearColor(0.3f,1.f,0.4f)*2.f:((p==0&&bOpen)?C*2.4f:C*0.45f);
 			SpawnEnv(this,PadMesh[r],P+FVector(0,0,16),A,0.95f,RealmStone(r,0.95f));
 			Prop(this,"Cylinder",P+FVector(0,0,40),FRotator::ZeroRotator,Cyl(125,10),PC*0.45f,false,EFRMat::Glow);
@@ -795,15 +795,15 @@ static void PickupProp(AFRGameMode* GM,const FString& Type,FVector P){
 }
 
 void AFRGameMode::BuildLevel1(int32 Realm){
-	ClearWorld(); bInHub=false; bExitOpen=false; CurrentRealm=Realm; bool bMountain=(Realm==1); bool bCastle=(Realm==2); bool bSky=(Realm==3);
-	FLinearColor Green=bSky?FLinearColor(1.f,0.30f,0.16f):(bCastle?FLinearColor(0.95f,0.45f,0.15f):(bMountain?FLinearColor(0.35f,0.75f,0.95f):FLinearColor(0.20f,0.55f,0.34f))); // Mountain ice-cyan accent // v0.5.3 soul-fire dimmed, floor no longer checker-green
+	ClearWorld(); bInHub=false; bExitOpen=false; CurrentRealm=Realm; bool bMountain=(Realm==1); bool bCastle=(Realm==2); bool bSky=(Realm==3); bool bForest=(Realm==4);
+	FLinearColor Green=bForest?FLinearColor(0.34f,0.09f,0.58f):(bSky?FLinearColor(1.f,0.30f,0.16f):(bCastle?FLinearColor(0.95f,0.45f,0.15f):(bMountain?FLinearColor(0.35f,0.75f,0.95f):FLinearColor(0.20f,0.55f,0.34f)))); // Forest violet-heart accent; Mountain ice-cyan // v0.5.3 soul-fire dimmed, floor no longer checker-green
 	Prop(this,"Cube",FVector(0,0,-30),FRotator::ZeroRotator,Box(8000,6600,60),ZoneStone(2,0.85f),true);
 	Prop(this,"Cube",FVector(0,0,3),FRotator::ZeroRotator,Box(7800,6400,8),ZoneStone(2,1.1f),true);
 	// zone floor slabs (visual only, sit above seams): west spawn warm ash,
 	// center sickly green-grey, east exit deep green -- read the room by color
-	Prop(this,"Cube",FVector(-2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bSky?FLinearColor(0.52f,0.58f,0.70f):(bCastle?FLinearColor(0.42f,0.36f,0.32f):(bMountain?FLinearColor(0.62f,0.68f,0.78f):ZoneStone(1,0.95f))));
-	Prop(this,"Cube",FVector(0,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bSky?FLinearColor(0.62f,0.68f,0.80f):(bCastle?FLinearColor(0.50f,0.43f,0.37f):(bMountain?FLinearColor(0.78f,0.84f,0.94f):ZoneStone(2,1.0f))));
-	Prop(this,"Cube",FVector(2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bSky?FLinearColor(0.72f,0.76f,0.86f):(bCastle?FLinearColor(0.58f,0.50f,0.43f):(bMountain?FLinearColor(0.92f,0.96f,1.0f):ZoneStone(3,1.05f))));
+	Prop(this,"Cube",FVector(-2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest?FLinearColor(0.035f,0.075f,0.045f):(bSky?FLinearColor(0.52f,0.58f,0.70f):(bCastle?FLinearColor(0.42f,0.36f,0.32f):(bMountain?FLinearColor(0.62f,0.68f,0.78f):ZoneStone(1,0.95f)))));
+	Prop(this,"Cube",FVector(0,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest?FLinearColor(0.05f,0.10f,0.055f):(bSky?FLinearColor(0.62f,0.68f,0.80f):(bCastle?FLinearColor(0.50f,0.43f,0.37f):(bMountain?FLinearColor(0.78f,0.84f,0.94f):ZoneStone(2,1.0f)))));
+	Prop(this,"Cube",FVector(2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest?FLinearColor(0.065f,0.13f,0.07f):(bSky?FLinearColor(0.72f,0.76f,0.86f):(bCastle?FLinearColor(0.58f,0.50f,0.43f):(bMountain?FLinearColor(0.92f,0.96f,1.0f):ZoneStone(3,1.05f)))));
 	// gold threshold strips at the two zone borders
 	Prop(this,"Cube",FVector(-1300,0,16),FRotator::ZeroRotator,Box(26,6380,6),GoldCol(),false,EFRMat::Metal);
 	Prop(this,"Cube",FVector(1300,0,16),FRotator::ZeroRotator,Box(26,6380,6),GoldCol(),false,EFRMat::Metal);
@@ -881,7 +881,7 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 			AddPart(A,R,"Cone",FVector(FMath::Cos(FMath::DegreesToRadians(A3))*190,FMath::Sin(FMath::DegreesToRadians(A3))*190,150),FRotator(18,A3,0),Cyl(24,320),FLinearColor(0.80f,0.76f,0.64f),false,EFRMat::Bone); }
 		// v0.7.2 spawner variety: 12 procedural kinds (canon target 1000+),
 		// kind from deterministic hash so layouts vary per seed/level later.
-		int32 Kind=(i*7+3+(bSky?2:(bCastle?9:(bMountain?5:0))))%12; static const TCHAR* KindNames[12]={TEXT("TOMBSTONE"),TEXT("MAILBOX"),TEXT("GARBAGE CAN"),TEXT("BONE PILE"),TEXT("CRYPT DOOR"),TEXT("WELL"),TEXT("STATUE"),TEXT("BARRELS"),TEXT("SARCOPHAGUS"),TEXT("DEAD TREE"),TEXT("BANNER POLE"),TEXT("CAULDRON")};
+		int32 Kind=(i*7+3+(bForest?4:(bSky?2:(bCastle?9:(bMountain?5:0)))))%12; static const TCHAR* KindNames[12]={TEXT("TOMBSTONE"),TEXT("MAILBOX"),TEXT("GARBAGE CAN"),TEXT("BONE PILE"),TEXT("CRYPT DOOR"),TEXT("WELL"),TEXT("STATUE"),TEXT("BARRELS"),TEXT("SARCOPHAGUS"),TEXT("DEAD TREE"),TEXT("BANNER POLE"),TEXT("CAULDRON")};
 		if(Kind==1){ // mailbox
 			AddPart(A,R,"Cube",FVector(0,0,300),FRotator::ZeroRotator,Box(150,110,120),FLinearColor(0.16f,0.30f,0.55f),false,EFRMat::Metal);
 			AddPart(A,R,"Cylinder",FVector(0,0,360),FRotator(90,0,0),Cyl(56,150),FLinearColor(0.20f,0.38f,0.68f),false,EFRMat::Metal);
@@ -932,7 +932,7 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 		APointLight* L=GetWorld()->SpawnActor<APointLight>(GP[i]+FVector(0,0,260),FRotator::ZeroRotator);
 		if(L&&L->PointLightComponent){ L->PointLightComponent->SetIntensity(12000.f); L->PointLightComponent->SetAttenuationRadius(1150.f); L->PointLightComponent->SetLightColor(Green); }
 		WorldActors.Add(L); FlickerLights.Add(L);
-		FRGen G; G.Actor=A; G.Light=L; G.Pos=GP[i]; G.Kind=(i*7+3+(bSky?2:(bCastle?9:(bMountain?5:0))))%12; G.HP=78; G.MaxHP=G.HP; Gens.Add(G); // 3 normal hits (26 dmg)
+		FRGen G; G.Actor=A; G.Light=L; G.Pos=GP[i]; G.Kind=(i*7+3+(bForest?4:(bSky?2:(bCastle?9:(bMountain?5:0)))))%12; G.HP=78; G.MaxHP=G.HP; Gens.Add(G); // 3 normal hits (26 dmg)
 	}
 
 	// v0.5.7 dressing density: edges dense, centre floor detail flat/low so
@@ -965,7 +965,7 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 			Prop(this,"Cylinder",FVector(X+90,Y+60,20),FRotator(88,i*31%180,0),Cyl(13,150),FLinearColor(0.80f,0.76f,0.64f),false,EFRMat::Bone);
 		}
 		// tombstone rows + sarcophagi + dead trees/banners, edges dense (not Castle)
-		if(!bCastle&&!bSky) for(int i=0;i<9;i++){ float X=-3400+i*850;
+		if(!bCastle&&!bSky&&!bForest) for(int i=0;i<9;i++){ float X=-3400+i*850;
 			for(int sd=-1;sd<=1;sd+=2){
 				Prop(this,"Cube",FVector(X,sd*2720,86),FRotator(0,(i*29)%36-18,5),Box(34,118,176),Stone(1.25f),true);
 				Prop(this,"Cube",FVector(X,sd*2720,196),FRotator::ZeroRotator,Box(30,150,30),Stone(1.1f),true);
@@ -980,7 +980,7 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 				Prop(this,"Sphere",FVector(X,sd*3080,540),FRotator::ZeroRotator,Cyl(34,42),Green*2.2f,false,EFRMat::Glow);
 			}
 		}
-		for(auto& P:Pillars) Prop(this,"Cube",P+FVector(0,(P.Y>0?-150:150),560),FRotator::ZeroRotator,Box(190,14,520),bSky?FLinearColor(0.35f,0.06f,0.10f):(bCastle?FLinearColor(0.30f,0.04f,0.05f):FLinearColor(0.05f,0.32f,0.17f)),false,EFRMat::Cloth);
+		for(auto& P:Pillars) Prop(this,"Cube",P+FVector(0,(P.Y>0?-150:150),560),FRotator::ZeroRotator,Box(190,14,520),bForest?FLinearColor(0.20f,0.06f,0.34f):(bSky?FLinearColor(0.35f,0.06f,0.10f):(bCastle?FLinearColor(0.30f,0.04f,0.05f):FLinearColor(0.05f,0.32f,0.17f))),false,EFRMat::Cloth);
 		Log(TEXT("Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable"));
 	}
 
@@ -1025,8 +1025,8 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 	// title
 	{ AActor* T=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),FVector(-3000,-2000,560),FRotator::ZeroRotator);
 	  USceneComponent* R=NewObject<USceneComponent>(T); R->RegisterComponent(); T->SetRootComponent(R); T->SetActorLocation(FVector(-3000,-2000,560)); // v0.4.5 root-origin fix
-	  AddText(T,R,bSky?TEXT("SKY DOMINION - LEVEL 1"):(bCastle?TEXT("CASTLE STRONGHOLD - LEVEL 1"):(bMountain?TEXT("MOUNTAIN KINGDOM - LEVEL 1"):TEXT("FORSAKEN PROVINCE - LEVEL 1"))),FVector::ZeroVector,72,Green*1.5f,180.f);
-	  AddText(T,R,bSky?TEXT("Cross the sky isles - attack the 6 spawners, no keys needed"):(bCastle?TEXT("Storm the stronghold - attack the 6 spawners, no keys needed"):(bMountain?TEXT("Climb the ascent - attack the 6 spawners, no keys needed"):TEXT("Follow the path - attack the 6 spawners, no keys needed"))),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
+	  AddText(T,R,bForest?TEXT("FOREST REALM - LEVEL 1"):(bSky?TEXT("SKY DOMINION - LEVEL 1"):(bCastle?TEXT("CASTLE STRONGHOLD - LEVEL 1"):(bMountain?TEXT("MOUNTAIN KINGDOM - LEVEL 1"):TEXT("FORSAKEN PROVINCE - LEVEL 1")))),FVector::ZeroVector,72,Green*1.5f,180.f);
+	  AddText(T,R,bForest?TEXT("Walk the blackwood - attack the 6 spawners, no keys needed"):(bSky?TEXT("Cross the sky isles - attack the 6 spawners, no keys needed"):(bCastle?TEXT("Storm the stronghold - attack the 6 spawners, no keys needed"):(bMountain?TEXT("Climb the ascent - attack the 6 spawners, no keys needed"):TEXT("Follow the path - attack the 6 spawners, no keys needed")))),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
 	  WorldActors.Add(T); }
 
 	if(bMountain){
@@ -1196,6 +1196,73 @@ void AFRGameMode::BuildLevel1(int32 Realm){
 		}
 		Log(TEXT("Sky Dominion L1 v0.7.5 sky isles cloud sea/crystals/chains, 6 spawners weakened rule, dragon foreshadow, exit to hub"));
 	}
+
+	if(bForest){
+		// v0.7.6 Forest Realm L1: blackwood dressing over proven S-path nav.
+		// Giant dark trunks + layered canopy at edges only (canopy never hides
+		// the top-down lane), root arches at bends, violet mushrooms/fireflies,
+		// fallen logs, rune standing stones, Violet-Heart Blackwood Oak
+		// foreshadow statue at exit (boss finale, not fought in L1).
+		FLinearColor Bark(0.09f,0.06f,0.05f), Canopy(0.05f,0.20f,0.10f), CanopyHi(0.09f,0.30f,0.14f), Violet(0.34f,0.09f,0.58f), MossGlow(0.25f,0.85f,0.45f);
+		// giant blackwood trees along both edges, taller eastward
+		for(int i=0;i<24;i++){ float X=-3700+i*322; int32 sd=(i%2?-1:1); float TH=900+i*26;
+			Prop(this,"Cylinder",FVector(X,sd*2960,TH/2),FRotator(0,0,sd*3),Cyl(82,TH),Bark,false,EFRMat::Wood);
+			for(int rt=0;rt<4;rt++){ float RA=rt*90.f+i*23.f;
+				Prop(this,"Cylinder",FVector(X+FMath::Cos(FMath::DegreesToRadians(RA))*150,sd*2960+FMath::Sin(FMath::DegreesToRadians(RA))*150,60),FRotator(62,RA,0),Cyl(34,340),Bark,false,EFRMat::Wood); }
+			Prop(this,"Cone",FVector(X,sd*2960,TH+230),FRotator::ZeroRotator,Cyl(235,460),Canopy,false,EFRMat::Moss);
+			Prop(this,"Cone",FVector(X,sd*2960,TH+520),FRotator::ZeroRotator,Cyl(170,380),CanopyHi,false,EFRMat::Moss);
+			Prop(this,"Cone",FVector(X,sd*2960,TH+770),FRotator::ZeroRotator,Cyl(105,280),Canopy,false,EFRMat::Moss);
+			// violet mushroom cluster at trunk base (off lane)
+			for(int m=0;m<3;m++){ FVector MP(X+180-m*90,-sd*2880,0);
+				Prop(this,"Cylinder",MP+FVector(0,0,55),FRotator::ZeroRotator,Cyl(20,110),FLinearColor(0.75f,0.70f,0.60f),false,EFRMat::Bone);
+				Prop(this,"Cone",MP+FVector(0,0,135),FRotator::ZeroRotator,Cyl(62-m*10,60),Violet*1.1f,false,EFRMat::Glow); }
+		}
+		// root arches at both bends: twin trunks + crossing roots, lane clear
+		for(int b=0;b<2;b++){ FVector BP=b?FVector(-3300,1100,0):FVector(3300,-1100,0);
+			for(int sd=-1;sd<=1;sd+=2){
+				Prop(this,"Cylinder",BP+FVector(sd*540,0,520),FRotator(0,0,sd*7),Cyl(95,1040),Bark,false,EFRMat::Wood);
+				Prop(this,"Cone",BP+FVector(sd*540,0,1180),FRotator::ZeroRotator,Cyl(210,380),Canopy,false,EFRMat::Moss);
+				Prop(this,"Sphere",BP+FVector(sd*540,-110,640),FRotator::ZeroRotator,Cyl(34,34),Violet*1.5f,false,EFRMat::Glow);
+			}
+			for(int g=-5;g<=5;g++) Prop(this,"Cylinder",BP+FVector(g*98,0,1060-FMath::Abs(g)*30),FRotator(0,0,88),Cyl(30,150),Bark,false,EFRMat::Wood);
+			for(int g=-4;g<=4;g+=2) Prop(this,"Sphere",BP+FVector(g*115,0,980-FMath::Abs(g)*30),FRotator::ZeroRotator,Cyl(20,20),MossGlow*1.9f,false,EFRMat::Glow);
+		}
+		// fallen logs + fern tufts + rune standing stones along shoulders
+		for(int i=0;i<14;i++){ float X=-3500+i*540; int32 sd=(i%2?-1:1);
+			Prop(this,"Cylinder",FVector(X,sd*2720,85),FRotator(88,i*37,0),Cyl(82,620),Bark*1.5f,false,EFRMat::Wood);
+			Prop(this,"Cylinder",FVector(X+300,sd*2720,86),FRotator(88,i*37,0),Cyl(70,10),FLinearColor(0.55f,0.42f,0.26f),false,EFRMat::Wood);
+			for(int f=0;f<4;f++) Prop(this,"Cone",FVector(X-220+f*70,-sd*2780,80),FRotator(0,0,(f-1)*9),Cyl(52,170),CanopyHi,false,EFRMat::Moss);
+			if(i%2==0){ FVector SP(X+120,-sd*2620,0);
+				Prop(this,"Cube",SP+FVector(0,0,300),FRotator(0,i*29,4),Box(70,190,600),Stone(1.15f),false,EFRMat::Stone);
+				Prop(this,"Cube",SP+FVector(0,-sd*100,380),FRotator::ZeroRotator,Box(90,16,240),Violet*1.3f,false,EFRMat::Glow);
+				Prop(this,"Cube",SP+FVector(0,-sd*100,380),FRotator::ZeroRotator,Box(16,16,90),Violet*1.3f,false,EFRMat::Glow);
+			}
+		}
+		// fireflies drifting over the lane edges (visual only, high)
+		for(int i=0;i<40;i++){ float X=-3600+((i*613)%7200), Y=(i%2?-1:1)*(1500+((i*197)%900));
+			Prop(this,"Sphere",FVector(X,Y,340+((i*89)%260)),FRotator::ZeroRotator,Cyl(13,13),(i%3==0?Violet:MossGlow)*1.3f,false,EFRMat::Glow); }
+		// Violet-Heart Blackwood Oak foreshadow beyond exit (not a boss fight)
+		{ FVector G(3720,2620,0);
+		  Prop(this,"Cylinder",G+FVector(0,0,760),FRotator(0,0,3),Cyl(300,1520),Bark,false,EFRMat::Wood); // trunk
+		  for(int rt=0;rt<6;rt++){ float RA=rt*60.f+20.f;
+			Prop(this,"Cylinder",G+FVector(FMath::Cos(FMath::DegreesToRadians(RA))*330,FMath::Sin(FMath::DegreesToRadians(RA))*330,110),FRotator(64,RA,0),Cyl(62,760),Bark,false,EFRMat::Wood); }
+		  for(int sd=-1;sd<=1;sd+=2){ // branch arms reaching over exit lane
+			Prop(this,"Cylinder",G+FVector(-160,sd*560,1380),FRotator(0,0,sd*56),Cyl(85,1250),Bark,false,EFRMat::Wood);
+			Prop(this,"Cylinder",G+FVector(-520,sd*980,1680),FRotator(24,0,sd*38),Cyl(48,760),Bark,false,EFRMat::Wood);
+			Prop(this,"Sphere",G+FVector(-300,sd*330,1080),FRotator::ZeroRotator,Cyl(40,40),Violet*1.7f,false,EFRMat::Glow); // violet eyes
+		  }
+		  Prop(this,"Sphere",G+FVector(-285,0,760),FRotator::ZeroRotator,Cyl(150,185),Violet*1.5f,false,EFRMat::Glow); // violet heart core
+		  Prop(this,"Cone",G+FVector(0,0,1830),FRotator::ZeroRotator,Cyl(470,680),Canopy,false,EFRMat::Moss);
+		  Prop(this,"Cone",G+FVector(0,0,2320),FRotator::ZeroRotator,Cyl(330,560),CanopyHi,false,EFRMat::Moss);
+		  Prop(this,"Cone",G+FVector(0,0,2720),FRotator::ZeroRotator,Cyl(195,420),Canopy,false,EFRMat::Moss);
+		  for(int k=0;k<8;k++){ float RA=k*45.f;
+			Prop(this,"Sphere",G+FVector(FMath::Cos(FMath::DegreesToRadians(RA))*520,FMath::Sin(FMath::DegreesToRadians(RA))*520,1560+((k*137)%420)),FRotator::ZeroRotator,Cyl(24,24),Violet*1.4f,false,EFRMat::Glow); }
+		  AActor* T2=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),G+FVector(-420,0,980),FRotator::ZeroRotator);
+		  USceneComponent* R2=NewObject<USceneComponent>(T2); R2->RegisterComponent(); T2->SetRootComponent(R2); T2->SetActorLocation(G+FVector(-420,0,980));
+		  AddText(T2,R2,TEXT("THE BLACKWOOD OAK DREAMS"),FVector::ZeroVector,54,Violet*1.8f,180.f); WorldActors.Add(T2);
+		}
+		Log(TEXT("Forest Realm L1 v0.7.6 blackwood trees/root arches/violet mushrooms/fireflies, 6 spawners weakened rule, Oak foreshadow, exit to hub"));
+	}
 	Log(TEXT("Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups"));
 }
 void AFRGameMode::EnterLevel1(){
@@ -1218,13 +1285,18 @@ void AFRGameMode::EnterSky1(){
 	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-3350,-2000,140)); H->SetActorRotation(FRotator(0,0,0)); }
 	SetEvent(TEXT("SKY DOMINION 1 - Cross the sky isles, attack the 6 spawners (no keys needed)"));
 }
+void AFRGameMode::EnterForest1(){
+	BuildLevel1(4);
+	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-3350,-2000,140)); H->SetActorRotation(FRotator(0,0,0)); }
+	SetEvent(TEXT("FOREST REALM 1 - Walk the blackwood, attack the 6 spawners (no keys needed)"));
+}
 void AFRGameMode::ReturnHub(bool bComplete){
 	int32 WasRealm=CurrentRealm;
-	if(bComplete){ if(WasRealm==3) bSky1Done=true; else if(WasRealm==2) bCastle1Done=true; else if(WasRealm==1) bMountain1Done=true; else bForsaken1Done=true; Gold+=300; XP+=100; }
+	if(bComplete){ if(WasRealm==4) bForest1Done=true; else if(WasRealm==3) bSky1Done=true; else if(WasRealm==2) bCastle1Done=true; else if(WasRealm==1) bMountain1Done=true; else bForsaken1Done=true; Gold+=300; XP+=100; }
 	BuildHub();
 	if(AFRHero* H=Hero()) H->SetActorLocation(FVector(0,0,140));
-	SetEvent(bComplete?(WasRealm==3?TEXT("LEVEL COMPLETE - Sky pad 1 cleared, Forest Realm portal OPEN"):(WasRealm==2?TEXT("LEVEL COMPLETE - Castle pad 1 cleared, Sky Dominion portal OPEN"):(WasRealm==1?TEXT("LEVEL COMPLETE - Mountain pad 1 cleared, Castle Stronghold portal OPEN"):TEXT("LEVEL COMPLETE - Forsaken pad 1 cleared, Mountain Kingdom portal OPEN")))):TEXT("Returned to World Hub"));
-	Log(FString::Printf(TEXT("RETURN HUB complete=%d realm=%d forsakenDone=%d mountainDone=%d castleDone=%d skyDone=%d"),bComplete?1:0,WasRealm,bForsaken1Done?1:0,bMountain1Done?1:0,bCastle1Done?1:0,bSky1Done?1:0));
+	SetEvent(bComplete?(WasRealm==4?TEXT("LEVEL COMPLETE - Forest pad 1 cleared, Desert Lands portal OPEN"):(WasRealm==3?TEXT("LEVEL COMPLETE - Sky pad 1 cleared, Forest Realm portal OPEN"):(WasRealm==2?TEXT("LEVEL COMPLETE - Castle pad 1 cleared, Sky Dominion portal OPEN"):(WasRealm==1?TEXT("LEVEL COMPLETE - Mountain pad 1 cleared, Castle Stronghold portal OPEN"):TEXT("LEVEL COMPLETE - Forsaken pad 1 cleared, Mountain Kingdom portal OPEN"))))):TEXT("Returned to World Hub"));
+	Log(FString::Printf(TEXT("RETURN HUB complete=%d realm=%d forsakenDone=%d mountainDone=%d castleDone=%d skyDone=%d forestDone=%d"),bComplete?1:0,WasRealm,bForsaken1Done?1:0,bMountain1Done?1:0,bCastle1Done?1:0,bSky1Done?1:0,bForest1Done?1:0));
 }
 
 // v0.7.0 announcer: "<Color> <Class> needs health" (Alexander-approved natural
@@ -1435,7 +1507,7 @@ void AFRGameMode::TickTest(float Dt){
 	if(At(14.6f)&&H&&Gens.Num()){ H->SetActorLocation(Gens[0].Pos+FVector(-780,-260,160)); H->SetActorRotation(FRotator(0,18,0)); AimDir=FVector(1,0.33f,0).GetSafeNormal(); Log(FString::Printf(TEXT("SPAWNER ALIVE SHOT gen0 hp=%.0f alive=%d"),Gens[0].HP,Gens[0].bAlive?1:0)); }
 	if(At(15.0f)) Shot(TEXT("fr-04a-spawner-alive.png"));
 	// destroy all 3 spawners with normal attacks only (no keys: Keys stays 0)
-	if(TestTimer>15.3f&&!bInHub&&H&&(CurrentRealm==0||(CurrentRealm==1&&TestTimer>24.0f)||(CurrentRealm==2&&TestTimer>37.2f)||(CurrentRealm==3&&TestTimer>50.4f))){
+	if(TestTimer>15.3f&&!bInHub&&H&&(CurrentRealm==0||(CurrentRealm==1&&TestTimer>24.0f)||(CurrentRealm==2&&TestTimer>37.2f)||(CurrentRealm==3&&TestTimer>50.4f)||(CurrentRealm==4&&TestTimer>63.6f))){
 		TestAttackT-=Dt;
 		int32 Alive=-1; for(int i=0;i<Gens.Num();i++) if(Gens[i].bAlive&&Gens[i].HP>0){ Alive=i; break; }
 		if(Alive>=0&&TestAttackT<=0){
@@ -1462,6 +1534,11 @@ void AFRGameMode::TickTest(float Dt){
 		if(Alive<0&&CurrentRealm==3&&!bSkyTestLogged){
 			bSkyTestLogged=true;
 			Log(FString::Printf(TEXT("SKY SPAWNERS DESTROYED attacks=%d keys=%d"),TestAttacks,Keys));
+			H->SetActorLocation(ExitPos+FVector(0,0,160));
+		}
+		if(Alive<0&&CurrentRealm==4&&!bForestTestLogged){
+			bForestTestLogged=true;
+			Log(FString::Printf(TEXT("FOREST SPAWNERS DESTROYED attacks=%d keys=%d"),TestAttacks,Keys));
 			H->SetActorLocation(ExitPos+FVector(0,0,160));
 		}
 	}
@@ -1510,9 +1587,22 @@ void AFRGameMode::TickTest(float Dt){
 		Shot(TEXT("fr-13-sky1.png")); }
 	if(At(49.6f)&&H&&CurrentRealm==3&&Gens.Num()){ H->SetActorLocation(Gens[0].Pos+FVector(-780,-260,160)); H->SetActorRotation(FRotator(0,18,0)); AimDir=FVector(1,0.33f,0).GetSafeNormal(); Log(FString::Printf(TEXT("SKY SPAWNER ALIVE SHOT gen0 hp=%.0f kind=%d"),Gens[0].HP,Gens[0].Kind)); }
 	if(At(50.1f)) Shot(TEXT("fr-14-sky-spawner.png"));
-	if(At(60.7f)){ Log(FString::Printf(TEXT("SKY PASSABLE complete=%d inHub=%d keys=%d"),bSky1Done?1:0,bInHub?1:0,Keys)); Shot(TEXT("fr-15-sky-exit.png")); }
-	if(At(61.3f)){ HP=5; DamageHero(999.f); Shot(TEXT("fr-05-death.png")); }
-	if(At(64.3f)){ Log(FString::Printf(TEXT("TEST DONE hub=%d enemies=%d gens=%d hp=%.0f deaths=%d dead=%d complete=%d mountainComplete=%d castleComplete=%d skyComplete=%d"),bInHub?1:0,Enemies.Num(),Gens.Num(),HP,Deaths,bDead?1:0,bForsaken1Done?1:0,bMountain1Done?1:0,bCastle1Done?1:0,bSky1Done?1:0)); Shot(TEXT("fr-06-final.png")); }
+	if(At(60.7f)){ Log(FString::Printf(TEXT("SKY PASSABLE complete=%d inHub=%d keys=%d forestUnlocked=%d"),bSky1Done?1:0,bInHub?1:0,Keys,bSky1Done?1:0)); Shot(TEXT("fr-15-sky-exit.png")); }
+	// v0.7.6 Forest Realm L1 phase: portal unlock is bSky1Done above
+	if(At(61.4f)&&bInHub&&bSky1Done){ EnterForest1(); Log(FString::Printf(TEXT("FOREST ENTER realm=%d gens=%d"),CurrentRealm,Gens.Num())); }
+	if(At(62.2f)&&H&&CurrentRealm==4){ H->SetActorLocation(FVector(-2400,-2000,160)); H->SetActorRotation(FRotator::ZeroRotator); AimDir=FVector(1,0,0);
+		TArray<FHitResult> Hits; FCollisionQueryParams Q; Q.AddIgnoredActor(H);
+		const FVector WP[]={{-3350,-2000,90},{3300,-2000,90},{3300,0,90},{-3300,0,90},{-3300,2000,90},{3300,2000,90}};
+		for(int w=0;w<5;w++){ TArray<FHitResult> Seg; GetWorld()->SweepMultiByChannel(Seg,WP[w],WP[w+1],FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(40.f),Q); Hits.Append(Seg); }
+		bool bBlocked=false; for(auto& Hit:Hits){ AActor* HA=Hit.GetActor(); if(!HA) continue; FVector BO,BE; HA->GetActorBounds(false,BO,BE); if(BO.Z+BE.Z>=60.f) bBlocked=true; }
+		Log(FString::Printf(TEXT("FOREST PASSABLE SWEEP blocked=%d hits=%d"),bBlocked?1:0,Hits.Num()));
+		TeamColor=2; HeroClass=7; LastAnnounceT=-99; HP=MaxHP*0.2f; DamageHero(1.f); HP=MaxHP; HeroClass=0; ApplyClass(false);
+		Shot(TEXT("fr-16-forest1.png")); }
+	if(At(62.8f)&&H&&CurrentRealm==4&&Gens.Num()){ H->SetActorLocation(Gens[0].Pos+FVector(-780,-260,160)); H->SetActorRotation(FRotator(0,18,0)); AimDir=FVector(1,0.33f,0).GetSafeNormal(); Log(FString::Printf(TEXT("FOREST SPAWNER ALIVE SHOT gen0 hp=%.0f kind=%d"),Gens[0].HP,Gens[0].Kind)); }
+	if(At(63.3f)) Shot(TEXT("fr-17-forest-spawner.png"));
+	if(At(73.9f)){ Log(FString::Printf(TEXT("FOREST PASSABLE complete=%d inHub=%d keys=%d"),bForest1Done?1:0,bInHub?1:0,Keys)); Shot(TEXT("fr-18-forest-exit.png")); }
+	if(At(74.5f)){ HP=5; DamageHero(999.f); Shot(TEXT("fr-05-death.png")); }
+	if(At(77.5f)){ Log(FString::Printf(TEXT("TEST DONE hub=%d enemies=%d gens=%d hp=%.0f deaths=%d dead=%d complete=%d mountainComplete=%d castleComplete=%d skyComplete=%d forestComplete=%d"),bInHub?1:0,Enemies.Num(),Gens.Num(),HP,Deaths,bDead?1:0,bForsaken1Done?1:0,bMountain1Done?1:0,bCastle1Done?1:0,bSky1Done?1:0,bForest1Done?1:0)); Shot(TEXT("fr-06-final.png")); }
 }
 
 void AFRGameMode::Tick(float Dt){
@@ -1578,6 +1668,12 @@ void AFRGameMode::Tick(float Dt){
 			if(bCastle1Done) EnterSky1();
 			else if(EventTimer<=0) SetEvent(TEXT("SKY DOMINION LOCKED - clear Castle Stronghold 1 first"));
 		}
+		float AF=FMath::DegreesToRadians(160.f);
+		FVector PadF(FMath::Cos(AF)*4550,FMath::Sin(AF)*4550,0);
+		if(FVector::Dist2D(HP0,PadF)<150 && !bTestMode){
+			if(bSky1Done) EnterForest1();
+			else if(EventTimer<=0) SetEvent(TEXT("FOREST REALM LOCKED - clear Sky Dominion 1 first"));
+		}
 		return;
 	}
 	// generators spawn
@@ -1605,7 +1701,7 @@ void AFRGameMode::Tick(float Dt){
 			if(!bSpawnOk) continue;
 			int32 Kind=FMath::RandRange(0,3);
 			bool bWeak=(Weak<0.4f); // weakened generator -> weaker enemies (canon)
-			FREnemy E; E.Actor=EnemyActor(this,P,CurrentRealm==3?FLinearColor(0.70f,0.62f,0.66f):(CurrentRealm==2?FLinearColor(0.62f,0.58f,0.66f):(CurrentRealm==1?FLinearColor(0.72f,0.84f,0.96f):FLinearColor(0.80f,0.76f,0.64f))),Kind);
+			FREnemy E; E.Actor=EnemyActor(this,P,CurrentRealm==4?FLinearColor(0.52f,0.60f,0.46f):(CurrentRealm==3?FLinearColor(0.70f,0.62f,0.66f):(CurrentRealm==2?FLinearColor(0.62f,0.58f,0.66f):(CurrentRealm==1?FLinearColor(0.72f,0.84f,0.96f):FLinearColor(0.80f,0.76f,0.64f)))),Kind);
 			E.HP=(Kind==3?85:Kind==1?22:Kind==2?40:34)*(bWeak?0.55f:1.f);
 			E.Speed=(Kind==3?150:Kind==1?300:Kind==2?205:235)*(bWeak?0.72f:1.f)*FMath::RandRange(0.9f,1.12f);
 			E.Dmg=bWeak?4.f:8.f; E.Bob=FMath::RandRange(0.f,6.f);
@@ -1806,7 +1902,7 @@ void AFRHUD::DrawHUD(){
 	float W=Canvas->SizeX;
 	Panel(18,16,520,118,FColor(5,8,18,185));
 	Text(FString::Printf(TEXT("FORBIDDEN REALMS  v%s  UNREAL"),VERSION),34,26,FColor(255,205,90),1.35f);
-	Text(GM->bInHub?TEXT("WORLD HUB - FLOATING CHURCH"):(GM->CurrentRealm==3?TEXT("SKY DOMINION - LEVEL 1"):(GM->CurrentRealm==2?TEXT("CASTLE STRONGHOLD - LEVEL 1"):(GM->CurrentRealm==1?TEXT("MOUNTAIN KINGDOM - LEVEL 1"):TEXT("FORSAKEN PROVINCE - LEVEL 1")))),34,58,FColor(180,225,255),1.1f);
+	Text(GM->bInHub?TEXT("WORLD HUB - FLOATING CHURCH"):(GM->CurrentRealm==4?TEXT("FOREST REALM - LEVEL 1"):(GM->CurrentRealm==3?TEXT("SKY DOMINION - LEVEL 1"):(GM->CurrentRealm==2?TEXT("CASTLE STRONGHOLD - LEVEL 1"):(GM->CurrentRealm==1?TEXT("MOUNTAIN KINGDOM - LEVEL 1"):TEXT("FORSAKEN PROVINCE - LEVEL 1"))))),34,58,FColor(180,225,255),1.1f);
 	Text(FString::Printf(TEXT("%s %s (%s)  Lv %d   HP %.0f/%.0f   Keys %d  Potions %d  Gold %d"),
 		TeamName(GM->TeamColor),HeroNames[GM->HeroClass],GM->bFemaleVariant?TEXT("F"):TEXT("M"),GM->Level,GM->HP,GM->MaxHP,GM->Keys,GM->Potions,GM->Gold),34,86,FColor::White,1.f);
 	Bar(34,112,300,12,GM->HP/GM->MaxHP,FColor(60,220,110));

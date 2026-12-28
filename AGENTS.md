@@ -149,3 +149,6 @@ Castle Stronghold L1 playable via hub portal, sequential unlock after Mountain L
 
 ## v0.7.5 (Dec 28, 2026)
 Sky Dominion L1 playable via hub portal, sequential unlock after Castle L1 (locked message before), floating-isle dressing over proven S-path (cloud sea, floating shards, crystal spires, chain arches, vermilion accent), 6 destroyable weakened spawners no keys, announcer plays, Vermilion-Eyes Obsidian Dragon foreshadow statue at exit (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V075-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.6 (Dec 28, 2026)
+Forest Realm L1 playable via hub portal, sequential unlock after Sky L1 (locked message before), blackwood dressing over proven S-path (giant edge trunks/canopy off lane, root arches, violet mushrooms/runestones/fireflies, violet-heart accent), 6 destroyable weakened spawners no keys, announcer plays, Violet-Heart Blackwood Oak foreshadow statue at exit (not fought), exit returns hub, Desert portal message on clear. Build/package/test PASS single instance, zero verified, report unreal/V076-REPORT.md. Below 9/10 gate, Alexander score pending.
