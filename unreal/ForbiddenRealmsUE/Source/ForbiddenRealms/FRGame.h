@@ -20,13 +20,13 @@ public:
 	UPROPERTY() class UCameraComponent* Camera;
 	UPROPERTY() class USpringArmComponent* Arm;
 	UPROPERTY() TArray<UStaticMeshComponent*> Parts;
-	void BuildBody(int32 TeamColorIdx);
+	void BuildBody(int32 TeamColorIdx,int32 HeroClassIdx=0);
 };
 
-struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; };
-struct FRGen { AActor* Actor=nullptr; FVector Pos; float HP=120; float MaxHP=120; float Timer=2; bool bAlive=true; };
+struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; float Dmg=8.f; };
+struct FRGen { AActor* Actor=nullptr; AActor* Light=nullptr; FVector Pos; float HP=78; float MaxHP=78; float Timer=2; bool bAlive=true; };
 struct FRPickup { AActor* Actor=nullptr; FVector Pos; FString Type; bool bTaken=false; float Bob=0; };
-struct FRProj { AActor* Actor=nullptr; FVector Vel; float Life=0; float Dmg=20; bool bPierce=false; };
+struct FRProj { AActor* Actor=nullptr; FVector Vel; float Life=0; float Dmg=20; bool bPierce=false; bool bBomb=false; };
 struct FREffect { AActor* Actor=nullptr; float Life=0; float MaxLife=0.5f; float Grow=600; };
 
 UCLASS()
@@ -46,10 +46,12 @@ public:
 	float TimeNow = 0;
 	// hero state
 	float HP = 100, MaxHP = 100, Turbo = 50, XP = 0;
-	int32 Level = 1, Keys = 0, Potions = 1, Gold = 0, TeamColor = 2; // green
+	int32 Level = 1, Keys = 0, Potions = 1, Gold = 300, TeamColor = 2; // green
 	float AtkCd = 0, HurtCd = 0;
 	bool bDead=false; float DeathTimer=0; int32 Deaths=0;
 	float AnimT=0, AtkAnimT=0;
+	FVector AimDir=FVector(1,0,0); // twin-stick aim, independent of movement
+	float TestAttackT=0; int32 TestAttacks=0; bool bTestPassLogged=false; FVector TestTwinStart=FVector::ZeroVector;
 	bool bForsaken1Done = false;
 	FString EventText; float EventTimer = 0;
 	FString LogPath;
@@ -77,8 +79,18 @@ public:
 	AFRHero* Hero() const;
 	void Attack(bool bTurbo);
 	void DamageHero(float Dmg);
+	void AnnounceNeedsHealth();
+	float LastAnnounceT=-99.f; int32 WallBlockCount=0;
 	void UsePotion();
+	int32 UpgradeTier=0, WeaponTier=0, HeroClass=0;
+	float StoreDmgMul() const { return 1.f+0.25f*UpgradeTier+0.35f*WeaponTier; }
+	float ClassDmgMul() const;
+	void ApplyClass(bool bLogIt);
+	int32 NearestStation() const;
+	bool SpendGold(int32 Cost,const TCHAR* What);
+	void InteractStore();
 	void DamageEnemy(int32 Idx, float Dmg);
+	void DamageGenerator(int32 Idx, float Dmg);
 	void Shot(const FString& Name);
 	void TickTest(float Dt);
 };

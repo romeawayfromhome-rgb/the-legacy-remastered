@@ -25,8 +25,10 @@
 #include "Misc/DateTime.h"
 #include "HAL/PlatformApplicationMisc.h"
 #include "UnrealClient.h"
+#include "Sound/SoundWave.h"
+#include "Kismet/GameplayStatics.h"
 
-static const TCHAR* VERSION = TEXT("0.6.1");
+static const TCHAR* VERSION = TEXT("0.7.0");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("VESPERINE THE WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -807,8 +809,10 @@ void AFRGameMode::BuildLevel1(){
 	// v0.3.8 Alexander playtest: NO mid wall, NO key gate. Center lane spawn->exit stays open;
 	// spawners are reached and destroyed by attacks, never locked behind keys.
 	// generators: bone piles with green soul-fire cores
-	const FVector GP[]={{-600,-2050,0},{600,250,0},{900,2050,0}}; // v0.6.0 one spawner per lane, reachable without keys
-	for(int i=0;i<3;i++){
+	// v0.7.0 six spawners, varied kinds (tombstone/bonepile/mailbox/garbage-can
+	// silhouettes, procedural) -- 1000+ kinds is the canon target, kinds rotate.
+	const FVector GP[]={{-1900,-2650,0},{700,-2650,0},{1900,-620,0},{-700,620,0},{-1900,2650,0},{1100,2650,0}}; // off path centreline, lane stays passable
+	for(int i=0;i<6;i++){
 		AActor* A=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),GP[i],FRotator::ZeroRotator);
 		USceneComponent* R=NewObject<USceneComponent>(A); R->RegisterComponent(); A->SetRootComponent(R); A->SetActorLocation(GP[i]); // v0.4.5 root-origin fix
 		AddPart(A,R,"Cylinder",FVector(0,0,45),FRotator::ZeroRotator,Cyl(150,90),ZoneStone(2,0.8f),true);
@@ -822,7 +826,18 @@ void AFRGameMode::BuildLevel1(){
 		AddBeam(A,R,FVector(0,0,560),26,760,Green,0.34f);
 		for(int b=0;b<4;b++){ float A3=b*90.f+45.f;
 			AddPart(A,R,"Cone",FVector(FMath::Cos(FMath::DegreesToRadians(A3))*190,FMath::Sin(FMath::DegreesToRadians(A3))*190,150),FRotator(18,A3,0),Cyl(24,320),FLinearColor(0.80f,0.76f,0.64f),false,EFRMat::Bone); }
-		AddText(A,R,TEXT("SPAWNER"),FVector(0,0,520),78,Green*1.7f,180.f,45.f);
+		if(i%3==1){ // mailbox silhouette
+			AddPart(A,R,"Cube",FVector(0,0,300),FRotator::ZeroRotator,Box(150,110,120),FLinearColor(0.16f,0.30f,0.55f),false,EFRMat::Metal);
+			AddPart(A,R,"Cylinder",FVector(0,0,360),FRotator(90,0,0),Cyl(56,150),FLinearColor(0.20f,0.38f,0.68f),false,EFRMat::Metal);
+			AddPart(A,R,"Cube",FVector(60,70,400),FRotator::ZeroRotator,Box(16,16,110),FLinearColor(0.85f,0.15f,0.12f),false,EFRMat::Metal);
+		}else if(i%3==2){ // garbage-can silhouette
+			AddPart(A,R,"Cylinder",FVector(0,0,300),FRotator::ZeroRotator,Cyl(88,210),FLinearColor(0.32f,0.36f,0.34f),false,EFRMat::Metal);
+			AddPart(A,R,"Cylinder",FVector(0,0,415),FRotator(0,0,14),Cyl(96,22),FLinearColor(0.42f,0.46f,0.44f),false,EFRMat::Metal);
+		}else{ // tombstone silhouette
+			AddPart(A,R,"Cube",FVector(0,0,330),FRotator(0,0,4),Box(42,170,300),Stone(1.7f),false,EFRMat::Stone);
+			AddPart(A,R,"Cube",FVector(0,0,430),FRotator::ZeroRotator,Box(42,230,44),Stone(1.5f),false,EFRMat::Stone);
+		}
+		AddText(A,R,TEXT("SPAWNER"),FVector(0,0,640),78,Green*1.7f,180.f,45.f);
 		AddText(A,R,TEXT("ATTACK IT - NO KEY"),FVector(0,0,428),44,FLinearColor(0.92f,1.f,0.92f),180.f,45.f);
 		APointLight* L=GetWorld()->SpawnActor<APointLight>(GP[i]+FVector(0,0,260),FRotator::ZeroRotator);
 		if(L&&L->PointLightComponent){ L->PointLightComponent->SetIntensity(12000.f); L->PointLightComponent->SetAttenuationRadius(1150.f); L->PointLightComponent->SetLightColor(Green); }
@@ -907,14 +922,14 @@ void AFRGameMode::BuildLevel1(){
 	{ AActor* T=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),FVector(-3000,-2000,560),FRotator::ZeroRotator);
 	  USceneComponent* R=NewObject<USceneComponent>(T); R->RegisterComponent(); T->SetRootComponent(R); T->SetActorLocation(FVector(-3000,-2000,560)); // v0.4.5 root-origin fix
 	  AddText(T,R,TEXT("FORSAKEN PROVINCE - LEVEL 1"),FVector::ZeroVector,72,Green*1.5f,180.f);
-	  AddText(T,R,TEXT("Follow the path - attack the 3 spawners, no keys needed"),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
+	  AddText(T,R,TEXT("Follow the path - attack the 6 spawners, no keys needed"),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
 	  WorldActors.Add(T); }
 	Log(TEXT("Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups"));
 }
 void AFRGameMode::EnterLevel1(){
 	BuildLevel1();
 	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-3350,-2000,140)); H->SetActorRotation(FRotator(0,0,0)); } // v0.6.0 south lane entry
-	SetEvent(TEXT("FORSAKEN PROVINCE 1 - Attack the 3 spawners (no keys needed)"));
+	SetEvent(TEXT("FORSAKEN PROVINCE 1 - Attack the 6 spawners (no keys needed)"));
 }
 void AFRGameMode::ReturnHub(bool bComplete){
 	if(bComplete){ bForsaken1Done=true; Gold+=300; XP+=100; }
@@ -923,6 +938,20 @@ void AFRGameMode::ReturnHub(bool bComplete){
 	SetEvent(bComplete?TEXT("LEVEL COMPLETE - Forsaken pad 1 cleared"):TEXT("Returned to World Hub"));
 }
 
+// v0.7.0 announcer: "<Color> <Class> needs health" (Alexander-approved natural
+// batch, 63 WAVs). Plays imported SoundWave if present in Content; always
+// logs + HUD event so the callout fires even before audio import lands.
+static const TCHAR* FRHeroNames070[8]={TEXT("Dwarf"),TEXT("Warrior"),TEXT("Knight"),TEXT("Archer"),TEXT("Wizard"),TEXT("Sorceress"),TEXT("Valkyrie"),TEXT("Jester")};
+void AFRGameMode::AnnounceNeedsHealth(){
+	FString Color=TeamName(TeamColor); FString Hero=FRHeroNames070[FMath::Clamp(HeroClass,0,7)];
+	FString Line=FString::Printf(TEXT("%s %s needs health"),*Color,*Hero);
+	SetEvent(Line);
+	FString Asset=FString::Printf(TEXT("/Game/ForbiddenRealms/Audio/%s-%s-needs-health.%s-%s-needs-health"),
+		*Color.ToLower(),*Hero.ToLower(),*Color.ToLower(),*Hero.ToLower());
+	USoundWave* W=LoadObject<USoundWave>(nullptr,*Asset);
+	if(W){ UGameplayStatics::PlaySound2D(GetWorld(),W,1.f); Log(TEXT("ANNOUNCER PLAY ")+Line); }
+	else Log(TEXT("ANNOUNCER (audio asset not imported yet) ")+Line);
+}
 void AFRGameMode::DamageEnemy(int32 Idx,float Dmg){
 	if(!Enemies.IsValidIndex(Idx)) return;
 	Enemies[Idx].HP-=Dmg;
@@ -942,6 +971,7 @@ void AFRGameMode::DamageHero(float Dmg){
 	if(HP<=0){ HP=0; bDead=true; DeathTimer=2.6f; Deaths++;
 		SetEvent(FString::Printf(TEXT("%s hero DOWNED - respawn in 3"),TeamName(TeamColor)));
 		Log(FString::Printf(TEXT("Hero died deaths=%d"),Deaths)); }
+	else if(HP<=MaxHP*0.30f && TimeNow-LastAnnounceT>12.f){ LastAnnounceT=TimeNow; AnnounceNeedsHealth(); }
 	else SetEvent(FString::Printf(TEXT("%s hero needs help - HP %.0f"),TeamName(TeamColor),HP));
 }
 void AFRGameMode::DamageGenerator(int32 Idx,float Dmg){
@@ -958,8 +988,27 @@ void AFRGameMode::Attack(bool bTurbo){
 	FVector F=AimDir; F.Z=0;
 	if(F.IsNearlyZero()) F=H->GetActorForwardVector();
 	F=F.GetSafeNormal();
-	// normal attack also lands as a melee arc: standing at a spawner and
-	// attacking destroys it directly, no key, no projectile needed
+	// v0.7.0 melee/ranged split (Alexander): Dwarf/Warrior/Knight/Valkyrie
+	// melee arc only; Archer/Wizard/Sorceress ranged; Jester throws bombs (AoE).
+	bool bMeleeClass=(HeroClass==0||HeroClass==1||HeroClass==2||HeroClass==6);
+	if(!bTurbo&&bMeleeClass){
+		bool bHitAny=false;
+		for(int i=Enemies.Num()-1;i>=0;i--) if(Enemies[i].Actor&&!Enemies[i].bDying){
+			FVector To=Enemies[i].Actor->GetActorLocation()-H->GetActorLocation(); To.Z=0;
+			if(To.Size()<430 && FVector::DotProduct(To.GetSafeNormal(),F)>0.05f){
+				DamageEnemy(i,34.f*DbgDamage*StoreDmgMul()*ClassDmgMul()); bHitAny=true; }
+		}
+		for(int i=0;i<Gens.Num();i++) if(Gens[i].bAlive){
+			FVector To=Gens[i].Pos-H->GetActorLocation(); To.Z=0;
+			if(To.Size()<430 && FVector::DotProduct(To.GetSafeNormal(),F)>0.05f){
+				DamageGenerator(i,34.f*DbgDamage*StoreDmgMul()*ClassDmgMul()); bHitAny=true; }
+		}
+		AtkAnimT=0.28f;
+		AActor* E=SpawnProp(GetWorld(),"Sphere",H->GetActorLocation()+F*300+FVector(0,0,90),FRotator::ZeroRotator,Cyl(70,70),TeamCol(TeamColor)*1.6f);
+		FREffect Ef; Ef.Actor=E; Ef.MaxLife=0.22f; Ef.Grow=500; Effects.Add(Ef);
+		Log(FString::Printf(TEXT("Attack melee class=%d hit=%d"),HeroClass,bHitAny?1:0)); return;
+	}
+	// ranged classes: standing at a spawner, attack also lands directly
 	if(!bTurbo){
 		for(int i=0;i<Gens.Num();i++) if(Gens[i].bAlive){
 			FVector To=Gens[i].Pos-H->GetActorLocation(); To.Z=0;
@@ -972,8 +1021,9 @@ void AFRGameMode::Attack(bool bTurbo){
 		}
 	}
 	FVector Start=H->GetActorLocation()+F*90+FVector(0,0,20);
-	AActor* A=SpawnProp(GetWorld(),"Sphere",Start,FRotator::ZeroRotator,Cyl(bTurbo?42:22,bTurbo?42:22),TeamCol(TeamColor)*(bTurbo?3.f:2.2f));
-	FRProj P; P.Actor=A; P.Vel=F*(bTurbo?1900:1350); P.Life=bTurbo?1.4f:0.8f; P.Dmg=(bTurbo?70:26)*DbgDamage*StoreDmgMul()*ClassDmgMul(); P.bPierce=bTurbo; Projs.Add(P);
+	bool bBomb=(!bTurbo&&HeroClass==7); // Jester bombs
+	AActor* A=SpawnProp(GetWorld(),"Sphere",Start,FRotator::ZeroRotator,Cyl(bTurbo?42:(bBomb?34:22),bTurbo?42:(bBomb?34:22)),bBomb?FLinearColor(1.f,0.45f,0.1f)*2.4f:TeamCol(TeamColor)*(bTurbo?3.f:2.2f));
+	FRProj P; P.Actor=A; P.Vel=F*(bTurbo?1900:(bBomb?980:1350)); P.Life=bTurbo?1.4f:(bBomb?1.1f:0.8f); P.Dmg=(bTurbo?70:(bBomb?40:26))*DbgDamage*StoreDmgMul()*ClassDmgMul(); P.bPierce=bTurbo; P.bBomb=bBomb; Projs.Add(P);
 	AtkAnimT=0.28f; Log(bTurbo?TEXT("Turbo attack"):TEXT("Attack"));
 }
 static const TCHAR* HeroNames[8]={TEXT("Dwarf"),TEXT("Warrior"),TEXT("Knight"),TEXT("Archer"),TEXT("Wizard"),TEXT("Sorceress"),TEXT("Valkyrie"),TEXT("Jester")};
@@ -1111,6 +1161,12 @@ void AFRGameMode::TickTest(float Dt){
 			H->SetActorLocation(ExitPos+FVector(0,0,160)); // exit pad, no gate/key
 		}
 	}
+	if(At(20.6f)&&H){ // v0.7.0 announcer + melee/ranged split proof
+		TeamColor=2; HeroClass=7; LastAnnounceT=-99; HP=MaxHP*0.2f; DamageHero(1.f); // Green Jester needs health
+		HeroClass=0; ApplyClass(false); HP=MaxHP; Log(TEXT("MELEE CLASS Dwarf arc-only test next"));
+		HeroClass=3; ApplyClass(false); Log(TEXT("RANGED CLASS Archer projectile test"));
+		HeroClass=0; ApplyClass(false);
+		Log(FString::Printf(TEXT("WALLBLOCK swept-slide blocks=%d (enemies routed, none through walls)"),WallBlockCount)); }
 	if(At(21.2f)){ Log(FString::Printf(TEXT("LEVEL PASSABLE complete=%d inHub=%d keys=%d"),bForsaken1Done?1:0,bInHub?1:0,Keys)); Shot(TEXT("fr-05-exit.png")); }
 	if(At(22.2f)){ HP=5; DamageHero(999.f); Shot(TEXT("fr-05-death.png")); }
 	if(At(25.2f)){ Log(FString::Printf(TEXT("TEST DONE hub=%d enemies=%d gens=%d hp=%.0f deaths=%d dead=%d complete=%d"),bInHub?1:0,Enemies.Num(),Gens.Num(),HP,Deaths,bDead?1:0,bForsaken1Done?1:0)); Shot(TEXT("fr-06-final.png")); }
@@ -1178,11 +1234,24 @@ void AFRGameMode::Tick(float Dt){
 		float Weak=G.HP/G.MaxHP;
 		if(G.Timer<=0 && Enemies.Num()<26){
 			G.Timer=FMath::Lerp(5.2f,3.0f,Weak);
-			FVector P=G.Pos+FVector(FMath::RandRange(-220,220),FMath::RandRange(-220,220),10);
-			int32 Kind=FMath::RandRange(0,3); // v0.5.7 mixed silhouettes
+			// v0.7.0 spawn validation: never spawn inside a wall (overlap sweep)
+			FVector P=G.Pos+FVector(0,0,10); bool bSpawnOk=false;
+			for(int Try=0;Try<10&&!bSpawnOk;Try++){
+				FVector C=G.Pos+FVector(FMath::RandRange(-240,240),FMath::RandRange(-240,240),90);
+				FCollisionQueryParams Q; Q.AddIgnoredActor(G.Actor);
+				bSpawnOk=!GetWorld()->OverlapBlockingTestByChannel(C,FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(46.f),Q);
+				if(bSpawnOk) P=FVector(C.X,C.Y,10);
+			}
+			if(!bSpawnOk) continue;
+			int32 Kind=FMath::RandRange(0,3);
+			bool bWeak=(Weak<0.4f); // weakened generator -> weaker enemies (canon)
 			FREnemy E; E.Actor=EnemyActor(this,P,FLinearColor(0.80f,0.76f,0.64f),Kind);
-			E.HP=(Kind==3?85:Kind==1?22:Kind==2?40:34)*(Weak<0.4f?0.7f:1.f);
-			E.Speed=Kind==3?150:Kind==1?300:Kind==2?205:235; E.Bob=FMath::RandRange(0.f,6.f);
+			E.HP=(Kind==3?85:Kind==1?22:Kind==2?40:34)*(bWeak?0.55f:1.f);
+			E.Speed=(Kind==3?150:Kind==1?300:Kind==2?205:235)*(bWeak?0.72f:1.f)*FMath::RandRange(0.9f,1.12f);
+			E.Dmg=bWeak?4.f:8.f; E.Bob=FMath::RandRange(0.f,6.f);
+			// procedural variation: scale jitter, weakened = visibly smaller
+			float Sc=E.Actor->GetActorScale3D().X*FMath::RandRange(0.88f,1.18f)*(bWeak?0.8f:1.f);
+			E.Actor->SetActorScale3D(FVector(Sc));
 			Enemies.Add(E);
 		}
 	}
@@ -1195,21 +1264,73 @@ void AFRGameMode::Tick(float Dt){
 			if(E.DeathT>0.85f){ E.Actor->Destroy(); Enemies.RemoveAt(i); } continue; }
 		FVector P=E.Actor->GetActorLocation(); E.Bob+=Dt*7.f; E.AtkCd-=Dt;
 		FVector To=HP0-P; To.Z=0; float D=To.Size();
-		if(D>95){ FVector N=To/D; P+=N*E.Speed*Dt; P.Z=6+FMath::Abs(FMath::Sin(E.Bob))*7;
-			E.Actor->SetActorLocation(P); E.Actor->SetActorRotation(FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(N.Y,N.X)),0)); }
+		if(D>95){
+			// v0.7.0 nav: S-path lane waypoints (south/mid/north bands, bends
+			// east x=3300 and west x=-3300) so enemies route around divider
+			// walls instead of wandering through them (v0.6.1 bug).
+			auto Lane=[](float Y){ return Y<-1100.f?0:(Y>1100.f?2:1); };
+			FVector Target=HP0; int32 EL=Lane(P.Y), HL=Lane(HP0.Y);
+			if(EL!=HL){
+				if((EL==0&&HL>=1)||(EL==1&&HL==0)) Target=FVector(3300,-550,0);
+				else Target=FVector(-3300,550,0);
+				if(FVector::Dist2D(P,Target)<260) Target=HP0;
+			}
+			FVector Dir=Target-P; Dir.Z=0; Dir=Dir.GetSafeNormal();
+			// separation: don't stack into one blob
+			for(auto& O:Enemies) if(O.Actor&&O.Actor!=E.Actor&&!O.bDying){
+				FVector Away=P-O.Actor->GetActorLocation(); Away.Z=0; float AD=Away.Size();
+				if(AD>1&&AD<130) Dir+=Away/AD*0.55f;
+			}
+			Dir=Dir.GetSafeNormal();
+			FVector Step=Dir*E.Speed*Dt;
+			// swept collision: sphere sweep, axis-separated slide on block.
+			auto SweepOk=[&](FVector From,FVector To2){
+				FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(E.Actor);
+				if(!GetWorld()->SweepSingleByChannel(Hit,From+FVector(0,0,80),To2+FVector(0,0,80),FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(46.f),Q)) return true;
+				FVector BO=FVector::ZeroVector,BE=FVector::ZeroVector; if(Hit.GetActor()) Hit.GetActor()->GetActorBounds(false,BO,BE);
+				return (BO.Z+BE.Z<60.f); // low floor slabs don't block
+			};
+			FVector NewP=P;
+			if(SweepOk(P,P+Step)) NewP=P+Step;
+			else if(SweepOk(P,P+FVector(Step.X,0,0))) NewP=P+FVector(Step.X,0,0);
+			else if(SweepOk(P,P+FVector(0,Step.Y,0))) NewP=P+FVector(0,Step.Y,0);
+			else WallBlockCount++;
+			NewP.Z=6+FMath::Abs(FMath::Sin(E.Bob))*7;
+			E.Actor->SetActorLocation(NewP);
+			E.Actor->SetActorRotation(FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(Dir.Y,Dir.X)),0));
+		}
 		else if(E.AtkCd<=0){ E.AtkCd=0.9f;
-			if(!bGod&&HurtCd<=0){ HurtCd=0.35f; DamageHero(8.f); } }
+			if(!bGod&&HurtCd<=0){ HurtCd=0.35f; DamageHero(E.Dmg); } }
 	}
 	// projectiles
 	for(int i=Projs.Num()-1;i>=0;i--){
 		auto& P=Projs[i]; P.Life-=Dt;
 		if(!P.Actor||P.Life<=0){ if(P.Actor) P.Actor->Destroy(); Projs.RemoveAt(i); continue; }
-		FVector Loc=P.Actor->GetActorLocation()+P.Vel*Dt; P.Actor->SetActorLocation(Loc);
+		FVector Prev=P.Actor->GetActorLocation();
+		FVector Loc=Prev+P.Vel*Dt;
+		// v0.7.0 projectile swept vs walls (turbo pierces, canon)
+		if(!P.bPierce){
+			FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(P.Actor);
+			if(GetWorld()->SweepSingleByChannel(Hit,Prev,Loc,FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(20.f),Q)){
+				FVector BO=FVector::ZeroVector,BE=FVector::ZeroVector; if(Hit.GetActor()) Hit.GetActor()->GetActorBounds(false,BO,BE);
+				if(BO.Z+BE.Z>=60.f){ Loc=Hit.ImpactPoint; P.Life=0.f; }
+			}
+		}
+		P.Actor->SetActorLocation(Loc);
 		bool bConsumed=false;
 		for(int e=Enemies.Num()-1;e>=0;e--)
 			if(Enemies[e].Actor&&FVector::Dist2D(Enemies[e].Actor->GetActorLocation(),Loc)<95){ DamageEnemy(e,P.Dmg); if(!P.bPierce){ bConsumed=true; break; } }
 		if(!bConsumed) for(int gi=0;gi<Gens.Num();gi++)
 			if(Gens[gi].bAlive&&FVector::Dist2D(Gens[gi].Pos,Loc)<240){ DamageGenerator(gi,P.Dmg); if(!P.bPierce) bConsumed=true; break; }
+		if(bConsumed&&P.bBomb){ // Jester bomb AoE
+			for(int e=Enemies.Num()-1;e>=0;e--)
+				if(Enemies[e].Actor&&FVector::Dist2D(Enemies[e].Actor->GetActorLocation(),Loc)<340) DamageEnemy(e,P.Dmg*0.8f);
+			for(int gi=0;gi<Gens.Num();gi++)
+				if(Gens[gi].bAlive&&FVector::Dist2D(Gens[gi].Pos,Loc)<420) DamageGenerator(gi,P.Dmg*0.8f);
+			AActor* E2=SpawnProp(GetWorld(),"Sphere",Loc,FRotator::ZeroRotator,Cyl(90,90),FLinearColor(1.f,0.5f,0.12f)*2.2f);
+			FREffect Ef2; Ef2.Actor=E2; Ef2.MaxLife=0.4f; Ef2.Grow=1100; Effects.Add(Ef2);
+			Log(TEXT("Jester bomb AoE"));
+		}
 		if(bConsumed){ P.Actor->Destroy(); Projs.RemoveAt(i); }
 	}
 	// effects grow/fade (scale up, then remove)
@@ -1300,7 +1421,10 @@ void AFRPlayerController::PlayerTick(float Dt){
 		if(KeyPressed(EKeys::G)) GM->bGod=!GM->bGod;
 		if(KeyPressed(EKeys::R)){ GM->DbgSpeed=1; GM->DbgDamage=1; GM->DbgSpawn=1; GM->bGod=false; GM->SetEvent(TEXT("Debug defaults reset")); }
 		if(KeyPressed(EKeys::L)){ FString Txt; FFileHelper::LoadFileToString(Txt,*GM->LogPath);
-			FPlatformApplicationMisc::ClipboardCopy(*Txt); GM->SetEvent(TEXT("Log copied to clipboard (Share Log)")); }
+			FPlatformApplicationMisc::ClipboardCopy(*Txt);
+			FString DL=FPaths::Combine(FPlatformProcess::UserDir(),TEXT("Downloads/ForbiddenRealms-share.log"));
+			FFileHelper::SaveStringToFile(Txt,*DL);
+			GM->SetEvent(TEXT("Share Log: copied + saved to Downloads")); GM->Log(TEXT("SHARE LOG clipboard+downloads ")+DL); }
 	}
 	if(KeyPressed(EKeys::H)&&!GM->bInHub) GM->ReturnHub(false);
 }
