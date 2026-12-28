@@ -155,3 +155,6 @@ Forest Realm L1 playable via hub portal, sequential unlock after Sky L1 (locked 
 
 ## v0.7.7 (Dec 28, 2026)
 Desert Lands L1 playable via hub portal, sequential unlock after Forest L1 (locked message before), desert dressing over proven S-path (dune banks, obelisks, cacti, web arches, egg sacs, bones, pyramids, amber accent), 6 destroyable weakened spawners no keys, announcer plays, Spider Queen foreshadow statue at exit (not fought), exit returns hub, Ice portal message on clear. Crash fix: texture cache + master material AddToRoot (stale cache pointer crashed sixth realm build). Build/package/test PASS single instance, zero verified, report unreal/V077-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.8 (Dec 28, 2026)
+Ice Domain L1 playable via hub portal, sequential unlock after Desert L1 (locked message before), frozen-court dressing over proven S-path (glacial floors/crack inlay, ice banks/spires, frozen court statues, soul crystals, icicle arches, aurora edges, glacial-blue accent), 6 destroyable weakened spawners no keys, announcer plays, Lich King foreshadow statue at exit (not fought; Lich King stays Lich King), exit returns hub, Dream portal message on clear. Build/package/test PASS single instance, zero verified, report unreal/V078-REPORT.md. Below 9/10 gate, Alexander score pending.

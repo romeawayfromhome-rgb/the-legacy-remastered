@@ -53,8 +53,8 @@ public:
 	FVector AimDir=FVector(1,0,0); // twin-stick aim, independent of movement
 	float TestAttackT=0; int32 TestAttacks=0; bool bTestPassLogged=false; FVector TestTwinStart=FVector::ZeroVector;
 	bool bForsaken1Done = false;
-	bool bMountain1Done = false; bool bCastle1Done = false; bool bSky1Done = false; bool bForest1Done = false; bool bDesert1Done = false; int32 CurrentRealm = 0; // 0 Forsaken, 1 Mountain, 2 Castle, 3 Sky, 4 Forest, 5 Desert (v0.7.7)
-	bool bMountainTestLogged=false; bool bCastleTestLogged=false; bool bSkyTestLogged=false; bool bForestTestLogged=false; bool bDesertTestLogged=false; int32 TestAttacksMountain=0;
+	bool bMountain1Done = false; bool bCastle1Done = false; bool bSky1Done = false; bool bForest1Done = false; bool bDesert1Done = false; bool bIce1Done = false; int32 CurrentRealm = 0; // 0 Forsaken, 1 Mountain, 2 Castle, 3 Sky, 4 Forest, 5 Desert, 6 Ice (v0.7.8)
+	bool bMountainTestLogged=false; bool bCastleTestLogged=false; bool bSkyTestLogged=false; bool bForestTestLogged=false; bool bDesertTestLogged=false; bool bIceTestLogged=false; int32 TestAttacksMountain=0;
 	FString EventText; float EventTimer = 0;
 	FString LogPath;
 	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
@@ -82,6 +82,7 @@ public:
 	void EnterSky1();
 	void EnterForest1();
 	void EnterDesert1();
+	void EnterIce1();
 	void ReturnHub(bool bComplete);
 	AFRHero* Hero() const;
 	void Attack(bool bTurbo);
