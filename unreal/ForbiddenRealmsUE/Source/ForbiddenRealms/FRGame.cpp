@@ -28,7 +28,7 @@
 #include "Sound/SoundWave.h"
 #include "Kismet/GameplayStatics.h"
 
-static const TCHAR* VERSION = TEXT("0.7.1");
+static const TCHAR* VERSION = TEXT("0.7.2");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("VESPERINE THE WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -200,13 +200,13 @@ AFRHero::AFRHero(){
 	Camera->PostProcessSettings.bOverride_AutoExposureSpeedUp=true; Camera->PostProcessSettings.AutoExposureSpeedUp=6.0f;
 	Camera->PostProcessSettings.bOverride_AutoExposureSpeedDown=true; Camera->PostProcessSettings.AutoExposureSpeedDown=6.0f;
 }
-void AFRHero::BuildBody(int32 Team,int32 HeroClassIdx){
+void AFRHero::BuildBody(int32 Team,int32 HeroClassIdx,bool bFemaleVariant){
 	// v0.5.3 distinct silhouettes: width/height per class (Dwarf short+wide,
 	// Warrior/Knight tall+broad, Archer/Jester slim, Wizard/Sorceress tall+slim)
 	static float ClassW[8]={1.38f,1.22f,1.15f,0.86f,0.92f,0.88f,1.05f,0.84f};
 	static float ClassH[8]={0.78f,1.12f,1.08f,1.02f,1.10f,1.04f,1.06f,0.98f};
 	int32 CI0=FMath::Clamp(HeroClassIdx,0,7);
-	SetActorScale3D(FVector(1.3f*ClassW[CI0],1.3f*ClassW[CI0],1.3f*ClassH[CI0]));
+	SetActorScale3D(FVector(1.3f*ClassW[CI0],1.3f*ClassW[CI0]*(bFemaleVariant?0.90f:1.0f),1.3f*ClassH[CI0]*(bFemaleVariant?0.98f:1.0f))); // v0.7.2 variant proportions
 	for(auto* P:Parts) if(P) P->DestroyComponent(); Parts.Empty();
 	USceneComponent* R=GetCapsuleComponent();
 	// v0.5.1 distinct class accent/armor colours (canon roster); team colour
@@ -294,6 +294,18 @@ void AFRHero::BuildBody(int32 Team,int32 HeroClassIdx){
 		Parts.Add(AddPart(this,R,"Cube",FVector(44,-52,6),FRotator(0,-30,0),Box(52,6,12),FLinearColor(0.8f,0.86f,0.98f)*1.3f,false,EFRMat::Metal));
 		Parts.Add(AddPart(this,R,"Cube",FVector(44,52,6),FRotator(0,-30,0),Box(52,6,12),FLinearColor(0.8f,0.86f,0.98f)*1.3f,false,EFRMat::Metal));
 		Parts.Add(AddPart(this,R,"Cube",FVector(26,-16,10),FRotator::ZeroRotator,Box(10,28,64),Accent*1.2f,false,EFRMat::Cloth));
+	}
+	// v0.7.2 male/female variant silhouettes (all classes, same rig/stats)
+	if(bFemaleVariant){
+		Parts.Add(AddPart(this,R,"Cube",FVector(-24,0,30),FRotator(6,0,0),Box(18,40,92),FLinearColor(0.16f,0.08f,0.05f),false,EFRMat::Cloth)); // hair back panel
+		Parts.Add(AddPart(this,R,"Cylinder",FVector(0,0,84),FRotator::ZeroRotator,Cyl(23,9),GoldCol()*1.5f,false,EFRMat::Metal)); // circlet
+		Parts.Add(AddPart(this,R,"Sphere",FVector(20,0,84),FRotator::ZeroRotator,Cyl(8,8),Accent*2.f,false,EFRMat::Glow));
+		for(int sd=-1;sd<=1;sd+=2) Parts.Add(AddPart(this,R,"Cube",FVector(4,sd*30,-44),FRotator(0,0,sd*14),Box(40,26,52),Armor*0.95f,false,EFRMat::Metal)); // tassets/skirt plates
+		Parts.Add(AddPart(this,R,"Cube",FVector(26,0,2),FRotator::ZeroRotator,Box(12,34,34),Armor*1.3f,false,EFRMat::Metal)); // tapered breastplate
+	}else{
+		Parts.Add(AddPart(this,R,"Cube",FVector(24,0,34),FRotator::ZeroRotator,Box(18,58,30),Armor*1.28f,false,EFRMat::Metal)); // broad male chest plate
+		Parts.Add(AddPart(this,R,"Cube",FVector(18,0,52),FRotator::ZeroRotator,Box(16,34,22),Dark,false,EFRMat::Metal)); // jaw guard
+		for(int sd=-1;sd<=1;sd+=2) Parts.Add(AddPart(this,R,"Cube",FVector(0,sd*52,44),FRotator(0,0,sd*20),Box(46,20,34),Armor*1.15f,false,EFRMat::Metal)); // wider pauldron caps
 	}
 }
 
@@ -474,6 +486,37 @@ void AFRGameMode::BuildHub(){
 		Prop(this,"Cube",P+FVector(0,0,520),FRotator(0,A+90,0),Box(90,90,1040),Stone(1.25f));
 		Prop(this,"Cube",P+FVector(0,0,1085),FRotator(0,A+90,0),Box(150,150,90),GoldTrim,false,EFRMat::Metal);
 		if(i%2==0) Prop(this,"Sphere",P+FVector(0,0,1200),FRotator::ZeroRotator,Cyl(24,30),Teal*1.2f,false,EFRMat::Glow); }
+
+	// v0.7.2 hub scale-up: outer promenade ring + grand second colonnade +
+	// flying buttresses + statue sentinels + candle rows + floor tile grid.
+	// Pathways/bridges stay clear: promenade is flat, columns outside oval.
+	for(int i=0;i<48;i++){ float A=i*(360.f/48.f);
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*3600,FMath::Sin(FMath::DegreesToRadians(A))*2500,-8);
+		Prop(this,"Cube",P,FRotator(0,A+90,0),Box(520,760,26),Stone(0.92f),true);
+		FVector Q(FMath::Cos(FMath::DegreesToRadians(A))*3600,FMath::Sin(FMath::DegreesToRadians(A))*2500,10);
+		Prop(this,"Cube",Q,FRotator(0,A+90,0),Box(500,34,8),(i%2?GoldTrim:Teal)*0.85f,false,EFRMat::Glow); }
+	for(int i=0;i<20;i++){ float A=i*18.f+9.f;
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*3950,FMath::Sin(FMath::DegreesToRadians(A))*2850,0);
+		Prop(this,"Cube",P+FVector(0,0,760),FRotator(0,A+90,0),Box(130,130,1520),Stone(1.18f));
+		Prop(this,"Cube",P+FVector(0,0,1565),FRotator(0,A+90,0),Box(220,220,100),GoldTrim,false,EFRMat::Metal);
+		Prop(this,"Sphere",P+FVector(0,0,1690),FRotator::ZeroRotator,Cyl(34,42),(i%2?Violet:Teal)*1.15f,false,EFRMat::Glow);
+		// buttress arm reaching inward over promenade (high, no camera block at hero)
+		FVector In(-FMath::Cos(FMath::DegreesToRadians(A)),-FMath::Sin(FMath::DegreesToRadians(A)),0);
+		Prop(this,"Cube",P+In*330+FVector(0,0,1380),FRotator(0,A,18),Box(720,70,90),Stone(1.05f)); }
+	for(int i=0;i<8;i++){ float A=i*45.f+22.f; // realm statue sentinels on promenade
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*3350,FMath::Sin(FMath::DegreesToRadians(A))*2320,0);
+		Prop(this,"Cube",P+FVector(0,0,90),FRotator(0,A,0),Box(260,260,180),Stone(0.85f),true);
+		Prop(this,"Cube",P+FVector(0,0,430),FRotator(0,A,0),Box(150,190,520),RealmStone(i,1.5f));
+		Prop(this,"Sphere",P+FVector(0,0,760),FRotator::ZeroRotator,Cyl(62,74),RealmStone(i,1.8f));
+		Prop(this,"Cube",P+FVector(0,0,880),FRotator(0,A,45),Box(90,90,90),RealmCol(i)*1.5f,false,EFRMat::Glow);
+		Prop(this,"Cylinder",P+FVector(120,0,520),FRotator::ZeroRotator,Cyl(14,760),GoldTrim,false,EFRMat::Metal); }
+	for(int i=0;i<36;i++){ float A=i*10.f; // candle ring inside oval edge
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*2280,FMath::Sin(FMath::DegreesToRadians(A))*1420,0);
+		Prop(this,"Cylinder",P+FVector(0,0,42),FRotator::ZeroRotator,Cyl(20,84),GoldTrim,false,EFRMat::Metal);
+		Prop(this,"Sphere",P+FVector(0,0,108),FRotator::ZeroRotator,Cyl(15,24),FLinearColor(1.f,0.72f,0.30f)*1.35f,false,EFRMat::Glow); }
+	for(int gx=-5;gx<=5;gx++) for(int gy=-3;gy<=3;gy++){ // nave floor tile checker inlay (flat)
+		if((gx+gy)%2==0) Prop(this,"Cube",FVector(gx*400,gy*400,17),FRotator::ZeroRotator,Box(372,372,5),Stone(1.02f)); }
+	Log(TEXT("Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid"));
 	// nave carpet west door -> altar east
 	Prop(this,"Cube",FVector(-250,0,22),FRotator::ZeroRotator,Box(3900,520,10),FLinearColor(0.16f,0.02f,0.05f),false,EFRMat::Cloth);
 	Prop(this,"Cube",FVector(-250,0,28),FRotator::ZeroRotator,Box(3900,60,8),GoldTrim*1.3f,false,EFRMat::Metal);
@@ -836,23 +879,60 @@ void AFRGameMode::BuildLevel1(){
 		AddBeam(A,R,FVector(0,0,560),26,760,Green,0.34f);
 		for(int b=0;b<4;b++){ float A3=b*90.f+45.f;
 			AddPart(A,R,"Cone",FVector(FMath::Cos(FMath::DegreesToRadians(A3))*190,FMath::Sin(FMath::DegreesToRadians(A3))*190,150),FRotator(18,A3,0),Cyl(24,320),FLinearColor(0.80f,0.76f,0.64f),false,EFRMat::Bone); }
-		if(i%3==1){ // mailbox silhouette
+		// v0.7.2 spawner variety: 12 procedural kinds (canon target 1000+),
+		// kind from deterministic hash so layouts vary per seed/level later.
+		int32 Kind=(i*7+3)%12; static const TCHAR* KindNames[12]={TEXT("TOMBSTONE"),TEXT("MAILBOX"),TEXT("GARBAGE CAN"),TEXT("BONE PILE"),TEXT("CRYPT DOOR"),TEXT("WELL"),TEXT("STATUE"),TEXT("BARRELS"),TEXT("SARCOPHAGUS"),TEXT("DEAD TREE"),TEXT("BANNER POLE"),TEXT("CAULDRON")};
+		if(Kind==1){ // mailbox
 			AddPart(A,R,"Cube",FVector(0,0,300),FRotator::ZeroRotator,Box(150,110,120),FLinearColor(0.16f,0.30f,0.55f),false,EFRMat::Metal);
 			AddPart(A,R,"Cylinder",FVector(0,0,360),FRotator(90,0,0),Cyl(56,150),FLinearColor(0.20f,0.38f,0.68f),false,EFRMat::Metal);
 			AddPart(A,R,"Cube",FVector(60,70,400),FRotator::ZeroRotator,Box(16,16,110),FLinearColor(0.85f,0.15f,0.12f),false,EFRMat::Metal);
-		}else if(i%3==2){ // garbage-can silhouette
+		}else if(Kind==2){ // garbage can
 			AddPart(A,R,"Cylinder",FVector(0,0,300),FRotator::ZeroRotator,Cyl(88,210),FLinearColor(0.32f,0.36f,0.34f),false,EFRMat::Metal);
 			AddPart(A,R,"Cylinder",FVector(0,0,415),FRotator(0,0,14),Cyl(96,22),FLinearColor(0.42f,0.46f,0.44f),false,EFRMat::Metal);
-		}else{ // tombstone silhouette
+		}else if(Kind==3){ // bone pile mound
+			for(int b=0;b<7;b++) AddPart(A,R,"Cylinder",FVector((b%3-1)*70,(b/3-1)*70,270+b*16),FRotator(80,b*51,0),Cyl(16,240),FLinearColor(0.82f,0.78f,0.66f),false,EFRMat::Bone);
+			AddPart(A,R,"Sphere",FVector(0,0,420),FRotator::ZeroRotator,Cyl(58,64),FLinearColor(0.85f,0.80f,0.68f),false,EFRMat::Bone);
+		}else if(Kind==4){ // crypt door
+			AddPart(A,R,"Cube",FVector(0,0,330),FRotator::ZeroRotator,Box(60,230,420),Stone(1.3f),false,EFRMat::Stone);
+			AddPart(A,R,"Cube",FVector(36,0,320),FRotator::ZeroRotator,Box(22,150,330),FLinearColor(0.10f,0.12f,0.14f),false,EFRMat::Metal);
+			AddPart(A,R,"Sphere",FVector(52,52,320),FRotator::ZeroRotator,Cyl(16,16),GoldCol()*1.6f,false,EFRMat::Metal);
+		}else if(Kind==5){ // well
+			AddPart(A,R,"Cylinder",FVector(0,0,300),FRotator::ZeroRotator,Cyl(120,170),Stone(1.25f),false,EFRMat::Stone);
+			AddPart(A,R,"Cylinder",FVector(0,0,392),FRotator::ZeroRotator,Cyl(96,16),FLinearColor(0.02f,0.10f,0.08f),false,EFRMat::Glow);
+			for(int sd=-1;sd<=1;sd+=2) AddPart(A,R,"Cube",FVector(0,sd*130,470),FRotator::ZeroRotator,Box(34,34,340),FLinearColor(0.30f,0.18f,0.09f),false,EFRMat::Wood);
+			AddPart(A,R,"Cube",FVector(0,0,650),FRotator(0,0,0),Box(190,330,26),FLinearColor(0.36f,0.22f,0.11f),false,EFRMat::Wood);
+		}else if(Kind==6){ // statue
+			AddPart(A,R,"Cube",FVector(0,0,300),FRotator::ZeroRotator,Box(120,150,300),Stone(1.55f),false,EFRMat::Stone);
+			AddPart(A,R,"Sphere",FVector(0,0,510),FRotator::ZeroRotator,Cyl(52,60),Stone(1.7f),false,EFRMat::Stone);
+			AddPart(A,R,"Cube",FVector(70,0,430),FRotator(0,0,-30),Box(180,34,34),Stone(1.5f),false,EFRMat::Stone);
+		}else if(Kind==7){ // barrels
+			for(int b=0;b<3;b++) AddPart(A,R,"Cylinder",FVector((b-1)*105,(b%2)*60-30,300),FRotator::ZeroRotator,Cyl(62,190),FLinearColor(0.30f,0.18f,0.09f),false,EFRMat::Wood);
+			AddPart(A,R,"Cylinder",FVector(0,0,500),FRotator::ZeroRotator,Cyl(62,190),FLinearColor(0.36f,0.22f,0.11f),false,EFRMat::Wood);
+		}else if(Kind==8){ // sarcophagus upright
+			AddPart(A,R,"Cube",FVector(0,0,340),FRotator(0,0,3),Box(90,190,430),Stone(1.45f),false,EFRMat::Stone);
+			AddPart(A,R,"Cube",FVector(50,0,470),FRotator(0,0,45),Box(24,90,90),GoldCol()*1.3f,false,EFRMat::Metal);
+		}else if(Kind==9){ // dead tree
+			AddPart(A,R,"Cylinder",FVector(0,0,380),FRotator(0,0,6),Cyl(42,560),FLinearColor(0.10f,0.08f,0.06f),false,EFRMat::Wood);
+			for(int b=0;b<5;b++) AddPart(A,R,"Cylinder",FVector(0,0,560+b*44),FRotator(0,b*72,52),Cyl(13,300),FLinearColor(0.12f,0.09f,0.07f),false,EFRMat::Wood);
+		}else if(Kind==10){ // banner pole
+			AddPart(A,R,"Cylinder",FVector(0,0,430),FRotator::ZeroRotator,Cyl(16,700),FLinearColor(0.16f,0.10f,0.05f),false,EFRMat::Wood);
+			AddPart(A,R,"Cube",FVector(0,95,610),FRotator::ZeroRotator,Box(12,180,300),FLinearColor(0.05f,0.35f,0.18f),false,EFRMat::Cloth);
+			AddPart(A,R,"Sphere",FVector(0,0,800),FRotator::ZeroRotator,Cyl(24,24),GoldCol()*1.7f,false,EFRMat::Metal);
+		}else if(Kind==11){ // cauldron
+			AddPart(A,R,"Sphere",FVector(0,0,320),FRotator::ZeroRotator,Cyl(118,105),FLinearColor(0.10f,0.11f,0.13f),false,EFRMat::Metal);
+			AddPart(A,R,"Cylinder",FVector(0,0,420),FRotator::ZeroRotator,Cyl(104,18),Green*2.0f,false,EFRMat::Glow);
+			for(int b=0;b<3;b++){ float A4=b*120.f; AddPart(A,R,"Cylinder",FVector(FMath::Cos(FMath::DegreesToRadians(A4))*80,FMath::Sin(FMath::DegreesToRadians(A4))*80,215),FRotator(16,A4,0),Cyl(14,130),FLinearColor(0.10f,0.11f,0.13f),false,EFRMat::Metal); }
+		}else{ // tombstone
 			AddPart(A,R,"Cube",FVector(0,0,330),FRotator(0,0,4),Box(42,170,300),Stone(1.7f),false,EFRMat::Stone);
 			AddPart(A,R,"Cube",FVector(0,0,430),FRotator::ZeroRotator,Box(42,230,44),Stone(1.5f),false,EFRMat::Stone);
 		}
+		AddText(A,R,KindNames[Kind],FVector(0,0,760),52,Green*1.4f,180.f,45.f);
 		AddText(A,R,TEXT("SPAWNER"),FVector(0,0,640),78,Green*1.7f,180.f,45.f);
 		AddText(A,R,TEXT("ATTACK IT - NO KEY"),FVector(0,0,428),44,FLinearColor(0.92f,1.f,0.92f),180.f,45.f);
 		APointLight* L=GetWorld()->SpawnActor<APointLight>(GP[i]+FVector(0,0,260),FRotator::ZeroRotator);
 		if(L&&L->PointLightComponent){ L->PointLightComponent->SetIntensity(12000.f); L->PointLightComponent->SetAttenuationRadius(1150.f); L->PointLightComponent->SetLightColor(Green); }
 		WorldActors.Add(L); FlickerLights.Add(L);
-		FRGen G; G.Actor=A; G.Light=L; G.Pos=GP[i]; G.HP=78; G.MaxHP=78; Gens.Add(G); // 3 normal hits (26 dmg)
+		FRGen G; G.Actor=A; G.Light=L; G.Pos=GP[i]; G.Kind=(i*7+3)%12; G.HP=78; G.MaxHP=78; Gens.Add(G); // 3 normal hits (26 dmg)
 	}
 
 	// v0.5.7 dressing density: edges dense, centre floor detail flat/low so
@@ -903,6 +983,20 @@ void AFRGameMode::BuildLevel1(){
 		for(auto& P:Pillars) Prop(this,"Cube",P+FVector(0,(P.Y>0?-150:150),560),FRotator::ZeroRotator,Box(190,14,520),FLinearColor(0.05f,0.32f,0.17f),false,EFRMat::Cloth);
 		Log(TEXT("Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable"));
 	}
+
+	// v0.7.2 level density: divider statues, hanging chains, grass tufts,
+	// puddles, extra tomb rows -- all off the passable lane sweep.
+	for(int i=0;i<10;i++){ float X=-3400+i*750;
+		for(int sd=-1;sd<=1;sd+=2){ FVector P(X,sd*(sd<0?-1420:1420),0);
+			Prop(this,"Cube",P+FVector(0,0,210),FRotator(0,sd*90,0),Box(90,130,420),ZoneStone(2,1.35f)); // no collide: west bend sweep
+			Prop(this,"Sphere",P+FVector(0,0,480),FRotator::ZeroRotator,Cyl(44,52),ZoneStone(2,1.55f));
+			Prop(this,"Sphere",P+FVector(0,-sd*70,500),FRotator::ZeroRotator,Cyl(17,22),Green*2.f,false,EFRMat::Glow); } }
+	for(int i=0;i<28;i++){ float X=-3600+((i*613)%7200), Y=(i%2?-2850:2850)+((i*89)%200-100);
+		Prop(this,"Cone",FVector(X,Y,55),FRotator(0,0,(i%5)-2),Cyl(46,110),FLinearColor(0.10f,0.28f,0.14f),false,EFRMat::Moss);
+		Prop(this,"Cylinder",FVector(X+180,Y-120,12),FRotator::ZeroRotator,Cyl(90+(i%4)*30,5),FLinearColor(0.05f,0.16f,0.14f),false,EFRMat::Glow); }
+	for(int i=0;i<12;i++){ float X=-3300+i*600;
+		for(int sd=-1;sd<=1;sd+=2) for(int k=0;k<5;k++)
+			Prop(this,"Sphere",FVector(X,sd*3180,620-k*62),FRotator::ZeroRotator,Cyl(15,15),FLinearColor(0.42f,0.45f,0.50f),false,EFRMat::Metal); }
 	// exit pad east
 	ExitPos=FVector(3300,2000,0); // v0.6.0 north lane terminus
 	Prop(this,"Cylinder",ExitPos+FVector(0,0,18),FRotator::ZeroRotator,Cyl(240,24),ZoneStone(3,1.3f),true);
@@ -934,7 +1028,7 @@ void AFRGameMode::BuildLevel1(){
 	  AddText(T,R,TEXT("FORSAKEN PROVINCE - LEVEL 1"),FVector::ZeroVector,72,Green*1.5f,180.f);
 	  AddText(T,R,TEXT("Follow the path - attack the 6 spawners, no keys needed"),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
 	  WorldActors.Add(T); }
-	Log(TEXT("Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups"));
+	Log(TEXT("Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups"));
 }
 void AFRGameMode::EnterLevel1(){
 	BuildLevel1();
@@ -1060,7 +1154,7 @@ void AFRGameMode::ApplyClass(bool bLogIt){
  float Frac=MaxHP>0?FMath::Clamp(HP/MaxHP,0.f,1.f):1.f;
  MaxHP=70.f+C.Arm*6.f+UpgradeTier*10.f+(Level-1)*10.f;
  HP=FMath::Max(1.f,MaxHP*Frac);
- if(AFRHero* H=Hero()){ H->GetCharacterMovement()->MaxWalkSpeed=560.f+C.Spd*45.f; H->BuildBody(TeamColor,HeroClass); }
+ if(AFRHero* H=Hero()){ H->GetCharacterMovement()->MaxWalkSpeed=560.f+C.Spd*45.f; H->BuildBody(TeamColor,HeroClass,bFemaleVariant); }
  if(bLogIt) Log(FString::Printf(TEXT("CLASS APPLY character=%s class=%d str=%d spd=%d arm=%d mag=%d maxhp=%.0f walkspeed=%.0f classdmg=%.2f totaldmg=%.2f"),
   HeroNames[HeroClass],HeroClass,C.Str,C.Spd,C.Arm,C.Mag,MaxHP,560.f+C.Spd*45.f,ClassDmgMul(),StoreDmgMul()*ClassDmgMul()));
 }
@@ -1421,8 +1515,10 @@ void AFRPlayerController::PlayerTick(float Dt){
 	if(KeyPressed(EKeys::K)||KeyPressed(EKeys::RightMouseButton)) GM->Attack(true);
 	if(KeyPressed(EKeys::E)) GM->UsePotion();
 	if(KeyPressed(EKeys::F)) GM->InteractStore(); // v0.5.0 F = store station
-	if(KeyPressed(EKeys::C)){ GM->TeamColor=(GM->TeamColor+1)%7; H->BuildBody(GM->TeamColor,GM->HeroClass);
+	if(KeyPressed(EKeys::C)){ GM->TeamColor=(GM->TeamColor+1)%7; H->BuildBody(GM->TeamColor,GM->HeroClass,GM->bFemaleVariant);
 		GM->SetEvent(FString::Printf(TEXT("Team color: %s"),TeamName(GM->TeamColor))); }
+	if(KeyPressed(EKeys::V)){ GM->bFemaleVariant=!GM->bFemaleVariant; H->BuildBody(GM->TeamColor,GM->HeroClass,GM->bFemaleVariant);
+		GM->SetEvent(FString::Printf(TEXT("Variant: %s %s"),GM->bFemaleVariant?TEXT("Female"):TEXT("Male"),HeroNames[GM->HeroClass])); }
 	if(KeyPressed(EKeys::F1)||KeyPressed(EKeys::Tilde)) GM->bDebug=!GM->bDebug;
 	if(GM->bDebug){
 		if(KeyPressed(EKeys::One)) GM->DbgSpeed=FMath::Clamp(GM->DbgSpeed+0.25f,0.25f,3.f);
@@ -1455,8 +1551,8 @@ void AFRHUD::DrawHUD(){
 	Panel(18,16,520,118,FColor(5,8,18,185));
 	Text(FString::Printf(TEXT("FORBIDDEN REALMS  v%s  UNREAL"),VERSION),34,26,FColor(255,205,90),1.35f);
 	Text(GM->bInHub?TEXT("WORLD HUB - FLOATING CHURCH"):TEXT("FORSAKEN PROVINCE - LEVEL 1"),34,58,FColor(180,225,255),1.1f);
-	Text(FString::Printf(TEXT("%s %s  Lv %d   HP %.0f/%.0f   Keys %d  Potions %d  Gold %d"),
-		TeamName(GM->TeamColor),HeroNames[GM->HeroClass],GM->Level,GM->HP,GM->MaxHP,GM->Keys,GM->Potions,GM->Gold),34,86,FColor::White,1.f);
+	Text(FString::Printf(TEXT("%s %s (%s)  Lv %d   HP %.0f/%.0f   Keys %d  Potions %d  Gold %d"),
+		TeamName(GM->TeamColor),HeroNames[GM->HeroClass],GM->bFemaleVariant?TEXT("F"):TEXT("M"),GM->Level,GM->HP,GM->MaxHP,GM->Keys,GM->Potions,GM->Gold),34,86,FColor::White,1.f);
 	Bar(34,112,300,12,GM->HP/GM->MaxHP,FColor(60,220,110));
 	Bar(350,112,150,12,GM->Turbo/100.f,FColor(255,170,40));
 	if(GM->bDead){ Panel(W/2-330,Canvas->SizeY/2-90,660,150,FColor(20,2,6,215));
@@ -1467,7 +1563,7 @@ void AFRHUD::DrawHUD(){
 		Text(GM->EventText,W/2-410,38,FColor(255,240,190),1.15f);
 	}
 	Panel(18,Canvas->SizeY-64,W-36,46,FColor(5,8,18,165));
-	Text(TEXT("WASD move   Mouse/arrows/right-stick aim+shoot (twin-stick)   K turbo   E potion   F store   Space jump   F1 debug"),34,Canvas->SizeY-50,FColor(210,220,235),1.f);
+	Text(TEXT("WASD move   Mouse/arrows/right-stick aim+shoot (twin-stick)   K turbo   E potion   F store   V variant   Space jump   F1 debug"),34,Canvas->SizeY-50,FColor(210,220,235),1.f);
 	// v0.4.7 HUD proximity prompt (readable top-down, mirrors upright signs)
 	if(GM->bInHub){ if(AFRHero* H=GM->Hero()){ FVector HP=H->GetActorLocation();
 		int32 Si=GM->NearestStation();

@@ -137,3 +137,6 @@ Enemy wall-wandering fixed (lane waypoint nav + swept collision slide + spawn va
 
 ## v0.7.1 (Dec 28, 2026)
 Announcer 63 WAVs imported as SoundWave assets, audio plays (log ANNOUNCER PLAY). De-washed materials/lighting, anti-bubble angular hero + beard rooted, hub colonnade ring. Build/package/test PASS single instance, zero verified, report unreal/V071-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.7.2 (Dec 28, 2026)
+Hub promenade ring + grand colonnade + buttresses + 8 realm statues + candle ring + tile grid; male/female variant selectable (V key, all classes, same rig/stats); 12 procedural spawner kinds with kind labels; level density (divider statues/chains/tufts/puddles). Build/package/test PASS single instance, zero verified, report unreal/V072-REPORT.md. Below 9/10 gate, Alexander score pending.

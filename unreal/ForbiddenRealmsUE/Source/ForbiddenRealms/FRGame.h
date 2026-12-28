@@ -20,11 +20,11 @@ public:
 	UPROPERTY() class UCameraComponent* Camera;
 	UPROPERTY() class USpringArmComponent* Arm;
 	UPROPERTY() TArray<UStaticMeshComponent*> Parts;
-	void BuildBody(int32 TeamColorIdx,int32 HeroClassIdx=0);
+	void BuildBody(int32 TeamColorIdx,int32 HeroClassIdx=0,bool bFemaleVariant=false);
 };
 
 struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; float Dmg=8.f; };
-struct FRGen { AActor* Actor=nullptr; AActor* Light=nullptr; FVector Pos; float HP=78; float MaxHP=78; float Timer=2; bool bAlive=true; };
+struct FRGen { AActor* Actor=nullptr; AActor* Light=nullptr; FVector Pos; float HP=78; float MaxHP=78; float Timer=2; bool bAlive=true; int32 Kind=0; };
 struct FRPickup { AActor* Actor=nullptr; FVector Pos; FString Type; bool bTaken=false; float Bob=0; };
 struct FRProj { AActor* Actor=nullptr; FVector Vel; float Life=0; float Dmg=20; bool bPierce=false; bool bBomb=false; };
 struct FREffect { AActor* Actor=nullptr; float Life=0; float MaxLife=0.5f; float Grow=600; };
@@ -82,7 +82,7 @@ public:
 	void AnnounceNeedsHealth();
 	float LastAnnounceT=-99.f; int32 WallBlockCount=0;
 	void UsePotion();
-	int32 UpgradeTier=0, WeaponTier=0, HeroClass=0;
+	int32 UpgradeTier=0, WeaponTier=0, HeroClass=0; bool bFemaleVariant=false; // v0.7.2 male/female variant, V toggles
 	float StoreDmgMul() const { return 1.f+0.25f*UpgradeTier+0.35f*WeaponTier; }
 	float ClassDmgMul() const;
 	void ApplyClass(bool bLogIt);
