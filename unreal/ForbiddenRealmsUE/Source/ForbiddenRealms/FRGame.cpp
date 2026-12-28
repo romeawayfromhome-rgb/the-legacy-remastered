@@ -26,7 +26,7 @@
 #include "HAL/PlatformApplicationMisc.h"
 #include "UnrealClient.h"
 
-static const TCHAR* VERSION = TEXT("0.5.8");
+static const TCHAR* VERSION = TEXT("0.6.1");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("VESPERINE THE WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -61,7 +61,7 @@ static void SetColorSlot(UStaticMeshComponent* C,int32 Slot,FLinearColor Col,EFR
 		FVector L=C->GetComponentLocation(); FVector Sc=C->GetRelativeScale3D();
 		float H=FMath::Frac(FMath::Sin(L.X*0.013f+L.Y*0.017f+L.Z*0.019f+Sc.X*3.1f+Sc.Y*5.3f+Sc.Z*7.7f+Slot*11.3f)*43758.5453f);
 		float K=0.86f+H*0.26f;
-		float Gain=(Mat==EFRMat::Bone)?2.4f:(Mat==EFRMat::Cloth||Mat==EFRMat::Flesh)?3.6f:(Mat==EFRMat::Wood)?7.0f:(Mat==EFRMat::Moss)?8.0f:(Mat==EFRMat::Metal)?9.5f:7.5f; // v0.5.3 stone gain cut, checker-green floor fix
+		float Gain=(Mat==EFRMat::Bone)?2.4f:(Mat==EFRMat::Cloth||Mat==EFRMat::Flesh)?3.6f:(Mat==EFRMat::Wood)?7.0f:(Mat==EFRMat::Moss)?8.0f:(Mat==EFRMat::Metal)?9.5f:4.6f; // v0.5.9 stone gain down pale-cyan floor fix (was 7.5) cut, checker-green floor fix
 		float Bright=FMath::Clamp(Mx*Gain,Gain*0.12f,Gain*0.45f)*K;
 		float Inv=Mx>0.001f?Bright/Mx:1.f;
 		// pull hue 35% toward white so albedo colour still reads
@@ -163,6 +163,9 @@ AFRHero::AFRHero(){
 	GetCharacterMovement()->bOrientRotationToMovement=false; // twin-stick: facing = aim, movement independent
 	GetCharacterMovement()->RotationRate=FRotator(0,720,0);
 	GetCharacterMovement()->MaxWalkSpeed=800.f;
+	GetCharacterMovement()->MaxAcceleration=6000.f;
+	GetCharacterMovement()->BrakingDecelerationWalking=4000.f;
+	GetCharacterMovement()->GroundFriction=2.f;
 	GetCharacterMovement()->JumpZVelocity=620.f;
 	Arm=CreateDefaultSubobject<USpringArmComponent>(TEXT("Arm"));
 	Arm->SetupAttachment(GetCapsuleComponent());
@@ -657,7 +660,7 @@ void AFRGameMode::BuildHub(){
 	EnvArch(this,TEXT("SM_FR_Finale_Gate_Diablo"),FVector(-8450,0,0),180,0.9f,FLinearColor(0.18f,0.06f,0.05f),FLinearColor(1.f,0.32f,0.02f),TEXT("DIABLO"),1300);
 	Brazier(this,FVector(-8450,-950,0),FLinearColor(1.f,0.32f,0.02f));
 	Brazier(this,FVector(-8450,950,0),FLinearColor(1.f,0.32f,0.02f));
-	Log(TEXT("Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle"));
+	Log(TEXT("Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle"));
 	Log(TEXT("Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop"));
 }
 
@@ -667,7 +670,7 @@ static AActor* EnemyActor(AFRGameMode* GM,FVector P,FLinearColor Bone,int32 Kind
 	// tapered parts, not balloon spheres; sculpted meshes replace later.
 	AActor* A=GM->GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),P,FRotator::ZeroRotator);
 	USceneComponent* R=NewObject<USceneComponent>(A); R->RegisterComponent(); A->SetRootComponent(R); A->SetActorLocation(P);
-	FLinearColor Eye(0.3f,1.f,0.6f), Dark(0.05f,0.08f,0.07f), Flesh(0.30f,0.42f,0.22f), Robe(0.06f,0.10f,0.16f);
+	FLinearColor Eye(0.3f,1.f,0.6f), Dark(0.05f,0.08f,0.07f), Flesh(0.42f,0.55f,0.16f), Robe(0.06f,0.10f,0.16f);
 	if(Kind==1){ // ghoul: hunched, head low/forward, arms to ground, spine spikes
 		for(int sd=-1;sd<=1;sd+=2){
 			AddPart(A,R,"Cylinder",FVector(-6,sd*20,34),FRotator(24,0,sd*8),Cyl(11,72),Flesh,false,EFRMat::Flesh);
@@ -678,9 +681,11 @@ static AActor* EnemyActor(AFRGameMode* GM,FVector P,FLinearColor Bone,int32 Kind
 		for(int i=0;i<4;i++) AddPart(A,R,"Cone",FVector(-24+i*4,0,118+i*13),FRotator(-38,0,0),Cyl(7,44),Bone,false,EFRMat::Bone);
 		AddPart(A,R,"Sphere",FVector(46,0,132),FRotator::ZeroRotator,Cyl(22,24),Flesh*1.25f,false,EFRMat::Flesh);
 		AddPart(A,R,"Cube",FVector(66,0,118),FRotator::ZeroRotator,Box(26,30,16),Bone,false,EFRMat::Bone); // jaw
-		AddPart(A,R,"Sphere",FVector(64,-10,140),FRotator::ZeroRotator,Cyl(5,5),Eye*2.8f,false,EFRMat::Glow);
-		AddPart(A,R,"Sphere",FVector(64,10,140),FRotator::ZeroRotator,Cyl(5,5),Eye*2.8f,false,EFRMat::Glow);
-		A->SetActorScale3D(FVector(1.32f));
+		AddPart(A,R,"Sphere",FVector(64,-10,140),FRotator::ZeroRotator,Cyl(6,6),FLinearColor(1.f,0.25f,0.1f)*2.8f,false,EFRMat::Glow);
+		AddPart(A,R,"Sphere",FVector(64,10,140),FRotator::ZeroRotator,Cyl(6,6),FLinearColor(1.f,0.25f,0.1f)*2.8f,false,EFRMat::Glow);
+		AddPart(A,R,"Sphere",FVector(18,0,92),FRotator::ZeroRotator,Cyl(30,34),Flesh*1.35f,false,EFRMat::Flesh); // pale belly reads top-down
+		AddPart(A,R,"Cylinder",FVector(0,0,6),FRotator::ZeroRotator,Cyl(86,5),FLinearColor(0.55f,0.9f,0.2f)*1.1f,false,EFRMat::Glow); // ground ring
+		A->SetActorScale3D(FVector(1.48f));
 	}else if(Kind==2){ // wraith: floating robe cone, hood, long sleeves, staff
 		AddPart(A,R,"Cone",FVector(0,0,96),FRotator(180,0,0),Cyl(52,192),Robe,false,EFRMat::Cloth);
 		for(int i=0;i<6;i++){ float A2=i*60.f; AddPart(A,R,"Cube",FVector(FMath::Cos(FMath::DegreesToRadians(A2))*44,FMath::Sin(FMath::DegreesToRadians(A2))*44,14),FRotator(0,A2,10),Box(10,20,44),Robe*1.3f,false,EFRMat::Cloth); }
@@ -770,6 +775,21 @@ void AFRGameMode::BuildLevel1(){
 			if(i>=-12&&i<=12) Prop(this,"Cube",FVector(i*320,s*3250,730),FRotator::ZeroRotator,Box(150,190,110),ZoneStone(2,1.15f),true);
 		}
 	}
+	// v0.6.0 LINEAR S-PATH (Alexander beta: square box rejected). South lane east,
+	// east bend north, middle lane west, west bend north, north lane east to exit.
+	Prop(this,"Cube",FVector(-675,-1100,340),FRotator::ZeroRotator,Box(6550,180,680),ZoneStone(2,0.72f),true);
+	Prop(this,"Cube",FVector(675,1100,340),FRotator::ZeroRotator,Box(6550,180,680),ZoneStone(2,0.72f),true);
+	for(int i=0;i<25;i++){ float X=-3800+i*260;
+		if(X<2500) Prop(this,"Cube",FVector(X,-1100,730),FRotator::ZeroRotator,Box(150,210,110),ZoneStone(2,1.1f),true);
+		if(X>-2500) Prop(this,"Cube",FVector(X,1100,730),FRotator::ZeroRotator,Box(150,210,110),ZoneStone(2,1.1f),true); }
+	// glowing path guide strips along the one-way route (flat, passable)
+	Prop(this,"Cube",FVector(0,-2000,14),FRotator::ZeroRotator,Box(7400,90,6),Green*0.8f,false,EFRMat::Glow);
+	Prop(this,"Cube",FVector(3300,-550,14),FRotator::ZeroRotator,Box(90,2000,6),Green*0.8f,false,EFRMat::Glow);
+	Prop(this,"Cube",FVector(-3300,550,14),FRotator::ZeroRotator,Box(90,2000,6),Green*0.8f,false,EFRMat::Glow);
+	Prop(this,"Cube",FVector(0,2000,14),FRotator::ZeroRotator,Box(7400,90,6),Green*0.8f,false,EFRMat::Glow);
+	Arch(this,FVector(3300,-1100,0),90,Green,TEXT(""),700,900);
+	Arch(this,FVector(-3300,1100,0),90,Green,TEXT(""),700,900);
+	Log(TEXT("Level1 v0.6.0 linear S-path south-east middle-west north-east exit, square box removed"));
 	// pillars + braziers + dead trees / tombstones dressing
 	const FVector Pillars[]={{-1900,-2600,0},{-1900,2600,0},{500,-2600,0},{500,2600,0},{2600,-2600,0},{2600,2600,0}}; // v0.3.8 edges only, center lane clear
 	for(auto& P:Pillars){
@@ -787,7 +807,7 @@ void AFRGameMode::BuildLevel1(){
 	// v0.3.8 Alexander playtest: NO mid wall, NO key gate. Center lane spawn->exit stays open;
 	// spawners are reached and destroyed by attacks, never locked behind keys.
 	// generators: bone piles with green soul-fire cores
-	const FVector GP[]={{-1700,-1900,0},{300,1900,0},{2300,-1650,0}}; // spread, off center lane, all reachable without keys
+	const FVector GP[]={{-600,-2050,0},{600,250,0},{900,2050,0}}; // v0.6.0 one spawner per lane, reachable without keys
 	for(int i=0;i<3;i++){
 		AActor* A=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),GP[i],FRotator::ZeroRotator);
 		USceneComponent* R=NewObject<USceneComponent>(A); R->RegisterComponent(); A->SetRootComponent(R); A->SetActorLocation(GP[i]); // v0.4.5 root-origin fix
@@ -833,19 +853,19 @@ void AFRGameMode::BuildLevel1(){
 			}
 		}
 		// braziers flanking lane (visible in centre shot, off sweep)
-		for(int i=0;i<4;i++){ float X=-2600+i*1900; Brazier(this,FVector(X,-1180,0),Green); Brazier(this,FVector(X,1180,0),Green); }
+		for(int i=0;i<4;i++){ float X=-2600+i*1900; Brazier(this,FVector(X,-1650,0),Green); Brazier(this,FVector(X,1650,0),Green); }
 		// rubble + bone piles at lane shoulders
-		for(int i=0;i<22;i++){ float X=-3500+((i*613)%7000), Y=(i%2?-1:1)*(1420+((i*97)%420));
+		for(int i=0;i<22;i++){ float X=-2900+((i*613)%5800), Y=(i%2?-1:1)*(1420+((i*97)%420));
 			Prop(this,"Cube",FVector(X,Y,34),FRotator(0,i*47%180,i*11%24-12),Box(90+(i%4)*36,74,58),Stone(0.9f),true);
 			Prop(this,"Cylinder",FVector(X+90,Y+60,20),FRotator(88,i*31%180,0),Cyl(13,150),FLinearColor(0.80f,0.76f,0.64f),false,EFRMat::Bone);
 		}
 		// tombstone rows + sarcophagi + dead trees/banners, edges dense
 		for(int i=0;i<9;i++){ float X=-3400+i*850;
 			for(int sd=-1;sd<=1;sd+=2){
-				Prop(this,"Cube",FVector(X,sd*1980,86),FRotator(0,(i*29)%36-18,5),Box(34,118,176),Stone(1.25f),true);
-				Prop(this,"Cube",FVector(X,sd*1980,196),FRotator::ZeroRotator,Box(30,150,30),Stone(1.1f),true);
+				Prop(this,"Cube",FVector(X,sd*2720,86),FRotator(0,(i*29)%36-18,5),Box(34,118,176),Stone(1.25f),true);
+				Prop(this,"Cube",FVector(X,sd*2720,196),FRotator::ZeroRotator,Box(30,150,30),Stone(1.1f),true);
 				if(i%2==0) SpawnEnv(this,TEXT("SM_FR_Forsaken_Sarcophagus"),FVector(X+400,sd*2520,0),sd*90,2.2f,ZoneStone(2,2.4f));
-				else SpawnEnv(this,TEXT("SM_FR_Forsaken_DeadTree"),FVector(X+400,sd*2580,0),i*40,2.5f,FLinearColor(0.10f,0.07f,0.05f),EFRMat::Wood);
+				else SpawnEnv(this,TEXT("SM_FR_Forsaken_DeadTree"),FVector(X+400,sd*2580,0),i*40,1.35f,FLinearColor(0.045f,0.042f,0.040f),EFRMat::Wood);
 			}
 		}
 		// wall soul-fire torches + pillar banners
@@ -859,41 +879,41 @@ void AFRGameMode::BuildLevel1(){
 		Log(TEXT("Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable"));
 	}
 	// exit pad east
-	ExitPos=FVector(3300,0,0);
+	ExitPos=FVector(3300,2000,0); // v0.6.0 north lane terminus
 	Prop(this,"Cylinder",ExitPos+FVector(0,0,18),FRotator::ZeroRotator,Cyl(240,24),ZoneStone(3,1.3f),true);
 	Prop(this,"Cylinder",ExitPos+FVector(0,0,34),FRotator::ZeroRotator,Cyl(200,10),Green*0.7f,false,EFRMat::Glow);
-	Arch(this,FVector(3680,0,0),0,Green,TEXT("EXIT"),820,700);
+	Arch(this,FVector(3680,2000,0),0,Green,TEXT("EXIT"),820,700);
 	// v0.3.8: imported dressing at edges only. Duplicate env meshes stacked on
 	// pillars/braziers/spawners removed -- that stack was the center cluster and
 	// left a ghost spawner standing after the real one was destroyed.
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_Sarcophagus"),FVector(-3300,2500,0),30,2.4f,ZoneStone(1,2.6f));
-	SpawnEnv(this,TEXT("SM_FR_Forsaken_DeadTree"),FVector(300,-2900,0),0,2.6f,FLinearColor(0.10f,0.07f,0.05f),EFRMat::Wood);
+	SpawnEnv(this,TEXT("SM_FR_Forsaken_DeadTree"),FVector(300,-2900,0),0,1.4f,FLinearColor(0.045f,0.042f,0.040f),EFRMat::Wood);
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_Banner"),FVector(1500,-2950,0),90,2.2f,FLinearColor(0.05f,0.35f,0.18f),EFRMat::Cloth);
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_Banner"),FVector(1500,2950,0),90,2.2f,FLinearColor(0.05f,0.35f,0.18f),EFRMat::Cloth);
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_Tombstone_Cross"),FVector(-3400,-1600,0),20,2.1f,Stone(2.2f));
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_Tombstone_Pointed"),FVector(-3400,1600,0),-15,2.1f,Stone(2.2f));
 	SpawnEnv(this,TEXT("SM_FR_Forsaken_BoneThroneDais"),FVector(3300,2400,0),-90,2.0f,FLinearColor(0.45f,0.42f,0.32f),EFRMat::Bone);
 	// pickups
-	PickupProp(this,"Key",FVector(-2800,-2200,0));
-	PickupProp(this,"Key",FVector(400,2400,0));
-	PickupProp(this,"Potion",FVector(-2200,1100,0));
-	PickupProp(this,"Potion",FVector(2400,-1900,0));
-	PickupProp(this,"Food",FVector(-1400,950,0)); // v0.4.4 off center lane
-	PickupProp(this,"Food",FVector(2200,1600,0));
+	PickupProp(this,"Key",FVector(-2800,-2600,0));
+	PickupProp(this,"Key",FVector(-1800,500,0));
+	PickupProp(this,"Potion",FVector(-2200,-1600,0));
+	PickupProp(this,"Potion",FVector(2400,1600,0));
+	PickupProp(this,"Food",FVector(-1400,-1600,0));
+	PickupProp(this,"Food",FVector(2200,450,0));
 	PickupProp(this,"Treasure",FVector(-3300,2500,0));
 	PickupProp(this,"Treasure",FVector(3200,2500,0));
 	PickupProp(this,"Treasure",FVector(3200,-2500,0));
 	// title
-	{ AActor* T=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),FVector(-2400,0,560),FRotator::ZeroRotator);
-	  USceneComponent* R=NewObject<USceneComponent>(T); R->RegisterComponent(); T->SetRootComponent(R); T->SetActorLocation(FVector(-2400,0,560)); // v0.4.5 root-origin fix
+	{ AActor* T=GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),FVector(-3000,-2000,560),FRotator::ZeroRotator);
+	  USceneComponent* R=NewObject<USceneComponent>(T); R->RegisterComponent(); T->SetRootComponent(R); T->SetActorLocation(FVector(-3000,-2000,560)); // v0.4.5 root-origin fix
 	  AddText(T,R,TEXT("FORSAKEN PROVINCE - LEVEL 1"),FVector::ZeroVector,72,Green*1.5f,180.f);
-	  AddText(T,R,TEXT("Attack the 3 spawners - no keys needed"),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
+	  AddText(T,R,TEXT("Follow the path - attack the 3 spawners, no keys needed"),FVector(0,0,-95),42,FLinearColor(0.9f,0.95f,0.9f),180.f);
 	  WorldActors.Add(T); }
 	Log(TEXT("Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups"));
 }
 void AFRGameMode::EnterLevel1(){
 	BuildLevel1();
-	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-3200,0,140)); H->SetActorRotation(FRotator(0,0,0)); }
+	if(AFRHero* H=Hero()){ H->SetActorLocation(FVector(-3350,-2000,140)); H->SetActorRotation(FRotator(0,0,0)); } // v0.6.0 south lane entry
 	SetEvent(TEXT("FORSAKEN PROVINCE 1 - Attack the 3 spawners (no keys needed)"));
 }
 void AFRGameMode::ReturnHub(bool bComplete){
@@ -1047,9 +1067,11 @@ void AFRGameMode::TickTest(float Dt){
 	if(At(11.0f)) Shot(TEXT("fr-02b-south-rune-circle.png"));
 	if(At(11.7f)) EnterLevel1();
 	if(At(12.5f)&&H){ // center lane picture + collision sweep spawn->exit
-		H->SetActorLocation(FVector(0,0,160)); H->SetActorRotation(FRotator::ZeroRotator); AimDir=FVector(1,0,0);
+		H->SetActorLocation(FVector(-2400,-2000,160)); H->SetActorRotation(FRotator::ZeroRotator); AimDir=FVector(1,0,0);
 		TArray<FHitResult> Hits; FCollisionQueryParams Q; Q.AddIgnoredActor(H);
-		GetWorld()->SweepMultiByChannel(Hits,FVector(-3200,0,90),FVector(3300,0,90),FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(40.f),Q);
+		const FVector WP[]={{-3350,-2000,90},{3300,-2000,90},{3300,0,90},{-3300,0,90},{-3300,2000,90},{3300,2000,90}};
+		for(int w=0;w<5;w++){ TArray<FHitResult> Seg; GetWorld()->SweepMultiByChannel(Seg,WP[w],WP[w+1],FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(40.f),Q); Hits.Append(Seg); }
+		Log(TEXT("LINEAR PATH v0.6.0 waypoints south-east-bend-middle-west-bend-north-exit"));
 		bool bBlocked=false;
 		for(auto& Hit:Hits){ AActor* HA=Hit.GetActor(); if(!HA) continue;
 			FVector BO,BE; HA->GetActorBounds(false,BO,BE);
@@ -1057,22 +1079,24 @@ void AFRGameMode::TickTest(float Dt){
 			bool bLowFloor=(BO.Z+BE.Z<60.f); // floor slabs top ~7, hero walks over
 			Log(FString::Printf(TEXT("PASSABLE SWEEP hit tag=%s class=%s loc=%s boundsC=%s boundsE=%s impact=%s lowfloor=%d"),*Tag,*HA->GetClass()->GetName(),*HA->GetActorLocation().ToString(),*BO.ToString(),*BE.ToString(),*Hit.ImpactPoint.ToString(),bLowFloor?1:0));
 			if(!bLowFloor) bBlocked=true; }
-		Log(FString::Printf(TEXT("PASSABLE SWEEP center lane blocked=%d hits=%d"),bBlocked?1:0,Hits.Num()));
+		Log(FString::Printf(TEXT("PASSABLE SWEEP linear path blocked=%d hits=%d"),bBlocked?1:0,Hits.Num()));
 		Shot(TEXT("fr-03-level1.png")); }
-	if(At(12.9f)&&H){ // v0.5.7 all 4 enemy silhouettes in one combat picture
+	if(At(12.9f)&&H){ H->SetActorLocation(FVector(0,0,160)); // v0.5.7 all 4 enemy silhouettes in one combat picture
 		const FVector EP[4]={{520,-620,10},{520,-210,10},{520,220,10},{560,650,10}};
 		for(int k=0;k<4;k++){ FREnemy E; E.Actor=EnemyActor(this,EP[k],FLinearColor(0.80f,0.76f,0.64f),k);
 			E.Actor->SetActorRotation(FRotator(0,180,0)); E.HP=60; E.Speed=0; E.Bob=k; Enemies.Add(E); }
 		Log(TEXT("ENEMY KINDS spawned skeleton ghoul wraith brute")); }
 	if(At(13.15f)) Shot(TEXT("fr-03c-enemies.png"));
 	// twin-stick proof: move WEST while aiming/shooting EAST
-	if(At(13.3f)&&H){ H->SetActorLocation(FVector(0,0,160)); TestTwinStart=H->GetActorLocation(); AimDir=FVector(1,0,0); AtkCd=0; Attack(false); }
-	if(TestTimer>13.3f&&TestTimer<14.1f&&H){ H->AddMovementInput(FVector(-1,0,0),1.f); AimDir=FVector(1,0,0); H->SetActorRotation(FRotator(0,0,0)); }
-	if(At(14.1f)&&H){ float DX=H->GetActorLocation().X-TestTwinStart.X;
+	if(At(13.3f)&&H){ for(auto& E:Enemies) if(E.Actor) E.Actor->SetActorLocation(FVector(520,-2600,10)); Enemies.Empty(); H->SetActorLocation(FVector(600,0,160)); H->GetCharacterMovement()->Velocity=FVector::ZeroVector; TestTwinStart=H->GetActorLocation(); AimDir=FVector(1,0,0); AtkCd=0; Attack(false); Log(TEXT("TWINSTICK RETEST lane cleared enemies removed")); }
+	if(TestTimer>13.3f&&TestTimer<14.3f&&H){ H->AddMovementInput(FVector(-1,0,0),1.f); AimDir=FVector(1,0,0); H->SetActorRotation(FRotator(0,0,0)); }
+	if(At(14.3f)&&H){ float DX=H->GetActorLocation().X-TestTwinStart.X;
 		Log(FString::Printf(TEXT("TWINSTICK moveDX=%.0f aimX=%.0f %s"),DX,AimDir.X,(DX<-80&&AimDir.X>0.9f)?TEXT("PASS back-up-while-shooting"):TEXT("FAIL")));
 		Shot(TEXT("fr-03b-twinstick.png")); }
+	if(At(14.6f)&&H&&Gens.Num()){ H->SetActorLocation(Gens[0].Pos+FVector(-780,-260,160)); H->SetActorRotation(FRotator(0,18,0)); AimDir=FVector(1,0.33f,0).GetSafeNormal(); Log(FString::Printf(TEXT("SPAWNER ALIVE SHOT gen0 hp=%.0f alive=%d"),Gens[0].HP,Gens[0].bAlive?1:0)); }
+	if(At(15.0f)) Shot(TEXT("fr-04a-spawner-alive.png"));
 	// destroy all 3 spawners with normal attacks only (no keys: Keys stays 0)
-	if(TestTimer>14.5f&&!bInHub&&H){
+	if(TestTimer>15.3f&&!bInHub&&H){
 		TestAttackT-=Dt;
 		int32 Alive=-1; for(int i=0;i<Gens.Num();i++) if(Gens[i].bAlive&&Gens[i].HP>0){ Alive=i; break; }
 		if(Alive>=0&&TestAttackT<=0){
@@ -1219,7 +1243,7 @@ void AFRGameMode::Tick(float Dt){
 void AFRPlayerController::BeginPlay(){
 	Super::BeginPlay();
 	bShowMouseCursor=true;
-	SetInputMode(FInputModeGameAndUI());
+	FInputModeGameAndUI Mode; Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock); Mode.SetHideCursorDuringCapture(false); SetInputMode(Mode);
 }
 bool AFRPlayerController::KeyDown(FKey K) const{ return IsInputKeyDown(K); }
 bool AFRPlayerController::KeyPressed(FKey K){

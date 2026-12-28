@@ -85,3 +85,22 @@ Eight realms were one kingdom bound by eight seals. Diablo could not break them 
 
 ## GitHub is the system (Alexander, Dec 27, 2026)
 GitHub is version control, backups, and the way to inform/use other AIs without re-explaining canon every time. Every pack/code/report gets saved to this repo with source URL, date, producing AI, rating pending/below gate. Prompts give the AGENTS.md URL only, not a re-typed brief.
+- **Level shape (Alexander playtest Dec 27, 2026):** levels are linear one-way paths toward the end like Gauntlet, winding corridors/rooms/branches that rejoin. Never a square box arena you walk across. Forsaken L1 square box rejected.
+- **Beta v0.5.9 playtest scores (Alexander Dec 27, 2026):** character models 4/10, movement sluggish, mouse cursor locked while firing, level too square/box. All below 9/10 gate, redo.
+
+## Variant builds (Alexander Dec 27 2026)
+Keep other AIs building assets/levels/textures/Blender assets/enemies continuously. Build same level multiple times (variants) so Alexander can pick best.
+
+## Enemies procedural (Alexander Dec 27 2026)
+Huge amount of enemies. Procedurally generate variants so unique/customized, less repetitive.
+
+## Hub scale (Alexander Dec 27 2026 beta)
+Hub 4x bigger, currently clustered, pathways don't make sense.
+
+## World scale (Alexander Dec 27 2026)
+Individual worlds/maps 4x, 6x, or 8x bigger than Gauntlet Dark Legacy originals. Reference photos/maps of originals. 2026, 30 years ahead, must do 30 years better.
+
+- **Scale (Alexander Dec 27, 2026 night): hub 4x bigger, clustered pathways must make sense; worlds/maps 4-8x bigger than Dark Legacy originals, reference original maps for layout scale. Huge procedural enemies, variant levels. NOT in v0.6.1 (linear L1 + mouse/movement fix); next major rebuild v0.7.0 hub/world scale-up.**
+
+## Visual target (Alexander Dec 27 2026)
+Elden Ring transformed into Gauntlet Dark Legacy. PS5 graphics, 2026 rendering/view distance/texture detail, modern game refreshing old idea.
