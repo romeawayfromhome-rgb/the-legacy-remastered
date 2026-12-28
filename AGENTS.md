@@ -82,3 +82,6 @@ Eight realms were one kingdom bound by eight seals. Diablo could not break them 
 
 ## Repo
 **Public / open source:** https://github.com/romeawayfromhome-rgb/the-legacy-remastered (Clifford's GitHub, made public on Alexander's explicit approval Dec 27, 2026). Read AGENTS.md there first. Push via Randy Marsh `gh` (already logged in as romeawayfromhome-rgb) to avoid consent taps. Verify public after push.
+
+## GitHub is the system (Alexander, Dec 27, 2026)
+GitHub is version control, backups, and the way to inform/use other AIs without re-explaining canon every time. Every pack/code/report gets saved to this repo with source URL, date, producing AI, rating pending/below gate. Prompts give the AGENTS.md URL only, not a re-typed brief.
