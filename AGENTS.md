@@ -2,6 +2,8 @@
 
 Canonical brief for every AI agent working on Forbidden Realms. Read this first; do not invent canon. Alexander Lerbakken (Legendary Godking) is author/vision; Clifford is coordinator/co-author. Created Dec 26, 2026; this file Dec 27, 2026.
 
+**CANON ENFORCEMENT (Alexander, Dec 27, 2026):** Every AI prompt must start by directing the AI to read this file at https://github.com/romeawayfromhome-rgb/the-legacy-remastered/blob/main/AGENTS.md and quote back the 8 realms, 7 colors, and finale sequence before working. Any invented realm/color/boss/hero name is an automatic redo. Exact realms: Forsaken Province, Mountain Kingdom, Castle Stronghold, Sky Dominion, Forest Realm, Desert Lands, Ice Domain, Dream World. Exact colors: red, blue, green, yellow, purple, orange, white. Finale: 13 runes → Ares gate → defeat Fallen Angel Ares → Warlock hero unlocked → two hell levels → Diablo.
+
 ## What this is
 Modern Gauntlet Dark Legacy-style 4-player co-op dungeon crawler, remade for 2026 with original characters, realms, code, and assets. Same feel/magic, better execution. No ripped/copyrighted assets, names, code, or designs from any existing game. Mechanics reference only.
 - **Camera (locked, Alexander, Dec 27, 2026): angled top-down third-person**, like Dark Legacy, so four people can play simultaneously. **Never first-person.** Any pack designed first-person / no-combat / no-HUD is wrong and below gate — redo it.
