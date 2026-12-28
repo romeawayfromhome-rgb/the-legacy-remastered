@@ -170,3 +170,6 @@ Mountain Kingdom L2 playable via hub pad 2, sequential unlock after Mountain L1 
 
 ## v0.8.2 (Dec 28, 2026)
 Castle Stronghold L2 playable via hub pad 2, sequential unlock after Castle L1 (locked message before), harder (8 destroyable weakened spawners HP104 no keys, enemy cap 32, faster spawns, +35% enemy HP), inner-keep dressing over proven S-path (armor sentinels, shield displays, black war banners, siege braziers, chandeliers, arrow-slit ember glow, portcullis chains), announcer plays, Armored Warlord foreshadow statue at exit with war crown/banner cape (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V082-REPORT.md. Below 9/10 gate, Alexander score pending.
+
+## v0.8.3 (Dec 28, 2026)
+Sky Dominion L2 playable via hub pad 2, sequential unlock after Sky L1 (locked message before), harder (8 destroyable weakened spawners HP104 no keys, enemy cap 32, faster spawns, +35% enemy HP), storm-crown dressing over proven S-path (dragon-egg clusters, lightning rods, sky-sail masts, storm arches), announcer plays, Vermilion-Eyes Obsidian Dragon foreshadow statue at exit with raised wings/ember throat (not fought), exit returns hub. Build/package/test PASS single instance, zero verified, report unreal/V083-REPORT.md. Below 9/10 gate, Alexander score pending.
