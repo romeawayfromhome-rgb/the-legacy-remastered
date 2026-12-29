@@ -179,3 +179,12 @@ Forest Realm L2 playable via hub pad 2, sequential unlock after Forest L1 (locke
 
 ## v0.9.0 visual overhaul (Dec 28, 2026, LOCAL SOURCE ONLY)
 Alexander scored graphics 3-4/10 terrible Dec 28 5:55 AM PT. Randy SSH down (proxy connects, remote closes at key exchange, checked once); v0.8.4 push still pending, v0.9.0 unbuilt/unpictured. Source overhaul: authored-colour materials (killed pale renormalization/emissive wash), glow only on true cores, texture repeat proportional to size, sun/shadow/fog/post grade, dimmed point lights, hero anti-bubble detail, stone path inlays, shoulder dressing scatter, TSR/AO. Report unreal/V090-REPORT.md. When Randy returns: push v0.8.4 (verify public), build/test v0.9.0 single instance, screenshots hub/Forsaken/Forest, Alexander scores. Below 9/10 gate.
+
+## v0.9.0 built (Dec 28, 2026 11:19 PM PT)
+Randy returned. v0.8.4 pushed e2ffa4f (public verified), Payhip backups
+pushed 7566e39 (private verified). v0.9.0 first compile failed (comments
+swallowed two closing braces), fixed, BUILD_EXIT=0, package SUCCESSFUL,
+test TEST DONE all completions=1, zero processes verified. Screenshots
+unreal/screenshots-v090/ hub/Forsaken L1/Forest L2. Wash fixed, shadows
+very dark, hero near-black, glow orbs blown pink. Below 9/10 gate,
+Alexander score pending.
