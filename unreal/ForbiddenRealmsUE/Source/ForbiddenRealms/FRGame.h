@@ -58,6 +58,10 @@ public:
 	FString EventText; float EventTimer = 0;
 	FString LogPath;
 	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
+	// v1.0.0 rebuild state
+	bool bPaused=false; bool bBlocking=false; float IntroTimer=14.f; float StoryTimer=0; FString StoryText;
+	int32 RuneMask=0, SealMask=0; bool bWarlockUnlocked=false; int32 Combo=0, BestCombo=0; float ComboTimer=0;
+	float DbgExposure=0.f, DbgZoom=1.f; bool bSecretDoorOpen=false;
 
 	UPROPERTY() TArray<AActor*> WorldActors;
 	UPROPERTY() TArray<AActor*> FlickerLights;
@@ -107,6 +111,9 @@ public:
 	void DamageGenerator(int32 Idx, float Dmg);
 	void Shot(const FString& Name);
 	void TickTest(float Dt);
+	int32 RuneCount() const; int32 SealCount() const;
+	void SaveProgress(); void LoadProgress(); FString SerializeProgress() const; void ApplyProgress(const FString& Txt);
+	void SetStory(const FString& S); void BuildV100Layer(int32 Realm,int32 LevelNum,FLinearColor Green);
 };
 
 UCLASS()
