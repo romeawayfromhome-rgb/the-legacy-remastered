@@ -23,7 +23,7 @@ public:
 	void BuildBody(int32 TeamColorIdx,int32 HeroClassIdx=0,bool bFemaleVariant=false);
 };
 
-struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; float Dmg=8.f; };
+struct FREnemy { AActor* Actor=nullptr; float HP=30; float Speed=220; float AtkCd=0; float Bob=0; bool bDying=false; float DeathT=0; float Dmg=8.f; int32 RouteIdx=-1; bool bMiniBoss=false; };
 struct FRGen { AActor* Actor=nullptr; AActor* Light=nullptr; FVector Pos; float HP=78; float MaxHP=78; float Timer=2; bool bAlive=true; int32 Kind=0; };
 struct FRPickup { AActor* Actor=nullptr; FVector Pos; FString Type; bool bTaken=false; float Bob=0; };
 struct FRProj { AActor* Actor=nullptr; FVector Vel; float Life=0; float Dmg=20; bool bPierce=false; bool bBomb=false; };
@@ -114,6 +114,10 @@ public:
 	int32 RuneCount() const; int32 SealCount() const;
 	void SaveProgress(); void LoadProgress(); FString SerializeProgress() const; void ApplyProgress(const FString& Txt);
 	void SetStory(const FString& S); void BuildV100Layer(int32 Realm,int32 LevelNum,FLinearColor Green);
+	// v1.1.0 unique route worlds
+	TArray<FVector> RouteNodes; FVector RouteStart=FVector::ZeroVector; FVector RouteEnd=FVector::ZeroVector;
+	FVector MiniBossPos=FVector::ZeroVector; bool bMiniBossSpawned=false;
+	void BuildRouteLayer(int32 Realm,int32 LevelNum,FLinearColor Accent); float RouteHeightAt(FVector P) const; int32 NearestRouteNode(FVector P) const;
 };
 
 UCLASS()
