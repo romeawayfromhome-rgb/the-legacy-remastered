@@ -61,7 +61,7 @@ public:
 	// v1.0.0 rebuild state
 	int32 FlowState=0; float FlowTimer=0; // v1.2.0 flow: 0 intro video, 1 main menu, 2 game, 3 ending credits
 	bool bPaused=false; bool bBlocking=false; float IntroTimer=14.f; float StoryTimer=0; FString StoryText;
-	int32 RuneMask=0, SealMask=0; bool bWarlockUnlocked=false; int32 Combo=0, BestCombo=0; float ComboTimer=0;
+	int32 RuneMask=0, SealMask=0; bool bWarlockUnlocked=false; bool bSeedLock=true, bDiabloBeaten=false; int32 Combo=0, BestCombo=0; float ComboTimer=0;
 	float DbgExposure=0.f, DbgZoom=1.f; bool bSecretDoorOpen=false;
 
 	UPROPERTY() TArray<AActor*> WorldActors;
