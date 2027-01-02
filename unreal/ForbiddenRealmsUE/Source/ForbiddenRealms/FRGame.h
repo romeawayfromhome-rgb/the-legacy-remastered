@@ -59,11 +59,13 @@ public:
 	FString LogPath;
 	float DbgSpeed = 1.f, DbgDamage = 1.f, DbgSpawn = 1.f;
 	// v1.0.0 rebuild state
+	int32 FlowState=0; float FlowTimer=0; // v1.2.0 flow: 0 intro video, 1 main menu, 2 game, 3 ending credits
 	bool bPaused=false; bool bBlocking=false; float IntroTimer=14.f; float StoryTimer=0; FString StoryText;
 	int32 RuneMask=0, SealMask=0; bool bWarlockUnlocked=false; int32 Combo=0, BestCombo=0; float ComboTimer=0;
 	float DbgExposure=0.f, DbgZoom=1.f; bool bSecretDoorOpen=false;
 
 	UPROPERTY() TArray<AActor*> WorldActors;
+	UPROPERTY() TArray<AActor*> Corpses; int32 CorpsesSpawned=0; // v1.2.0 ragdoll corpses, never removed during level
 	UPROPERTY() TArray<AActor*> FlickerLights;
 	TArray<FREnemy> Enemies;
 	TArray<FRGen> Gens;

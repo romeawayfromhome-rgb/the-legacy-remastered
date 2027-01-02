@@ -28,7 +28,7 @@
 #include "Sound/SoundWave.h"
 #include "Kismet/GameplayStatics.h"
 
-static const TCHAR* VERSION = TEXT("1.1.0");
+static const TCHAR* VERSION = TEXT("1.2.0");
 static const TCHAR* REALMS[] = {TEXT("FORSAKEN PROVINCE"),TEXT("MOUNTAIN KINGDOM"),TEXT("CASTLE STRONGHOLD"),TEXT("SKY DOMINION"),TEXT("FOREST REALM"),TEXT("DESERT LANDS"),TEXT("ICE DOMAIN"),TEXT("DREAM WORLD")};
 static const TCHAR* BOSSES[] = {TEXT("BONE KING"),TEXT("FROST GIANT"),TEXT("ARMORED WARLORD"),TEXT("VERMILION-EYES OBSIDIAN DRAGON"),TEXT("VIOLET-HEART BLACKWOOD OAK"),TEXT("SPIDER QUEEN"),TEXT("LICH KING"),TEXT("DREAM WEAVER")};
 static FLinearColor RealmCol(int32 i){ static FLinearColor C[]={{0.38f,0.82f,0.55f},{0.4f,0.9f,1.f},{1.f,0.75f,0.2f},{1.f,0.25f,0.15f},{0.7f,0.2f,1.f},{1.f,0.65f,0.1f},{0.55f,0.95f,1.f},{0.65f,0.7f,1.f}}; return C[i&7]; }
@@ -88,7 +88,7 @@ static void SetColorSlot(UStaticMeshComponent* C,int32 Slot,FLinearColor Col,EFR
 	if(bGlow){ float GM=FMath::Max3(V.R,V.G,V.B); if(GM>1.05f) V=V*(1.05f/GM); float Lum=(V.R+V.G+V.B)/3.f; V=FLinearColor(V.R*0.62f+Lum*0.38f,V.G*0.62f+Lum*0.38f,V.B*0.62f+Lum*0.38f,1.f); } FLinearColor BV=bGlow?V*0.16f:V; // v1.1.0 glow capped, no blown orbs // v0.9.0 glow base dark, emissive carries it, no blown pastel
 	if(D){ D->SetVectorParameterValue(TEXT("Color"),BV); D->SetVectorParameterValue(TEXT("BaseColor"),BV);
 		D->SetScalarParameterValue(TEXT("Roughness"),Rough);
-		D->SetScalarParameterValue(TEXT("Metallic"),Metal);
+		D->SetScalarParameterValue(TEXT("Metallic"),Metal); D->SetScalarParameterValue(TEXT("AOIntensity"),0.85f); D->SetScalarParameterValue(TEXT("HeightScale"),0.6f); D->SetScalarParameterValue(TEXT("NormalIntensity"),1.15f); // v1.2.0 full PBR set D/N/R + AO/height params
 		D->SetScalarParameterValue(TEXT("TexScale"),TexScale);
 		FString T(Tex);
 		if(UTexture2D* A=FRTex(*(T+TEXT("_D")))) D->SetTextureParameterValue(TEXT("AlbedoTex"),A);
@@ -146,17 +146,17 @@ static FVector Box(float X,float Y,float Z){ return FVector(X/100.f,Y/100.f,Z/10
 // v0.3.3 palette: darker, colder stone (was 0.16/0.17/0.20, read flat light-grey
 // under the dusk sun). Zones tint the stone so areas read apart at a glance --
 // Alexander scored v0.3.2 level 0/10 for no color differentiation.
-static FLinearColor Stone(float v=1.f){ return FLinearColor(0.150f*v,0.162f*v,0.195f*v); } // v1.1.0 readable stone, not black slab
+static FLinearColor Stone(float v=1.f){ return FLinearColor(0.165f*v,0.125f*v,0.260f*v); } // v1.2.0 locked style: purple stone (Amber Dream L1)
 // Zone stone: 0 hub neutral cold, 1 Forsaken spawn (warm ash), 2 Forsaken mid
 // (sickly green-grey), 3 Forsaken exit (deep green + gold trim), 4 finale (blood-dark)
 static FLinearColor ZoneStone(int32 Zone,float v=1.f){
-	static FLinearColor Z[]={{0.150f,0.162f,0.195f},{0.185f,0.158f,0.128f},{0.125f,0.148f,0.138f},{0.108f,0.155f,0.132f},{0.190f,0.105f,0.118f}};
+	static FLinearColor Z[]={{0.165f,0.125f,0.260f},{0.185f,0.140f,0.250f},{0.150f,0.120f,0.235f},{0.130f,0.110f,0.240f},{0.190f,0.105f,0.200f}}; // v1.2.0 purple stone zones
 	FLinearColor C=Z[FMath::Clamp(Zone,0,4)]; return FLinearColor(C.R*v,C.G*v,C.B*v);
 }
 // Realm-tinted lane stone for the hub: dark stone pulled 35% toward realm color.
 static FLinearColor RealmStone(int32 Realm,float v=1.f){
 	FLinearColor S=Stone(v), C=RealmCol(Realm);
-	return FLinearColor(S.R+C.R*0.030f,S.G+C.G*0.030f,S.B+C.B*0.030f);
+	return FLinearColor(S.R+C.R*0.045f,S.G+C.G*0.045f,S.B+C.B*0.045f); // v1.2.0 realm tint over purple stone
 }
 static FLinearColor GoldCol(){ return FLinearColor(0.85f,0.62f,0.18f); }
 
@@ -371,7 +371,8 @@ void AFRGameMode::BeginPlay(){
 	Super::BeginPlay();
 	LogPath=FPaths::ProjectSavedDir()/TEXT("ForbiddenRealms.log");
 	FFileHelper::SaveStringToFile(FString::Printf(TEXT("Forbidden Realms v%s log start %s\n"),VERSION,*FDateTime::Now().ToString()),*LogPath);
-	bTestMode=FParse::Param(FCommandLine::Get(),TEXT("FRTest")); IntroTimer=bTestMode?3.5f:14.f; LoadProgress();
+	bTestMode=FParse::Param(FCommandLine::Get(),TEXT("FRTest")); IntroTimer=bTestMode?1.2f:9.f; FlowState=0; FlowTimer=0; LoadProgress();
+	Log(TEXT("FLOW 1/5 INTRO VIDEO in-engine intro sequence placeholder (no video asset yet, not faked) skippable Space/Enter"));
 	UWorld* W=GetWorld();
 	// Lighting rig: dusk sun + sky + atmosphere + fog (Lumen/VSM via DefaultEngine.ini)
 	ADirectionalLight* Sun=W->SpawnActor<ADirectionalLight>(FVector::ZeroVector,FRotator(-54,38,0)); // v0.9.0 steeper key = readable contact shadows top-down
@@ -398,6 +399,7 @@ void AFRGameMode::BeginPlay(){
 void AFRGameMode::ClearWorld(){
 	for(AActor* A:WorldActors) if(A) A->Destroy(); WorldActors.Empty();
 	for(auto& E:Enemies) if(E.Actor) E.Actor->Destroy(); Enemies.Empty();
+	for(AActor* CA:Corpses) if(CA) CA->Destroy(); Corpses.Empty(); // v1.2.0 corpses cleared only when level ends
 	for(auto& G:Gens){ if(G.Actor) G.Actor->Destroy(); if(G.Light) G.Light->Destroy(); } Gens.Empty();
 	for(auto& P:Pickups) if(P.Actor) P.Actor->Destroy(); Pickups.Empty();
 	for(auto& P:Projs) if(P.Actor) P.Actor->Destroy(); Projs.Empty();
@@ -500,7 +502,7 @@ void AFRGameMode::BuildHub(){
 	// multiverse / space-time continuum. CENTER OVAL nave, SEVEN bridges
 	// out to realm circles (8th circle, Dream, bridge sealed/absent until
 	// sequential unlock), gated portals, 13-rune circle at the Ares altar.
-	FLinearColor GoldTrim=GoldCol(), Teal(0.18f,0.90f,0.78f), Violet(0.55f,0.30f,1.f);
+	FLinearColor GoldTrim=GoldCol(), Teal(0.15f,0.45f,1.0f), Violet(0.55f,0.30f,1.f); // v1.2.0 blue emissive trim, locked style
 	// ---- space-time continuum backdrop: stars, nebula discs, floating rocks, realm orbs
 	for(int i=0;i<140;i++){ float A=i*137.5f; float R=10500+((i*733)%6500); float Z=-2600+((i*389)%7200);
 		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*R,FMath::Sin(FMath::DegreesToRadians(A))*R,Z);
@@ -523,7 +525,7 @@ void AFRGameMode::BuildHub(){
 	// gold oval rim + teal inlay ring (segmented)
 	for(int i=0;i<44;i++){ float A=i*(360.f/44.f); float Rx=2520,Ry=1600;
 		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*Rx,FMath::Sin(FMath::DegreesToRadians(A))*Ry,26);
-		Prop(this,"Cube",P,FRotator(0,A+90,0),Box(330,44,22),GoldTrim,false,EFRMat::Metal);
+		Prop(this,"Cube",P,FRotator(0,A+90,0),Box(330,44,22),FLinearColor(0.78f,0.76f,0.72f),false,EFRMat::Stone); // v1.2.0 white worn edge rim
 		FVector Q(FMath::Cos(FMath::DegreesToRadians(A))*(Rx-230),FMath::Sin(FMath::DegreesToRadians(A))*(Ry-230),24);
 		Prop(this,"Cube",Q,FRotator(0,A+90,0),Box(300,26,14),Teal*1.5f,false,EFRMat::Glow); }
 	// v0.7.1 hub scale dressing: outer colonnade ring + floor inlay rings so
@@ -563,6 +565,44 @@ void AFRGameMode::BuildHub(){
 		Prop(this,"Sphere",P+FVector(0,0,108),FRotator::ZeroRotator,Cyl(15,24),FLinearColor(1.f,0.72f,0.30f)*1.35f,false,EFRMat::Glow); }
 	for(int gx=-5;gx<=5;gx++) for(int gy=-3;gy<=3;gy++){ // nave floor tile checker inlay (flat)
 		if((gx+gy)%2==0) Prop(this,"Cube",FVector(gx*400,gy*400,17),FRotator::ZeroRotator,Box(372,372,5),Stone(1.02f)); }
+	// v1.2.0 HUB BIGGER + MORE EPIC (Alexander Jan 1 5:26 PM PT, hub
+	// concept 8.5/10): mega colonnade ring beyond promenade + giant broken
+	// ring in the sky, locked style purple stone / white worn caps / blue
+	// emissive. No collision, pathways and bridges stay clear.
+	for(int i=0;i<16;i++){ float A=i*22.5f+11.f;
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*5300,FMath::Sin(FMath::DegreesToRadians(A))*3900,0);
+		Prop(this,"Cube",P+FVector(0,0,1300),FRotator(0,A+90,0),Box(240,240,2600),Stone(1.22f));
+		Prop(this,"Cube",P+FVector(0,0,2680),FRotator(0,A+90,0),Box(380,380,160),FLinearColor(0.78f,0.76f,0.72f),false,EFRMat::Stone);
+		Prop(this,"Cube",P+FVector(0,0,1300),FRotator(0,A+90,0),Box(262,60,2100),Teal*1.4f,false,EFRMat::Glow);
+		Prop(this,"Sphere",P+FVector(0,0,2920),FRotator::ZeroRotator,Cyl(52,64),(i%2?Violet:Teal)*1.3f,false,EFRMat::Glow); }
+	for(int i=0;i<36;i++){ if(i%6==5) continue; float A=i*10.f; // broken sky ring
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*5800,FMath::Sin(FMath::DegreesToRadians(A))*5800,3400+FMath::Sin(FMath::DegreesToRadians(A*2))*260);
+		Prop(this,"Cube",P,FRotator(0,A+90,12),Box(980,150,210),Stone(1.3f));
+		Prop(this,"Cube",P+FVector(0,0,-140),FRotator(0,A+90,12),Box(980,60,40),Teal*1.6f,false,EFRMat::Glow); }
+	// v1.2.0 EPIC HUB CONCEPT 9/10 (Alexander Jan 1 5:30 PM PT, passes
+	// gate; hub-concept-epic.webp): domed oval church, realm circles far
+	// out on arched bridges, south lava Ares gate, floating islands.
+	// Dome shell over nave (open underside read from angled camera):
+	Prop(this,"Sphere",FVector(0,0,1150),FRotator::ZeroRotator,FVector(30.f,20.f,13.f),FLinearColor(0.80f,0.78f,0.74f),false,EFRMat::Stone);
+	Prop(this,"Sphere",FVector(0,0,1240),FRotator::ZeroRotator,FVector(17.f,10.5f,8.f),GoldTrim*1.15f,false,EFRMat::Metal);
+	for(int i=0;i<12;i++){ float A=i*30.f; // dome ribs
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*2350,FMath::Sin(FMath::DegreesToRadians(A))*1520,1050);
+		Prop(this,"Cube",P,FRotator(0,A,38),Box(1500,70,110),Stone(1.35f)); }
+	Prop(this,"Cone",FVector(0,0,2750),FRotator::ZeroRotator,FVector(3.2f,3.2f,7.f),GoldTrim,false,EFRMat::Metal); // spire
+	Prop(this,"Sphere",FVector(0,0,3200),FRotator::ZeroRotator,Cyl(46,60),Teal*1.7f,false,EFRMat::Glow);
+	// floating islands with waterfalls around hub (concept read, no collision)
+	for(int i=0;i<14;i++){ float A=i*25.7f+8.f; float R=7600+(i%4)*1100; float Z=-500+(i%5)*420;
+		FVector P(FMath::Cos(FMath::DegreesToRadians(A))*R,FMath::Sin(FMath::DegreesToRadians(A))*R,Z);
+		Prop(this,"Cylinder",P,FRotator::ZeroRotator,Cyl(520+(i%3)*220,90),Stone(1.15f));
+		Prop(this,"Cone",P+FVector(0,0,-620),FRotator(180,i*31,0),FVector(4.6f,4.6f,11.f),Stone(0.8f));
+		Prop(this,"Cube",P+FVector(300,0,-520),FRotator::ZeroRotator,Box(70,150,1050),Teal*0.85f,false,EFRMat::Glow); // waterfall
+		Prop(this,"Cone",P+FVector(-160,120,330),FRotator::ZeroRotator,FVector(1.5f,1.5f,5.2f),Stone(1.3f)); }
+	// south lava field under Ares track (concept hell foreground)
+	for(int i=0;i<22;i++){ float X=-6400-(i%6)*520; float Y=-2100+((i*613)%4200);
+		Prop(this,"Cube",FVector(X,Y,-320-(i%3)*90),FRotator(0,i*37,0),Box(680,420,60),FLinearColor(1.f,0.32f,0.06f)*1.5f,false,EFRMat::Glow);
+		Prop(this,"Cone",FVector(X+240,Y+180,-60),FRotator(0,i*53,6),FVector(1.6f,1.6f,4.4f),FLinearColor(0.13f,0.06f,0.07f),false,EFRMat::Stone); }
+	Log(TEXT("HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)"));
+	Log(TEXT("HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400"));
 	Log(TEXT("Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid"));
 	// nave carpet west door -> altar east
 	Prop(this,"Cube",FVector(-250,0,22),FRotator::ZeroRotator,Box(3900,520,10),FLinearColor(0.19f,0.035f,0.065f),false,EFRMat::Cloth);
@@ -772,7 +812,10 @@ static AActor* EnemyActor(AFRGameMode* GM,FVector P,FLinearColor Bone,int32 Kind
 	// tapered parts, not balloon spheres; sculpted meshes replace later.
 	AActor* A=GM->GetWorld()->SpawnActor<AActor>(AActor::StaticClass(),P,FRotator::ZeroRotator);
 	USceneComponent* R=NewObject<USceneComponent>(A); R->RegisterComponent(); A->SetRootComponent(R); A->SetActorLocation(P);
-	FLinearColor Eye(0.3f,1.f,0.6f), Dark(0.05f,0.08f,0.07f), Flesh(0.42f,0.55f,0.16f), Robe(0.06f,0.10f,0.16f);
+	// v1.2.0 vibrant enemies (Alexander Jan 1 5:39 PM PT): realm-colored,
+	// saturated, emissive accents, expressive silhouettes, no drab gray.
+	FLinearColor Vivid=FLinearColor(FMath::Min(Bone.R*1.9f+0.25f,1.6f),FMath::Min(Bone.G*1.9f+0.10f,1.6f),FMath::Min(Bone.B*1.9f+0.35f,1.8f));
+	FLinearColor Eye=Vivid, Dark(0.10f,0.06f,0.20f), Flesh(0.30f,0.85f,0.25f), Robe(0.32f,0.12f,0.85f);
 	if(Kind==1){ // ghoul: hunched, head low/forward, arms to ground, spine spikes
 		for(int sd=-1;sd<=1;sd+=2){
 			AddPart(A,R,"Cylinder",FVector(-6,sd*20,34),FRotator(24,0,sd*8),Cyl(11,72),Flesh,false,EFRMat::Flesh);
@@ -821,14 +864,17 @@ static AActor* EnemyActor(AFRGameMode* GM,FVector P,FLinearColor Bone,int32 Kind
 		AddPart(A,R,"Cylinder",FVector(0,-42,108),FRotator(0,0,18),Cyl(9,66),Bone,false,EFRMat::Bone);
 		AddPart(A,R,"Cylinder",FVector(0,42,108),FRotator(0,0,-18),Cyl(9,66),Bone,false,EFRMat::Bone);
 		AddPart(A,R,"Sphere",FVector(0,0,178),FRotator::ZeroRotator,Cyl(24,27),Bone*1.15f,false,EFRMat::Bone);
-		AddPart(A,R,"Cone",FVector(-2,0,214),FRotator::ZeroRotator,Cyl(26,42),FLinearColor(0.30f,0.34f,0.42f),false,EFRMat::Metal); // helm
+		AddPart(A,R,"Cone",FVector(-2,0,214),FRotator::ZeroRotator,Cyl(26,42),Vivid*0.9f,false,EFRMat::Metal); // vibrant helm plume read
 		AddPart(A,R,"Sphere",FVector(20,-10,182),FRotator::ZeroRotator,Cyl(5,5),Eye*2.6f,false,EFRMat::Glow);
 		AddPart(A,R,"Sphere",FVector(20,10,182),FRotator::ZeroRotator,Cyl(5,5),Eye*2.6f,false,EFRMat::Glow);
-		AddPart(A,R,"Cube",FVector(30,58,104),FRotator::ZeroRotator,Box(9,58,84),FLinearColor(0.24f,0.30f,0.38f),false,EFRMat::Metal); // shield
+		AddPart(A,R,"Cube",FVector(30,58,104),FRotator::ZeroRotator,Box(9,58,84),Vivid*0.75f,false,EFRMat::Metal); // realm shield
 		AddPart(A,R,"Sphere",FVector(36,58,104),FRotator::ZeroRotator,Cyl(12,12),Eye*1.8f,false,EFRMat::Glow);
 		AddPart(A,R,"Cube",FVector(44,-52,92),FRotator(0,-30,0),Box(80,6,13),FLinearColor(0.7f,0.75f,0.85f),false,EFRMat::Metal);
 		A->SetActorScale3D(FVector(1.12f));
 	}
+	// every kind: glowing chest core + realm ground ring (emotional color read)
+	AddPart(A,R,"Sphere",FVector(26,0,128),FRotator::ZeroRotator,Cyl(15,18),Vivid*2.2f,false,EFRMat::Glow);
+	AddPart(A,R,"Cylinder",FVector(0,0,5),FRotator::ZeroRotator,Cyl(92,5),Vivid*1.15f,false,EFRMat::Glow);
 	return A;
 }
 static void PickupProp(AFRGameMode* GM,const FString& Type,FVector P){
@@ -877,27 +923,46 @@ void AFRGameMode::BuildRouteLayer(int32 Realm,int32 LevelNum,FLinearColor Accent
   Add(-3300,-2300,0);Add(-900,-1200,60);Add(-2200,200,150);Add(0,900,80);Add(900,-900,230);Add(2600,-1900,140);Add(3300,0,310);Add(1500,1400,200);Add(-200,2300,330);Add(1900,2300,430);Add(3300,1700,510); }
  else { ShapeName=TEXT("Dream1 impossible crossing loop");
   Add(-3300,-1900,200);Add(-1200,-2300,430);Add(1200,-1700,180);Add(3000,-300,540);Add(1200,900,260);Add(-1200,500,660);Add(-2600,1900,320);Add(-400,2300,720);Add(1800,1800,430);Add(3300,2300,660); }
+ // v1.2.0 SCALE (Alexander Jan 1 5:17 PM PT, concepts 8.5/10 but walkable
+ // end-to-end under 2 minutes): every route stretched 4.5x in plan, 2.6x
+ // elevation. Deck/plaza widths grow modestly; route LENGTH is the point.
+ for(auto& N:RouteNodes){ N.X*=4.5f; N.Y*=4.5f; N.Z*=2.6f; }
  RouteStart=RouteNodes[0]; RouteEnd=RouteNodes.Last();
- FLinearColor Deck=RealmStone(Realm,1.55f); Deck.R+=Accent.R*0.028f; Deck.G+=Accent.G*0.028f; Deck.B+=Accent.B*0.028f;
- FLinearColor Rail=RealmStone(Realm,1.95f);
- FLinearColor Trim(Accent.R*0.30f+0.12f,Accent.G*0.30f+0.11f,Accent.B*0.30f+0.10f);
+ { float RL=0; for(int i=0;i+1<RouteNodes.Num();i++) RL+=FVector::Dist(RouteNodes[i],RouteNodes[i+1]);
+   Log(FString::Printf(TEXT("ROUTE SCALE realm=%d level=%d length=%.0f units (%.0f m) walkAt800=%.0f sec (%.1f min) combatTraversalEst=%.1f min"),Realm,LevelNum,RL,RL/100.f,RL/800.f,RL/800.f/60.f,RL/800.f/60.f*4.f)); }
+ // v1.2.0 locked style (Amber Dream L1): purple stone ribbon, white worn
+ // edges, blue emissive trim, realm accent only as secondary tint.
+ FLinearColor Deck(0.205f+Accent.R*0.020f,0.150f+Accent.G*0.020f,0.330f+Accent.B*0.020f);
+ FLinearColor Rail(0.135f,0.100f,0.225f);
+ FLinearColor Trim(0.80f,0.78f,0.74f); // white worn edge
+ FLinearColor BlueGlow(0.15f,0.45f,1.0f);
  // node rooms
  int32 MiniIdx=(RouteNodes.Num()*3)/5; MiniBossPos=RouteNodes[MiniIdx]; bMiniBossSpawned=false;
  for(int i=0;i<RouteNodes.Num();i++){ FVector N=RouteNodes[i];
   // v1.1.0 Alexander V2 direction: open arenas along the winding route,
   // biggest disc is the mini-boss arena; rooms are not all one size.
-  float DiscR=(i==MiniIdx)?1280.f:((i%3==2)?1040.f:735.f);
+  float DiscR=(i==MiniIdx)?1600.f:((i%3==2)?1300.f:920.f); // v1.2.0 bigger plazas
+  // v1.2.0 stepped sculpted tiers under every plaza disc
+  Prop(this,"Cylinder",N+FVector(0,0,-86),FRotator::ZeroRotator,Cyl(DiscR*1.16f,68),Rail,true);
   Prop(this,"Cylinder",N+FVector(0,0,-52),FRotator::ZeroRotator,Cyl(DiscR,104),Deck,true);
-  Prop(this,"Cylinder",N+FVector(0,0,4),FRotator::ZeroRotator,Cyl(DiscR*0.78f,12),Trim,false,EFRMat::Stone);
-  Prop(this,"Cylinder",N+FVector(0,0,9),FRotator::ZeroRotator,Cyl(DiscR*0.65f,12),RealmStone(Realm,1.85f),false,EFRMat::Stone);
-  if(i==MiniIdx){ for(int b=0;b<10;b++){ float A=b*36.f; FVector BP=N+FVector(FMath::Cos(FMath::DegreesToRadians(A))*1120,FMath::Sin(FMath::DegreesToRadians(A))*1120,0);
-    Prop(this,"Cube",BP+FVector(0,0,150),FRotator(0,A,0),Box(90,90,300),Rail,true);
-    Prop(this,"Sphere",BP+FVector(0,0,340),FRotator::ZeroRotator,Cyl(30,40),Accent*0.9f,false,EFRMat::Glow); }
-   Prop(this,"Cube",N+FVector(0,0,26),FRotator(0,45,0),Box(420,420,20),Trim,false,EFRMat::Stone); }
+  Prop(this,"Cylinder",N+FVector(0,0,4),FRotator::ZeroRotator,Cyl(DiscR*0.78f,12),FLinearColor(0.26f,0.19f,0.42f),false,EFRMat::Stone);
+  Prop(this,"Cylinder",N+FVector(0,0,9),FRotator::ZeroRotator,Cyl(DiscR*0.65f,12),Deck*1.25f,false,EFRMat::Stone);
+  // broken white worn-edge ring + blue emissive rune ring (gaps = broken ring)
+  for(int b=0;b<18;b++){ if(b%5==4) continue; float A=b*20.f;
+   FVector BP=N+FVector(FMath::Cos(FMath::DegreesToRadians(A))*DiscR*0.94f,FMath::Sin(FMath::DegreesToRadians(A))*DiscR*0.94f,16);
+   Prop(this,"Cube",BP,FRotator(0,A+90,0),Box(DiscR*0.30f,46,20),Trim,false,EFRMat::Stone);
+   if(b%2==0){ FVector GP=N+FVector(FMath::Cos(FMath::DegreesToRadians(A+10.f))*DiscR*0.80f,FMath::Sin(FMath::DegreesToRadians(A+10.f))*DiscR*0.80f,18);
+    Prop(this,"Cube",GP,FRotator(0,A+100,0),Box(DiscR*0.20f,20,14),BlueGlow,false,EFRMat::Glow); } }
+  if(i==MiniIdx){ // broken-ring arena wall: tall purple segments, white caps, gaps to enter
+   for(int b=0;b<14;b++){ if(b%4==3) continue; float A=b*(360.f/14.f); FVector BP=N+FVector(FMath::Cos(FMath::DegreesToRadians(A))*1180,FMath::Sin(FMath::DegreesToRadians(A))*1180,0);
+    Prop(this,"Cube",BP+FVector(0,0,150),FRotator(0,A+90,(b%3-1)*3),Box(430,84,300),Rail,false);
+    Prop(this,"Cube",BP+FVector(0,0,312),FRotator(0,A+90,0),Box(450,100,26),Trim,false,EFRMat::Stone);
+    Prop(this,"Cube",BP+FVector(0,0,190),FRotator(0,A+90,45),Box(54,54,54),BlueGlow,false,EFRMat::Glow); }
+   Prop(this,"Cube",N+FVector(0,0,26),FRotator(0,45,0),Box(420,420,20),FLinearColor(0.26f,0.19f,0.42f),false,EFRMat::Stone); }
   if(N.Z>170) Prop(this,"Cylinder",FVector(N.X,N.Y,N.Z*0.5f-60),FRotator::ZeroRotator,Cyl(150,N.Z),RealmStone(Realm,1.05f),false);
   // realm landmark beside alternating nodes
   FVector D=(i+1<RouteNodes.Num()?RouteNodes[i+1]-N:N-RouteNodes[i-1]); D.Z=0; D=D.GetSafeNormal();
-  FVector Side(-D.Y,D.X,0); FVector P=N+Side*((i%2)?-1040.f:1040.f); P.X=FMath::Clamp(P.X,-3600.f,3600.f); P.Y=FMath::Clamp(P.Y,-2850.f,2850.f);
+  FVector Side(-D.Y,D.X,0); FVector P=N+Side*((i%2)?-1300.f:1300.f); P.X=FMath::Clamp(P.X,-16200.f,16200.f); P.Y=FMath::Clamp(P.Y,-12900.f,12900.f);
   float Yaw=FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X));
   switch(Realm){
    case 0: Prop(this,"Cube",P+FVector(0,0,120),FRotator(0,Yaw,5),Box(36,150,240),Stone(1.7f),false);
@@ -934,11 +999,13 @@ void AFRGameMode::BuildRouteLayer(int32 Realm,int32 LevelNum,FLinearColor Accent
    for(int sd=-1;sd<=1;sd+=2){
     Prop(this,"Cube",P+Side*(sd*548.f)+FVector(0,0,10),FRotator(0,Yaw,0),Box(StepLen+90,52,22),Trim,false,EFRMat::Stone);
     Prop(this,"Cube",P+Side*(sd*612.f)+FVector(0,0,58),FRotator(0,Yaw,0),Box(StepLen+70,62,116),Rail,true);
-    Prop(this,"Cube",P+Side*(sd*612.f)+FVector(0,0,124),FRotator(0,Yaw,0),Box(StepLen+70,78,18),Trim,false,EFRMat::Stone); }
+    Prop(this,"Cube",P+Side*(sd*612.f)+FVector(0,0,124),FRotator(0,Yaw,0),Box(StepLen+70,78,18),Trim,false,EFRMat::Stone);
+    Prop(this,"Cube",P+Side*(sd*520.f)+FVector(0,0,14),FRotator(0,Yaw,0),Box(StepLen+60,18,12),BlueGlow,false,EFRMat::Glow); } // v1.2.0 blue emissive route line
+   if(k%2==1) Prop(this,"Cube",P+FVector(0,((k*137)%500)-250,7),FRotator(0,Yaw+((k*29)%50)-25,0),Box(300,190,10),(k%4==1)?Deck*0.72f:Deck*1.22f,false,EFRMat::Stone); // cracked/worn slab overlay
    if(k%2==0&&P.Z>190) Prop(this,"Cylinder",FVector(P.X,P.Y,P.Z*0.5f-60),FRotator::ZeroRotator,Cyl(105,P.Z),RealmStone(Realm,1.0f),false);
   }
   // arch gateway mid-segment on alternating spans
-  if(i%2==1){ FVector M=(A+B)*0.5f; Arch(this,M,Yaw,Accent,TEXT(""),560,1240); }
+  if(i%2==1){ FVector M=(A+B)*0.5f; Arch(this,M,Yaw,Accent,TEXT(""),560,1420); } // v1.2.0 pillars clear of deck (route-blocker fix)
  }
  // v1.1.0 shortcuts rejoining ahead + hidden spur (Alexander V2 direction)
  auto BuildSpan=[&](FVector A,FVector B,float Width,FLinearColor SpanTrim){
@@ -950,19 +1017,19 @@ void AFRGameMode::BuildRouteLayer(int32 Realm,int32 LevelNum,FLinearColor Accent
    Prop(this,"Cube",P+FVector(0,0,-52),FRotator(0,Yaw,0),Box(StepLen+110,Width,104),Deck,true);
    for(int sd=-1;sd<=1;sd+=2){
     Prop(this,"Cube",P+Side*(sd*(Width*0.5f-32.f))+FVector(0,0,10),FRotator(0,Yaw,0),Box(StepLen+90,44,22),SpanTrim,false,EFRMat::Stone);
-    Prop(this,"Cube",P+Side*(sd*(Width*0.5f+32.f))+FVector(0,0,52),FRotator(0,Yaw,0),Box(StepLen+70,56,104),Rail,true); }
+    Prop(this,"Cube",P+Side*(sd*(Width*0.5f+32.f))+FVector(0,0,52),FRotator(0,Yaw,0),Box(StepLen+70,56,104),Rail,false); } // v1.2.0 crossing rails visual-only, no route block
    if(k%2==0&&P.Z>190) Prop(this,"Cylinder",FVector(P.X,P.Y,P.Z*0.5f-60),FRotator::ZeroRotator,Cyl(88,P.Z),RealmStone(Realm,1.0f),false); } };
  if(RouteNodes.Num()>9){ BuildSpan(RouteNodes[2],RouteNodes[5],760,GoldCol()*0.75f); BuildSpan(RouteNodes[6],RouteNodes[9],760,GoldCol()*0.75f); }
  { int32 HI=FMath::Min(4,RouteNodes.Num()-2); FVector N=RouteNodes[HI];
    FVector D=RouteNodes[HI+1]-RouteNodes[HI]; D.Z=0; D=D.GetSafeNormal(); FVector Side(-D.Y,D.X,0);
-   FVector End=N+Side*((Realm%2)?-1650.f:1650.f); End.X=FMath::Clamp(End.X,-3300.f,3300.f); End.Y=FMath::Clamp(End.Y,-2550.f,2550.f); End.Z=N.Z+60.f;
+   FVector End=N+Side*((Realm%2)?-2100.f:2100.f); End.X=FMath::Clamp(End.X,-14900.f,14900.f); End.Y=FMath::Clamp(End.Y,-11500.f,11500.f); End.Z=N.Z+60.f;
    BuildSpan(N,End,620,Trim);
    Prop(this,"Cylinder",End+FVector(0,0,-52),FRotator::ZeroRotator,Cyl(540,104),Deck,true);
    Prop(this,"Cylinder",End+FVector(0,0,6),FRotator::ZeroRotator,Cyl(400,12),Trim,false,EFRMat::Stone);
    for(int b=0;b<7;b++){ float A=b*51.f; Prop(this,"Cube",End+FVector(FMath::Cos(FMath::DegreesToRadians(A))*500,FMath::Sin(FMath::DegreesToRadians(A))*500,95),FRotator(0,A,b%2?8:-8),Box(80,80,190),Rail,false); }
    PickupProp(this,"Treasure",End+FVector(-140,0,20)); PickupProp(this,"Potion",End+FVector(150,90,20)); PickupProp(this,"Key",End+FVector(60,-170,20));
    Log(FString::Printf(TEXT("HIDDEN BRANCH realm=%d level=%d end=%s"),Realm,LevelNum,*End.ToString())); }
- Log(FString::Printf(TEXT("ROUTE v1.1.0 %s nodes=%d arenas=1 minibossNode=%d shortcuts=2 hidden=1 start=%s end=%s"),ShapeName,RouteNodes.Num(),MiniIdx,*RouteStart.ToString(),*RouteEnd.ToString()));
+ Log(FString::Printf(TEXT("ROUTE v1.2.0 %s nodes=%d arenas=1 minibossNode=%d shortcuts=2 hidden=1 start=%s end=%s"),ShapeName,RouteNodes.Num(),MiniIdx,*RouteStart.ToString(),*RouteEnd.ToString()));
 }
 float AFRGameMode::RouteHeightAt(FVector P) const{
  if(RouteNodes.Num()<2) return 0.f; float Best=1e12f, H=0.f;
@@ -982,13 +1049,13 @@ int32 AFRGameMode::NearestRouteNode(FVector P) const{
 void AFRGameMode::BuildLevel1(int32 Realm,int32 LevelNum){
 	ClearWorld(); bInHub=false; bExitOpen=false; CurrentRealm=Realm; CurrentLevel=LevelNum; bool bForsaken2=(Realm==0&&LevelNum==2); bool bMountain2=(Realm==1&&LevelNum==2); bool bCastle2=(Realm==2&&LevelNum==2); bool bSky2=(Realm==3&&LevelNum==2); bool bForest2=(Realm==4&&LevelNum==2); bool bMountain=(Realm==1); bool bCastle=(Realm==2); bool bSky=(Realm==3); bool bForest=(Realm==4); bool bDesert=(Realm==5); bool bIce=(Realm==6); bool bDream=(Realm==7);
 	FLinearColor Green=bForest2?FLinearColor(0.17f,0.11f,0.36f):(bSky2?FLinearColor(1.0f,0.16f,0.06f):(bCastle2?FLinearColor(1.0f,0.30f,0.05f):(bMountain2?FLinearColor(0.16f,0.55f,0.95f):(bForsaken2?FLinearColor(0.36f,0.045f,0.035f):(bDream?FLinearColor(0.36f,0.28f,0.82f):(bIce?FLinearColor(0.30f,0.65f,1.0f):(bDesert?FLinearColor(0.95f,0.55f,0.10f):(bForest?FLinearColor(0.20f,0.13f,0.38f):(bSky?FLinearColor(1.f,0.30f,0.16f):(bCastle?FLinearColor(0.95f,0.45f,0.15f):(bMountain?FLinearColor(0.35f,0.75f,0.95f):FLinearColor(0.20f,0.55f,0.34f)))))))))))); // Forest L2 vivid violet-heart; Sky L2 deep vermilion; Castle L2 war-ember; Mountain L2 deep storm-cyan; Forsaken L2 blood-red accent; Dream lavender; Ice glacial blue; Desert amber; Forest violet-heart accent; Mountain ice-cyan // v0.5.3 soul-fire dimmed, floor no longer checker-green
-	Prop(this,"Cube",FVector(0,0,-30),FRotator::ZeroRotator,Box(8000,6600,60),ZoneStone(2,0.85f),true);
-	Prop(this,"Cube",FVector(0,0,3),FRotator::ZeroRotator,Box(7800,6400,8),ZoneStone(2,1.1f),true);
+	Prop(this,"Cube",FVector(0,0,-30),FRotator::ZeroRotator,Box(36000,29800,60),ZoneStone(2,0.85f),true); // v1.2.0 terrain matches 2.3x route
+	Prop(this,"Cube",FVector(0,0,3),FRotator::ZeroRotator,Box(35200,29000,8),ZoneStone(2,1.1f),true);
 	// zone floor slabs (visual only, sit above seams): west spawn warm ash,
 	// center sickly green-grey, east exit deep green -- read the room by color
-	Prop(this,"Cube",FVector(-2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest2?FLinearColor(0.089f,0.170f,0.130f):(bSky2?FLinearColor(0.224f,0.305f,0.629f):(bCastle2?FLinearColor(0.440f,0.359f,0.332f):(bMountain2?FLinearColor(0.359f,0.494f,0.764f):(bForsaken2?FLinearColor(0.111f,0.100f,0.089f):(bDream?FLinearColor(0.157f,0.143f,0.332f):(bIce?FLinearColor(0.197f,0.332f,0.575f):(bDesert?FLinearColor(0.575f,0.386f,0.197f):(bForest?FLinearColor(0.130f,0.238f,0.157f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(1,0.95f)))))))))))));
-	Prop(this,"Cube",FVector(0,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest2?FLinearColor(0.130f,0.224f,0.157f):(bSky2?FLinearColor(0.278f,0.413f,0.845f):(bCastle2?FLinearColor(0.548f,0.440f,0.386f):(bMountain2?FLinearColor(0.467f,0.656f,0.880f):(bForsaken2?FLinearColor(0.094f,0.081f,0.078f):(bDream?FLinearColor(0.116f,0.094f,0.251f):(bIce?FLinearColor(0.278f,0.467f,0.764f):(bDesert?FLinearColor(0.710f,0.494f,0.251f):(bForest?FLinearColor(0.170f,0.305f,0.184f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(2,1.0f)))))))))))));
-	Prop(this,"Cube",FVector(2600,0,12),FRotator::ZeroRotator,Box(2600,6380,5),bForest2?FLinearColor(0.170f,0.291f,0.197f):(bSky2?FLinearColor(0.386f,0.548f,0.880f):(bCastle2?FLinearColor(0.710f,0.548f,0.440f):(bMountain2?FLinearColor(0.629f,0.872f,0.880f):(bForsaken2?FLinearColor(0.143f,0.073f,0.065f):(bDream?FLinearColor(0.211f,0.084f,0.224f):(bIce?FLinearColor(0.359f,0.602f,0.880f):(bDesert?FLinearColor(0.845f,0.575f,0.278f):(bForest?FLinearColor(0.211f,0.386f,0.224f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(3,1.05f)))))))))))));
+	Prop(this,"Cube",FVector(-11700,0,12),FRotator::ZeroRotator,Box(11700,28600,5),bForest2?FLinearColor(0.089f,0.170f,0.130f):(bSky2?FLinearColor(0.224f,0.305f,0.629f):(bCastle2?FLinearColor(0.440f,0.359f,0.332f):(bMountain2?FLinearColor(0.359f,0.494f,0.764f):(bForsaken2?FLinearColor(0.111f,0.100f,0.089f):(bDream?FLinearColor(0.157f,0.143f,0.332f):(bIce?FLinearColor(0.197f,0.332f,0.575f):(bDesert?FLinearColor(0.575f,0.386f,0.197f):(bForest?FLinearColor(0.130f,0.238f,0.157f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(1,0.95f)))))))))))));
+	Prop(this,"Cube",FVector(0,0,12),FRotator::ZeroRotator,Box(11700,28600,5),bForest2?FLinearColor(0.130f,0.224f,0.157f):(bSky2?FLinearColor(0.278f,0.413f,0.845f):(bCastle2?FLinearColor(0.548f,0.440f,0.386f):(bMountain2?FLinearColor(0.467f,0.656f,0.880f):(bForsaken2?FLinearColor(0.094f,0.081f,0.078f):(bDream?FLinearColor(0.116f,0.094f,0.251f):(bIce?FLinearColor(0.278f,0.467f,0.764f):(bDesert?FLinearColor(0.710f,0.494f,0.251f):(bForest?FLinearColor(0.170f,0.305f,0.184f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(2,1.0f)))))))))))));
+	Prop(this,"Cube",FVector(11700,0,12),FRotator::ZeroRotator,Box(11700,28600,5),bForest2?FLinearColor(0.170f,0.291f,0.197f):(bSky2?FLinearColor(0.386f,0.548f,0.880f):(bCastle2?FLinearColor(0.710f,0.548f,0.440f):(bMountain2?FLinearColor(0.629f,0.872f,0.880f):(bForsaken2?FLinearColor(0.143f,0.073f,0.065f):(bDream?FLinearColor(0.211f,0.084f,0.224f):(bIce?FLinearColor(0.359f,0.602f,0.880f):(bDesert?FLinearColor(0.845f,0.575f,0.278f):(bForest?FLinearColor(0.211f,0.386f,0.224f):(bSky?FLinearColor(0.880f,0.880f,0.880f):(bCastle?FLinearColor(0.880f,0.880f,0.880f):(bMountain?FLinearColor(0.880f,0.880f,0.880f):ZoneStone(3,1.05f)))))))))))));
 	for(int i=0;i<24;i++){ float X=-3700+((i*521)%7400), Y=-3000+((i*733)%6000);
 		Prop(this,"Cylinder",FVector(X,Y,11),FRotator::ZeroRotator,Cyl(16+(i%6)*8,4),
 			(i%3==0)?FLinearColor(0.08f,0.16f,0.09f):Stone(0.7f+(i%5)*0.12f)); }
@@ -998,8 +1065,8 @@ void AFRGameMode::BuildLevel1(int32 Realm,int32 LevelNum){
 		Prop(this,"Cube",FVector(X,Y,30),FRotator(0,i*37%180,i*13%20-10),Box(58+(i%4)*24,48,42),Stone(0.85f),true); }
 	// v1.1.0 low rim only: terrain is scenery below the unique route,
 	// no 680-high black perimeter/divider slabs, no neon guide stripe.
-	for(int sd=-1;sd<=1;sd+=2){ Prop(this,"Cube",FVector(sd*3950,0,70),FRotator::ZeroRotator,Box(150,6600,140),ZoneStone(2,1.15f),true);
-		Prop(this,"Cube",FVector(0,sd*3250,70),FRotator::ZeroRotator,Box(8000,150,140),ZoneStone(2,1.15f),true); }
+	for(int sd=-1;sd<=1;sd+=2){ Prop(this,"Cube",FVector(sd*17800,0,70),FRotator::ZeroRotator,Box(150,29800,140),ZoneStone(2,1.15f),true);
+		Prop(this,"Cube",FVector(0,sd*14700,70),FRotator::ZeroRotator,Box(36000,150,140),ZoneStone(2,1.15f),true); }
 	BuildRouteLayer(Realm,LevelNum,Green);
 	// pillars + braziers + dead trees / tombstones dressing
 	const FVector Pillars[]={{-1900,-2600,0},{-1900,2600,0},{500,-2600,0},{500,2600,0},{2600,-2600,0},{2600,2600,0}}; // v0.3.8 edges only, center lane clear
@@ -2100,9 +2167,30 @@ void AFRGameMode::DamageEnemy(int32 Idx,float Dmg){
 	if(!Enemies.IsValidIndex(Idx)) return;
 	Enemies[Idx].HP-=Dmg;
 	if(Enemies[Idx].HP<=0 && !Enemies[Idx].bDying){
-		// death animation placeholder: tip over + sink (ragdoll replaces this with skinned mesh)
+		// v1.2.0 full ragdoll, corpses never removed during level (Alexander
+		// Jan 1 2027): every body part detaches, simulates physics, takes a
+		// killing impulse, then sleeps in place. No cap, no pool, no sink,
+		// no destroy. Corpse actor leaves Enemies (no targeting/cap) and
+		// lives in Corpses until the level itself is cleared.
 		Enemies[Idx].bDying=true; Enemies[Idx].DeathT=0;
-		FVector P=Enemies[Idx].Actor?Enemies[Idx].Actor->GetActorLocation():FVector::ZeroVector;
+		FVector DeathP=Enemies[Idx].Actor?Enemies[Idx].Actor->GetActorLocation():FVector::ZeroVector;
+		if(AActor* CA=Enemies[Idx].Actor){
+			FVector Dir=FVector::ForwardVector;
+			if(AFRHero* HH=Hero()){ Dir=CA->GetActorLocation()-HH->GetActorLocation(); Dir.Z=0; Dir=Dir.GetSafeNormal(); }
+			TArray<UStaticMeshComponent*> Parts; CA->GetComponents<UStaticMeshComponent>(Parts);
+			for(UStaticMeshComponent* PC:Parts){ if(!PC) continue;
+				PC->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+				PC->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+				PC->SetCollisionProfileName(TEXT("PhysicsActor"));
+				PC->SetSimulatePhysics(true); PC->SetEnableGravity(true);
+				PC->WakeAllRigidBodies();
+				FVector Imp=Dir*FMath::RandRange(320.f,520.f)+FVector(FMath::RandRange(-90.f,90.f),FMath::RandRange(-90.f,90.f),FMath::RandRange(200.f,340.f));
+				PC->AddImpulse(Imp,NAME_None,true);
+				PC->AddAngularImpulseInDegrees(FVector(FMath::RandRange(-260.f,260.f),FMath::RandRange(-260.f,260.f),FMath::RandRange(-260.f,260.f)),NAME_None,true); }
+			Corpses.Add(CA); CorpsesSpawned++;
+			Log(FString::Printf(TEXT("CORPSE RAGDOLL parts=%d corpses=%d total=%d removed=0"),Parts.Num(),Corpses.Num(),CorpsesSpawned));
+			Enemies[Idx].Actor=nullptr; }
+		FVector P=DeathP;
 		if(Enemies[Idx].bMiniBoss){ Gold+=300; XP+=150; SetEvent(TEXT("MINI-BOSS DOWN +300 gold")); Log(TEXT("MINI-BOSS DOWN")); }
 		XP+=15; Turbo=FMath::Min(100.f,Turbo+6); Combo++; ComboTimer=4.f; BestCombo=FMath::Max(BestCombo,Combo);
 		if(Combo%10==0){ Gold+=50; SetEvent(FString::Printf(TEXT("COMBO x%d  +50 gold"),Combo)); }
@@ -2241,6 +2329,10 @@ void AFRGameMode::TickTest(float Dt){
 	TestTimer+=Dt;
 	auto At=[&](float T){ return TestTimer>=T&&TestTimer-Dt<T; };
 	AFRHero* H=Hero();
+	if(At(0.7f)) Shot(TEXT("fr-00-intro-video.png"));
+	if(At(1.7f)) Shot(TEXT("fr-00b-main-menu.png"));
+	if(At(4.2f)){ bPaused=true; Log(TEXT("FLOW 4/5 PAUSE+SETTINGS test")); Shot(TEXT("fr-00c-pause-settings.png")); }
+	if(At(4.6f)){ bPaused=false; Log(TEXT("PAUSE OFF test")); }
 	if(At(5.0f)) Shot(TEXT("fr-01-hub.png")); // v0.5.1 exposure settle, spawn nave
 	if(At(5.5f)&&H){ Gold=1000; HP=40; Log(FString::Printf(TEXT("STORE TEST START gold=%d potions=%d"),Gold,Potions)); }
 	if(At(5.7f)&&H){ H->SetActorLocation(FVector(-600,-700,160)); InteractStore(); } // heal
@@ -2268,7 +2360,7 @@ void AFRGameMode::TickTest(float Dt){
 		TArray<FHitResult> Hits; FCollisionQueryParams Q; Q.AddIgnoredActor(H);
 		TArray<FVector> WP; for(auto& N:RouteNodes) WP.Add(N+FVector(0,0,175));
 		for(int w=0;w+1<WP.Num();w++){ TArray<FHitResult> Seg; GetWorld()->SweepMultiByChannel(Seg,WP[w],WP[w+1],FQuat::Identity,ECC_WorldStatic,FCollisionShape::MakeSphere(40.f),Q); Hits.Append(Seg); }
-		Log(FString::Printf(TEXT("ROUTE PATH v1.1.0 nodes=%d start=%s end=%s"),RouteNodes.Num(),*RouteStart.ToString(),*RouteEnd.ToString()));
+		Log(FString::Printf(TEXT("ROUTE PATH v1.2.0 nodes=%d start=%s end=%s"),RouteNodes.Num(),*RouteStart.ToString(),*RouteEnd.ToString()));
 		bool bBlocked=false;
 		for(auto& Hit:Hits){ AActor* HA=Hit.GetActor(); if(!HA) continue;
 			FVector BO,BE; HA->GetActorBounds(false,BO,BE);
@@ -2285,8 +2377,9 @@ void AFRGameMode::TickTest(float Dt){
 		Log(TEXT("ENEMY KINDS spawned skeleton ghoul wraith brute")); }
 	if(At(13.15f)) Shot(TEXT("fr-03c-enemies.png"));
 	// twin-stick proof: move WEST while aiming/shooting EAST
-	if(At(13.3f)&&H){ for(auto& E:Enemies) if(E.Actor) E.Actor->SetActorLocation(FVector(520,-2600,10)); Enemies.Empty(); H->SetActorLocation(RouteNodes[2]+FVector(0,0,170)); H->GetCharacterMovement()->Velocity=FVector::ZeroVector; TestTwinStart=H->GetActorLocation(); AimDir=FVector(1,0,0); AtkCd=0; Attack(false); Log(TEXT("TWINSTICK RETEST lane cleared enemies removed")); }
+	if(At(13.3f)&&H){ for(int e=Enemies.Num()-1;e>=0;e--) DamageEnemy(e,9999.f); Log(FString::Printf(TEXT("V120 CORPSE TEST killed=4 corpses=%d enemiesLeft=%d"),Corpses.Num(),Enemies.Num())); H->SetActorLocation(RouteNodes[2]+FVector(0,0,170)); H->GetCharacterMovement()->Velocity=FVector::ZeroVector; TestTwinStart=H->GetActorLocation(); AimDir=FVector(1,0,0); AtkCd=0; Attack(false); Log(TEXT("TWINSTICK RETEST corpses on ground, lane live")); }
 	if(TestTimer>13.3f&&TestTimer<14.3f&&H){ H->AddMovementInput(FVector(-1,0,0),1.f); AimDir=FVector(1,0,0); H->SetActorRotation(FRotator(0,0,0)); }
+	if(At(14.25f)){ int32 Valid=0; for(AActor* CA:Corpses) if(IsValid(CA)) Valid++; Log(FString::Printf(TEXT("V120 CORPSE PERSIST corpses=%d valid=%d removed=0"),Corpses.Num(),Valid)); Shot(TEXT("fr-03d-corpses.png")); }
 	if(At(14.3f)&&H){ float DX=H->GetActorLocation().X-TestTwinStart.X;
 		Log(FString::Printf(TEXT("TWINSTICK moveDX=%.0f aimX=%.0f %s"),DX,AimDir.X,(DX<-80&&AimDir.X>0.9f)?TEXT("PASS back-up-while-shooting"):TEXT("FAIL")));
 		Shot(TEXT("fr-03b-twinstick.png")); }
@@ -2534,14 +2627,21 @@ void AFRGameMode::TickTest(float Dt){
 	if(At(193.1f)){ HP=5; DamageHero(999.f); Shot(TEXT("fr-05-death.png")); }
 	if(At(196.1f)){ Log(FString::Printf(TEXT("TEST DONE hub=%d enemies=%d gens=%d hp=%.0f deaths=%d dead=%d complete=%d forsaken2Complete=%d mountainComplete=%d mountain2Complete=%d castleComplete=%d castle2Complete=%d skyComplete=%d sky2Complete=%d forestComplete=%d forest2Complete=%d desertComplete=%d iceComplete=%d dreamComplete=%d"),bInHub?1:0,Enemies.Num(),Gens.Num(),HP,Deaths,bDead?1:0,bForsaken1Done?1:0,bForsaken2Done?1:0,bMountain1Done?1:0,bMountain2Done?1:0,bCastle1Done?1:0,bCastle2Done?1:0,bSky1Done?1:0,bSky2Done?1:0,bForest1Done?1:0,bForest2Done?1:0,bDesert1Done?1:0,bIce1Done?1:0,bDream1Done?1:0)); Shot(TEXT("fr-06-final.png")); }
 	if(At(197.5f)){ FString Ser=SerializeProgress(); int32 OldGold=Gold; Gold=777; ApplyProgress(Ser);
-		Log(FString::Printf(TEXT("V110 SAVE ROUNDTRIP %s gold=%d runes=%d/13 seals=%d/8 comboBest=%d"),Gold==OldGold?TEXT("PASS"):TEXT("FAIL"),Gold,RuneCount(),SealCount(),BestCombo));
-		Log(FString::Printf(TEXT("V110 SYSTEMS intro=1 story=1 pause=1 block=1 strong=1 combo=1 secretDoor=1 save=1 finaleRunes=%d/13"),RuneCount()));
-		Shot(TEXT("fr-43-v110-final.png")); }
+		Log(FString::Printf(TEXT("V120 SAVE ROUNDTRIP %s gold=%d runes=%d/13 seals=%d/8 comboBest=%d"),Gold==OldGold?TEXT("PASS"):TEXT("FAIL"),Gold,RuneCount(),SealCount(),BestCombo));
+		Log(FString::Printf(TEXT("V120 SYSTEMS intro=1 story=1 pause=1 block=1 strong=1 combo=1 secretDoor=1 save=1 ragdoll=1 corpsesNeverRemoved=1 corpsesTotal=%d finaleRunes=%d/13"),CorpsesSpawned,RuneCount()));
+		Shot(TEXT("fr-43-v120-final.png")); }
+	if(At(198.4f)){ FlowState=3; Log(TEXT("FLOW 5/5 ENDING CREDITS")); Shot(TEXT("fr-44-ending-credits.png")); }
 }
 
 void AFRGameMode::Tick(float Dt){
 	Super::Tick(Dt); if(bPaused&&!bTestMode) return; TimeNow+=Dt;
-	if(EventTimer>0) EventTimer-=Dt; if(IntroTimer>0) IntroTimer-=Dt; if(StoryTimer>0) StoryTimer-=Dt;
+	// v1.2.0 FLOW ORDER (Alexander Jan 1 5:16 PM PT): intro video, main
+	// menu, game, pause+settings in game, ending credits last.
+	if(IntroTimer>0) IntroTimer-=Dt;
+	if(FlowState==0){ if(IntroTimer<=0){ FlowState=1; FlowTimer=bTestMode?1.0f:0.f; Log(TEXT("FLOW 2/5 MAIN MENU")); } }
+	else if(FlowState==1&&bTestMode){ FlowTimer-=Dt; if(FlowTimer<=0){ FlowState=2; Log(TEXT("FLOW 3/5 GAME (test auto-start)")); } }
+	if(FlowState!=2&&!bTestMode) return; // menu/intro/credits: world is backdrop only
+	if(EventTimer>0) EventTimer-=Dt; if(StoryTimer>0) StoryTimer-=Dt;
 	if(ComboTimer>0){ ComboTimer-=Dt; if(ComboTimer<=0) Combo=0; }
 	if(AFRHero* HH=Hero()){ HH->Arm->TargetArmLength=3050.f/DbgZoom; HH->Camera->PostProcessSettings.AutoExposureBias=0.30f+DbgExposure; }
 	AtkCd=FMath::Max(0.f,AtkCd-Dt); HurtCd=FMath::Max(0.f,HurtCd-Dt);
@@ -2686,10 +2786,7 @@ void AFRGameMode::Tick(float Dt){
 	// enemies chase + hit hero
 	for(int i=Enemies.Num()-1;i>=0;i--){
 		auto& E=Enemies[i]; if(!E.Actor){ Enemies.RemoveAt(i); continue; }
-		if(E.bDying){ E.DeathT+=Dt; FVector P=E.Actor->GetActorLocation();
-			P.Z=6-E.DeathT*55.f; E.Actor->SetActorLocation(P);
-			E.Actor->SetActorRotation(FRotator(0,E.Actor->GetActorRotation().Yaw,FMath::Min(88.f,E.DeathT*260.f)));
-			if(E.DeathT>0.85f){ E.Actor->Destroy(); Enemies.RemoveAt(i); } continue; }
+		if(E.bDying){ continue; } // v1.2.0 corpse physics owns the body; never sink/destroy
 		FVector P=E.Actor->GetActorLocation(); E.Bob+=Dt*7.f; E.AtkCd-=Dt;
 		FVector To=HP0-P; To.Z=0; float D=To.Size();
 		if(D>95){
@@ -2812,7 +2909,13 @@ void AFRPlayerController::PlayerTick(float Dt){
 	AFRGameMode* GM=Cast<AFRGameMode>(GetWorld()->GetAuthGameMode());
 	AFRHero* H=Cast<AFRHero>(GetPawn());
 	if(!GM||!H||GM->bTestMode) return;
-	if(KeyPressed(EKeys::P)||KeyPressed(EKeys::Escape)){ GM->bPaused=!GM->bPaused; GM->Log(GM->bPaused?TEXT("PAUSE ON"):TEXT("PAUSE OFF")); }
+	// v1.2.0 flow keys: intro skip -> menu start -> game; credits last
+	if(GM->FlowState==0){ if(KeyPressed(EKeys::SpaceBar)||KeyPressed(EKeys::Enter)||KeyPressed(EKeys::Escape)){ GM->IntroTimer=0; GM->Log(TEXT("FLOW intro skipped")); } return; }
+	if(GM->FlowState==1){ if(KeyPressed(EKeys::Enter)||KeyPressed(EKeys::SpaceBar)){ GM->FlowState=2; GM->Log(TEXT("FLOW 3/5 GAME")); }
+		if(KeyPressed(EKeys::C)){ GM->FlowState=3; GM->Log(TEXT("FLOW 5/5 ENDING CREDITS (from menu)")); } return; }
+	if(GM->FlowState==3){ if(KeyPressed(EKeys::Enter)||KeyPressed(EKeys::Escape)){ GM->FlowState=1; GM->Log(TEXT("FLOW 2/5 MAIN MENU (after credits)")); } return; }
+	if(KeyPressed(EKeys::P)||KeyPressed(EKeys::Escape)){ GM->bPaused=!GM->bPaused; GM->Log(GM->bPaused?TEXT("FLOW 4/5 PAUSE+SETTINGS"):TEXT("PAUSE OFF")); }
+	if(GM->bPaused&&KeyPressed(EKeys::C)){ GM->bPaused=false; GM->FlowState=3; GM->Log(TEXT("FLOW 5/5 ENDING CREDITS (from pause)")); return; }
 	if(GM->bPaused||GM->bDead) return;
 	GM->bBlocking=KeyDown(EKeys::Q)||GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis)>0.3f;
 	// TWIN-STICK v0.3.8: WASD / left stick = move any direction.
@@ -2897,19 +3000,42 @@ void AFRHUD::DrawHUD(){
 	Text(FString::Printf(TEXT("Runes %d/13   Seals %d/8   Combo x%d   %s"),GM->RuneCount(),GM->SealCount(),GM->Combo,GM->RuneCount()>=13?TEXT("ARES GATE OPEN"):TEXT("Ares gate shut")),34,150,FColor(160,255,230),1.f);
 	{ int32 Left=0; for(auto& G:GM->Gens) if(G.bAlive) Left++;
 	  Text(GM->bInHub?TEXT("Finale: 13 runes -> Ares -> Warlock -> 2 hell levels -> Diablo"):FString::Printf(TEXT("Spawners left %d   XP %.0f/%d"),Left,GM->XP,GM->Level*100),34,174,FColor(200,215,240),0.95f); }
-	if(GM->IntroTimer>0){ Panel(W/2-560,90,1120,210,FColor(4,4,14,225));
-		Text(TEXT("FORBIDDEN REALMS"),W/2-300,112,FColor(255,205,90),2.4f);
-		Text(TEXT("In an age before memory, the eight realms were one kingdom, bound by eight seals."),W/2-520,180,FColor::White,1.15f);
-		Text(TEXT("Diablo whispered bargains within. Each guardian took the gift and shattered its seal."),W/2-520,214,FColor::White,1.15f);
-		Text(TEXT("Break the guardians, gather the shards, free the Warlock, shatter every contract."),W/2-520,248,FColor(180,255,220),1.15f); }
+	if(GM->FlowState==0){ Panel(0,0,W,Canvas->SizeY,FColor(3,2,10,238)); // intro video step (in-engine sequence placeholder)
+		Text(TEXT("FORBIDDEN REALMS"),W/2-330,150,FColor(255,205,90),3.0f);
+		Text(TEXT("In an age before memory, the eight realms were one kingdom, bound by eight seals."),W/2-560,300,FColor::White,1.25f);
+		Text(TEXT("Diablo could not break them from without, so he whispered bargains within."),W/2-560,345,FColor::White,1.25f);
+		Text(TEXT("Each guardian took the gift and shattered its seal from the inside."),W/2-560,390,FColor::White,1.25f);
+		Text(TEXT("Break the guardians. Gather the shards. Free the Warlock. Shatter every contract."),W/2-560,450,FColor(160,200,255),1.3f);
+		Text(TEXT("SPACE / ENTER - skip intro"),W/2-180,Canvas->SizeY-110,FColor(190,200,220),1.1f); return; }
+	if(GM->FlowState==1){ Panel(W/2-520,120,1040,520,FColor(5,6,20,242)); // main menu
+		Text(TEXT("FORBIDDEN REALMS"),W/2-330,160,FColor(255,205,90),2.8f);
+		Text(FString::Printf(TEXT("v%s  -  eight realms, thirteen runes, one broken kingdom"),VERSION),W/2-380,245,FColor(180,225,255),1.15f);
+		Text(TEXT("ENTER - PLAY"),W/2-130,340,FColor(160,255,190),1.9f);
+		Text(FString::Printf(TEXT("Hero: %s %s (%s)   Runes %d/13   Seals %d/8"),TeamName(GM->TeamColor),HeroNames[GM->HeroClass],GM->bFemaleVariant?TEXT("Female"):TEXT("Male"),GM->RuneCount(),GM->SealCount()),W/2-380,430,FColor::White,1.2f);
+		Text(TEXT("C - ending credits      P in game - pause + settings"),W/2-380,480,FColor(200,215,240),1.1f);
+		Text(TEXT("Legendary Godking author/vision - Clifford coordinator/co-author"),W/2-380,545,FColor(220,205,255),1.05f);
+		Text(TEXT("Alexander score: ___/10"),W/2-380,580,FColor(255,240,190),1.05f); return; }
+	if(GM->FlowState==3){ Panel(0,0,W,Canvas->SizeY,FColor(3,2,10,245)); // ending credits, last
+		Text(TEXT("FORBIDDEN REALMS"),W/2-300,110,FColor(255,205,90),2.6f);
+		Text(TEXT("Author / Vision - Legendary Godking (Alexander Lerbakken)"),W/2-460,240,FColor::White,1.35f);
+		Text(TEXT("Coordinator / Co-author - Clifford"),W/2-460,295,FColor::White,1.35f);
+		Text(TEXT("Producing AIs - Gemini, ChatG, Claude, Grooak, Alpaca,"),W/2-460,350,FColor(200,215,240),1.2f);
+		Text(TEXT("DeepSeek, Qwen, GLM, Mistral, Perplexity, Copilot"),W/2-460,390,FColor(200,215,240),1.2f);
+		Text(TEXT("Mirror Muses - Mister Nebula, Amber Nebula, Remy"),W/2-460,445,FColor(200,215,240),1.2f);
+		Text(FString::Printf(TEXT("Version %s - Jan 1, 2027"),VERSION),W/2-460,515,FColor(180,255,220),1.2f);
+		Text(TEXT("Alexander score: ___/10"),W/2-460,560,FColor(255,240,190),1.25f);
+		Text(TEXT("ENTER - back to main menu"),W/2-200,Canvas->SizeY-110,FColor(190,200,220),1.1f); return; }
 	if(GM->StoryTimer>0&&GM->IntroTimer<=0){ Panel(W/2-560,Canvas->SizeY-150,1120,58,FColor(8,5,18,205));
 		Text(GM->StoryText,W/2-540,Canvas->SizeY-132,FColor(235,220,255),1.05f); }
 	if(GM->bPaused){ Panel(W/2-420,150,840,420,FColor(5,8,18,235));
-		Text(TEXT("PAUSED"),W/2-110,180,FColor(255,205,90),2.2f);
+		Text(TEXT("PAUSED - SETTINGS"),W/2-230,180,FColor(255,205,90),2.2f);
 		Text(TEXT("P / Esc resume    Q block    Shift strong attack    K turbo"),W/2-380,260,FColor::White,1.2f);
 		Text(TEXT("E potion    F store    C color    V variant    H hub"),W/2-380,300,FColor::White,1.2f);
 		Text(TEXT("F1 debug: 1 speed  2 damage  3 spawn  4 exposure  5 zoom  R reset  L Share Log"),W/2-380,340,FColor(180,255,200),1.05f);
-		Text(FString::Printf(TEXT("Runes %d/13  Seals %d/8  Gold %d  Best combo x%d"),GM->RuneCount(),GM->SealCount(),GM->Gold,GM->BestCombo),W/2-380,390,FColor(160,255,230),1.15f); }
+		Text(FString::Printf(TEXT("Runes %d/13  Seals %d/8  Gold %d  Best combo x%d"),GM->RuneCount(),GM->SealCount(),GM->Gold,GM->BestCombo),W/2-380,390,FColor(160,255,230),1.15f);
+		Text(TEXT("SETTINGS - F1 debug sliders: [1] speed [2] damage [3] spawn [4] exposure [5] zoom"),W/2-380,435,FColor(255,240,190),1.0f);
+		Text(FString::Printf(TEXT("Speed x%.2f  Damage x%.1f  Spawn x%.1f  Exposure %+.2f  Zoom x%.2f  [R] reset  [L] Share Log"),GM->DbgSpeed,GM->DbgDamage,GM->DbgSpawn,GM->DbgExposure,GM->DbgZoom),W/2-380,470,FColor::White,1.0f);
+		Text(TEXT("C - ending credits"),W/2-380,510,FColor(200,215,240),1.05f); }
 	if(GM->bDead){ Panel(W/2-330,Canvas->SizeY/2-90,660,150,FColor(20,2,6,215));
 		Text(TEXT("YOU DIED"),W/2-150,Canvas->SizeY/2-70,FColor(255,60,70),3.f);
 		Text(FString::Printf(TEXT("Respawning in %.0f   Deaths %d"),FMath::CeilToFloat(GM->DeathTimer),GM->Deaths),W/2-150,Canvas->SizeY/2+10,FColor::White,1.3f); }

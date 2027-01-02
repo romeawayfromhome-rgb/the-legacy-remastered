@@ -1,0 +1,2107 @@
+Forbidden Realms v1.2.0 log start 2027.01.01-19.38.37
+﻿[2027.01.01-19.38.37] v1.2.0 SAVE SKIP test mode defaults
+﻿[2027.01.01-19.38.37] v1.2.0 FLOW 1/5 INTRO VIDEO in-engine intro sequence placeholder (no video asset yet, not faked) skippable Space/Enter
+﻿[2027.01.01-19.38.37] v1.2.0 CLASS APPLY character=Dwarf class=0 str=10 spd=4 arm=10 mag=3 maxhp=130 walkspeed=740 classdmg=1.36 totaldmg=1.36
+﻿[2027.01.01-19.38.37] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.38.37] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.38.37] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.38.37] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.38.37] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.38.37] v1.2.0 FORBIDDEN REALMS - Walk to the glowing Forsaken pad 1
+﻿[2027.01.01-19.38.37] v1.2.0 STORY Eight realms were one kingdom, bound by eight seals. Break the guardians, gather the shards, free the Warlock, tear up every contract.
+﻿[2027.01.01-19.38.37] v1.2.0 BeginPlay hub built
+﻿[2027.01.01-19.38.38] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-00-intro-video.png
+﻿[2027.01.01-19.38.39] v1.2.0 FLOW 2/5 MAIN MENU
+﻿[2027.01.01-19.38.39] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-00b-main-menu.png
+﻿[2027.01.01-19.38.40] v1.2.0 FLOW 3/5 GAME (test auto-start)
+﻿[2027.01.01-19.38.42] v1.2.0 FLOW 4/5 PAUSE+SETTINGS test
+﻿[2027.01.01-19.38.42] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-00c-pause-settings.png
+﻿[2027.01.01-19.38.42] v1.2.0 PAUSE OFF test
+﻿[2027.01.01-19.38.43] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-01-hub.png
+﻿[2027.01.01-19.38.43] v1.2.0 STORE TEST START gold=1000 potions=1
+﻿[2027.01.01-19.38.43] v1.2.0 STORE: healed full -50 gold
+﻿[2027.01.01-19.38.43] v1.2.0 STORE BUY heal cost=50 gold=950 hp=130/130
+﻿[2027.01.01-19.38.44] v1.2.0 POTIONS: bought potion -100 gold (2 potions)
+﻿[2027.01.01-19.38.44] v1.2.0 STORE BUY potion cost=100 gold=850 potions=2
+﻿[2027.01.01-19.38.44] v1.2.0 UPGRADES: tier 1 -200 gold (MaxHP 140, damage x1.25)
+﻿[2027.01.01-19.38.44] v1.2.0 STORE BUY upgrade tier=1 cost=200 gold=650 maxhp=140 dmgmul=1.25
+﻿[2027.01.01-19.38.44] v1.2.0 WEAPONS: weapon tier 1 -250 gold (damage x1.60)
+﻿[2027.01.01-19.38.44] v1.2.0 STORE BUY weapon tier=1 cost=250 gold=400 dmgmul=1.60
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Warrior class=1 str=9 spd=5 arm=8 mag=2 maxhp=128 walkspeed=785 classdmg=1.28 totaldmg=2.05
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Warrior  Str9 Spd5 Arm8 Mag2
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Warrior class=1 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Knight class=2 str=7 spd=4 arm=10 mag=4 maxhp=140 walkspeed=740 classdmg=1.20 totaldmg=1.92
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Knight  Str7 Spd4 Arm10 Mag4
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Knight class=2 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Archer class=3 str=5 spd=10 arm=4 mag=5 maxhp=104 walkspeed=1010 classdmg=1.10 totaldmg=1.76
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Archer  Str5 Spd10 Arm4 Mag5
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Archer class=3 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Wizard class=4 str=3 spd=6 arm=3 mag=10 maxhp=98 walkspeed=830 classdmg=1.08 totaldmg=1.73
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Wizard  Str3 Spd6 Arm3 Mag10
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Wizard class=4 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Sorceress class=5 str=3 spd=7 arm=3 mag=10 maxhp=98 walkspeed=875 classdmg=1.08 totaldmg=1.73
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Sorceress  Str3 Spd7 Arm3 Mag10
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Sorceress class=5 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Valkyrie class=6 str=7 spd=6 arm=9 mag=5 maxhp=134 walkspeed=830 classdmg=1.22 totaldmg=1.95
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Valkyrie  Str7 Spd6 Arm9 Mag5
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Valkyrie class=6 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Jester class=7 str=5 spd=10 arm=4 mag=6 maxhp=104 walkspeed=1010 classdmg=1.12 totaldmg=1.79
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Jester  Str5 Spd10 Arm4 Mag6
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Jester class=7 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 CLASS APPLY character=Dwarf class=0 str=10 spd=4 arm=10 mag=3 maxhp=140 walkspeed=740 classdmg=1.36 totaldmg=2.18
+﻿[2027.01.01-19.38.44] v1.2.0 CHANGE CHARACTER: Dwarf  Str10 Spd4 Arm10 Mag3
+﻿[2027.01.01-19.38.44] v1.2.0 STORE CHANGE character=Dwarf class=0 gold=400
+﻿[2027.01.01-19.38.44] v1.2.0 STORE TEST PASS gold=400 potions=2 upgrade=1 weapon=1 character=Dwarf hp=140/140 dmgmul=1.60
+﻿[2027.01.01-19.38.45] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-01b-store.png
+﻿[2027.01.01-19.38.46] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-02-bridge.png
+﻿[2027.01.01-19.38.47] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-02-pad.png
+﻿[2027.01.01-19.38.49] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-02b-south-rune-circle.png
+﻿[2027.01.01-19.38.49] v1.2.0 SEED realm=0 level=1 seed=1001 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.38.49] v1.2.0 ROUTE SCALE realm=0 level=1 length=88131 units (881 m) walkAt800=110 sec (1.8 min) combatTraversalEst=7.3 min
+﻿[2027.01.01-19.38.50] v1.2.0 HIDDEN BRANCH realm=0 level=1 end=X=10673.578 Y=-5719.007 Z=318.116
+﻿[2027.01.01-19.38.50] v1.2.0 ROUTE v1.2.0 Forsaken1 graveyard loop-over nodes=13 arenas=1 minibossNode=7 shortcuts=2 hidden=1 start=X=-14850.000 Y=-9450.000 Z=0.000 end=X=14400.000 Y=10350.000 Z=0.000
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.38.50] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.38.50] v1.2.0 STORY The Bone King asked for a kingdom that never falls. His dead still kneel.
+﻿[2027.01.01-19.38.50] v1.2.0 ENTER realm=0 level=1 gens=6 pickups=14 runeIdx=0 runes=0/13 seals=0/8
+﻿[2027.01.01-19.38.50] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.38.50] v1.2.0 FORSAKEN PROVINCE 1 - Attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.38.51] v1.2.0 ROUTE PATH v1.2.0 nodes=13 start=X=-14850.000 Y=-9450.000 Z=0.000 end=X=14400.000 Y=10350.000 Z=0.000
+﻿[2027.01.01-19.38.51] v1.2.0 PASSABLE SWEEP hit tag=Cube@-10249,7042,621 class=Actor loc=X=-10249.457 Y=7042.391 Z=620.638 boundsC=X=-10249.457 Y=7042.391 Z=620.638 boundsE=X=115.046 Y=164.728 Z=58.000 impact=X=-10321.277 Y=7102.652 Z=678.639 lowfloor=0
+﻿[2027.01.01-19.38.51] v1.2.0 PASSABLE SWEEP route path blocked=1 hits=1
+﻿[2027.01.01-19.38.51] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-03-level1.png
+﻿[2027.01.01-19.38.51] v1.2.0 ENEMY KINDS spawned skeleton ghoul wraith brute
+﻿[2027.01.01-19.38.51] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-03c-enemies.png
+﻿[2027.01.01-19.38.52] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=1 removed=0
+﻿[2027.01.01-19.38.52] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=2 removed=0
+﻿[2027.01.01-19.38.52] v1.2.0 CORPSE RAGDOLL parts=23 corpses=3 total=3 removed=0
+﻿[2027.01.01-19.38.52] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=4 removed=0
+﻿[2027.01.01-19.38.52] v1.2.0 V120 CORPSE TEST killed=4 corpses=4 enemiesLeft=4
+﻿[2027.01.01-19.38.52] v1.2.0 Attack melee class=0 hit=0
+﻿[2027.01.01-19.38.52] v1.2.0 TWINSTICK RETEST corpses on ground, lane live
+﻿[2027.01.01-19.38.52] v1.2.0 V120 CORPSE PERSIST corpses=4 valid=4 removed=0
+﻿[2027.01.01-19.38.52] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-03d-corpses.png
+﻿[2027.01.01-19.38.53] v1.2.0 TWINSTICK moveDX=-781 aimX=1 PASS back-up-while-shooting
+﻿[2027.01.01-19.38.53] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-03b-twinstick.png
+﻿[2027.01.01-19.38.53] v1.2.0 SPAWNER ALIVE SHOT gen0 hp=78 alive=1
+﻿[2027.01.01-19.38.53] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-04a-spawner-alive.png
+﻿[2027.01.01-19.38.53] v1.2.0 CORPSE RAGDOLL parts=23 corpses=5 total=5 removed=0
+﻿[2027.01.01-19.38.53] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.53] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.53] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.54] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.54] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.54] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-04-combat.png
+﻿[2027.01.01-19.38.54] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.54] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.38.54] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.54] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.54] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.55] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=6 removed=0
+﻿[2027.01.01-19.38.55] v1.2.0 LEVEL UP - 2
+﻿[2027.01.01-19.38.55] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.55] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.55] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.55] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.38.55] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=7 removed=0
+﻿[2027.01.01-19.38.55] v1.2.0 LEVEL UP - 3
+﻿[2027.01.01-19.38.55] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.55] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.55] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.56] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.56] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.56] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.56] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.38.56] v1.2.0 CORPSE RAGDOLL parts=23 corpses=8 total=8 removed=0
+﻿[2027.01.01-19.38.56] v1.2.0 CORPSE RAGDOLL parts=17 corpses=9 total=9 removed=0
+﻿[2027.01.01-19.38.56] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.56] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.56] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.57] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.57] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.57] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.57] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.38.57] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.57] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.57] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.58] v1.2.0 CORPSE RAGDOLL parts=17 corpses=10 total=10 removed=0
+﻿[2027.01.01-19.38.58] v1.2.0 COMBO x10  +50 gold
+﻿[2027.01.01-19.38.58] v1.2.0 LEVEL UP - 4
+﻿[2027.01.01-19.38.58] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.58] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.58] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.58] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.38.58] v1.2.0 CORPSE RAGDOLL parts=17 corpses=11 total=11 removed=0
+﻿[2027.01.01-19.38.58] v1.2.0 LEVEL UP - 5
+﻿[2027.01.01-19.38.58] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.38.58] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.38.58] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.59] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.38.59] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.38.59] v1.2.0 MELEE CLASS Dwarf arc-only test next
+﻿[2027.01.01-19.38.59] v1.2.0 RANGED CLASS Archer projectile test
+﻿[2027.01.01-19.38.59] v1.2.0 WALLBLOCK swept-slide blocks=1566 (enemies routed, none through walls)
+﻿[2027.01.01-19.38.59] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.38.59] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.38.59] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.38.59] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.38.59] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.38.59] v1.2.0 SPAWNERS DESTROYED attacks=12 keys=0
+﻿[2027.01.01-19.38.59] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.38.59] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.38.59] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.38.59] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.38.59] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.38.59] v1.2.0 LEVEL COMPLETE - Forsaken pad 1 cleared, Mountain Kingdom portal OPEN
+﻿[2027.01.01-19.38.59] v1.2.0 STORY Seal shard recovered: 1 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.38.59] v1.2.0 RETURN HUB complete=1 realm=0 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=0 mountain2Done=0 castleDone=0 castle2Done=0 skyDone=0 sky2Done=0 forestDone=0 forest2Done=0 desertDone=0 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.39.00] v1.2.0 LEVEL PASSABLE complete=1 inHub=1 keys=0 mountainUnlocked=1
+﻿[2027.01.01-19.39.00] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-05-exit.png
+﻿[2027.01.01-19.39.00] v1.2.0 SEED realm=1 level=1 seed=1101 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.39.00] v1.2.0 ROUTE SCALE realm=1 level=1 length=92501 units (925 m) walkAt800=116 sec (1.9 min) combatTraversalEst=7.7 min
+﻿[2027.01.01-19.39.01] v1.2.0 HIDDEN BRANCH realm=1 level=1 end=X=8065.262 Y=-620.322 Z=974.657
+﻿[2027.01.01-19.39.01] v1.2.0 ROUTE v1.2.0 Mountain1 switchback ascent nodes=10 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-10350.000 Z=0.000 end=X=14400.000 Y=9450.000 Z=2028.000
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.39.01] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.39.01] v1.2.0 STORY The Frost Giant asked for a pass no army could cross. The storm keeps his bargain.
+﻿[2027.01.01-19.39.01] v1.2.0 ENTER realm=1 level=1 gens=6 pickups=14 runeIdx=2 runes=0/13 seals=1/8
+﻿[2027.01.01-19.39.01] v1.2.0 Mountain Kingdom L1 v0.7.3 linear ascent snow/rock/pine/ice, 6 spawners weakened rule, Frost Giant foreshadow, exit to hub
+﻿[2027.01.01-19.39.01] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.39.01] v1.2.0 MOUNTAIN KINGDOM 1 - Climb the ascent, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.39.01] v1.2.0 MOUNTAIN ENTER realm=1 gens=6
+﻿[2027.01.01-19.39.01] v1.2.0 MOUNTAIN PASSABLE SWEEP blocked=1 hits=2
+﻿[2027.01.01-19.39.01] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.39.01] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.39.01] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-07-mountain1.png
+﻿[2027.01.01-19.39.02] v1.2.0 MOUNTAIN SPAWNER ALIVE SHOT gen0 hp=78 kind=8
+﻿[2027.01.01-19.39.03] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-08-mountain-spawner.png
+﻿[2027.01.01-19.39.03] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=12 removed=0
+﻿[2027.01.01-19.39.03] v1.2.0 LEVEL UP - 6
+﻿[2027.01.01-19.39.03] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.03] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.03] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.04] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.04] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.04] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.05] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.05] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.05] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.06] v1.2.0 CORPSE RAGDOLL parts=23 corpses=2 total=13 removed=0
+﻿[2027.01.01-19.39.06] v1.2.0 LEVEL UP - 7
+﻿[2027.01.01-19.39.06] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.06] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.06] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.06] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.39.06] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.06] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.06] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.07] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=14 removed=0
+﻿[2027.01.01-19.39.07] v1.2.0 LEVEL UP - 8
+﻿[2027.01.01-19.39.07] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.07] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.07] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.07] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.39.07] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.07] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.07] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.08] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=15 removed=0
+﻿[2027.01.01-19.39.08] v1.2.0 LEVEL UP - 9
+﻿[2027.01.01-19.39.08] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.08] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.08] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.08] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.39.08] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.39.08] v1.2.0 MOUNTAIN SPAWNERS DESTROYED attacks=22 keys=0
+﻿[2027.01.01-19.39.08] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.39.08] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.39.08] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.39.08] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.39.08] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.39.08] v1.2.0 LEVEL COMPLETE - Mountain pad 1 cleared, Castle Stronghold portal OPEN
+﻿[2027.01.01-19.39.08] v1.2.0 STORY Seal shard recovered: 2 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.39.08] v1.2.0 RETURN HUB complete=1 realm=1 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=0 castle2Done=0 skyDone=0 sky2Done=0 forestDone=0 forest2Done=0 desertDone=0 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.39.13] v1.2.0 MOUNTAIN PASSABLE complete=1 inHub=1 keys=0 castleUnlocked=1
+﻿[2027.01.01-19.39.13] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-09-mountain-exit.png
+﻿[2027.01.01-19.39.14] v1.2.0 SEED realm=2 level=1 seed=1201 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.39.14] v1.2.0 ROUTE SCALE realm=2 level=1 length=102458 units (1025 m) walkAt800=128 sec (2.1 min) combatTraversalEst=8.5 min
+﻿[2027.01.01-19.39.15] v1.2.0 HIDDEN BRANCH realm=2 level=1 end=X=12799.532 Y=-382.593 Z=539.198
+﻿[2027.01.01-19.39.15] v1.2.0 ROUTE v1.2.0 Castle1 bailey spiral nodes=12 arenas=1 minibossNode=7 shortcuts=2 hidden=1 start=X=-14850.000 Y=0.000 Z=0.000 end=X=14400.000 Y=9000.000 Z=1872.000
+﻿[2027.01.01-19.39.15] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.39.15] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.39.15] v1.2.0 STORY The Armored Warlord asked for endless war. His banners never come down.
+﻿[2027.01.01-19.39.15] v1.2.0 ENTER realm=2 level=1 gens=6 pickups=14 runeIdx=4 runes=0/13 seals=2/8
+﻿[2027.01.01-19.39.15] v1.2.0 Castle Stronghold L1 v0.7.4 fortress carpet/towers/portcullis/banners/racks, 6 spawners weakened rule, Armored Warlord foreshadow, exit to hub
+﻿[2027.01.01-19.39.15] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.39.15] v1.2.0 CASTLE STRONGHOLD 1 - Storm the stronghold, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.39.15] v1.2.0 CASTLE ENTER realm=2 gens=6
+﻿[2027.01.01-19.39.15] v1.2.0 CASTLE PASSABLE SWEEP blocked=0 hits=0
+﻿[2027.01.01-19.39.15] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.39.15] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.39.15] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-10-castle1.png
+﻿[2027.01.01-19.39.16] v1.2.0 CASTLE SPAWNER ALIVE SHOT gen0 hp=78 kind=0
+﻿[2027.01.01-19.39.17] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-11-castle-spawner.png
+﻿[2027.01.01-19.39.17] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=16 removed=0
+﻿[2027.01.01-19.39.17] v1.2.0 LEVEL UP - 10
+﻿[2027.01.01-19.39.17] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.17] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.17] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.18] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.18] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.18] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.18] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.39.18] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.18] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.18] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.19] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.19] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.19] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.19] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.39.19] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.19] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.19] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.20] v1.2.0 CORPSE RAGDOLL parts=23 corpses=2 total=17 removed=0
+﻿[2027.01.01-19.39.20] v1.2.0 LEVEL UP - 11
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.20] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.39.20] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=18 removed=0
+﻿[2027.01.01-19.39.20] v1.2.0 LEVEL UP - 12
+﻿[2027.01.01-19.39.20] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=19 removed=0
+﻿[2027.01.01-19.39.20] v1.2.0 LEVEL UP - 13
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.20] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.20] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.21] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.39.21] v1.2.0 CORPSE RAGDOLL parts=23 corpses=5 total=20 removed=0
+﻿[2027.01.01-19.39.21] v1.2.0 LEVEL UP - 14
+﻿[2027.01.01-19.39.21] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=21 removed=0
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.21] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.21] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.22] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.22] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.22] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.22] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.39.22] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.39.22] v1.2.0 CASTLE SPAWNERS DESTROYED attacks=32 keys=0
+﻿[2027.01.01-19.39.22] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.39.22] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.39.22] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.39.22] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.39.22] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.39.22] v1.2.0 LEVEL COMPLETE - Castle pad 1 cleared, Sky Dominion portal OPEN
+﻿[2027.01.01-19.39.22] v1.2.0 STORY Seal shard recovered: 3 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.39.22] v1.2.0 RETURN HUB complete=1 realm=2 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=0 sky2Done=0 forestDone=0 forest2Done=0 desertDone=0 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.39.27] v1.2.0 CASTLE PASSABLE complete=1 inHub=1 keys=0 skyUnlocked=1
+﻿[2027.01.01-19.39.27] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-12-castle-exit.png
+﻿[2027.01.01-19.39.28] v1.2.0 SEED realm=3 level=1 seed=1301 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.39.28] v1.2.0 ROUTE SCALE realm=3 level=1 length=75131 units (751 m) walkAt800=94 sec (1.6 min) combatTraversalEst=6.3 min
+﻿[2027.01.01-19.39.29] v1.2.0 HIDDEN BRANCH realm=3 level=1 end=X=-643.038 Y=3260.479 Z=1221.739
+﻿[2027.01.01-19.39.29] v1.2.0 ROUTE v1.2.0 Sky1 island zigzag nodes=10 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-15300.000 Y=-8100.000 Z=1092.000 end=X=14850.000 Y=10350.000 Z=2028.000
+﻿[2027.01.01-19.39.29] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.39.29] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.39.29] v1.2.0 STORY The Vermilion-Eyes Obsidian Dragon asked for a sky no rival could claim.
+﻿[2027.01.01-19.39.29] v1.2.0 ENTER realm=3 level=1 gens=6 pickups=14 runeIdx=6 runes=0/13 seals=3/8
+﻿[2027.01.01-19.39.29] v1.2.0 Sky Dominion L1 v0.7.5 sky isles cloud sea/crystals/chains, 6 spawners weakened rule, dragon foreshadow, exit to hub
+﻿[2027.01.01-19.39.29] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.39.29] v1.2.0 SKY DOMINION 1 - Cross the sky isles, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.39.29] v1.2.0 SKY ENTER realm=3 gens=6
+﻿[2027.01.01-19.39.29] v1.2.0 SKY PASSABLE SWEEP blocked=1 hits=2
+﻿[2027.01.01-19.39.29] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.39.29] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.39.29] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-13-sky1.png
+﻿[2027.01.01-19.39.30] v1.2.0 SKY SPAWNER ALIVE SHOT gen0 hp=78 kind=5
+﻿[2027.01.01-19.39.30] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-14-sky-spawner.png
+﻿[2027.01.01-19.39.31] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.31] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.31] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.32] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=22 removed=0
+﻿[2027.01.01-19.39.32] v1.2.0 LEVEL UP - 15
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.32] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.33] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=23 removed=0
+﻿[2027.01.01-19.39.34] v1.2.0 LEVEL UP - 16
+﻿[2027.01.01-19.39.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=24 removed=0
+﻿[2027.01.01-19.39.34] v1.2.0 LEVEL UP - 17
+﻿[2027.01.01-19.39.34] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.34] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.34] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.34] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.39.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=25 removed=0
+﻿[2027.01.01-19.39.34] v1.2.0 LEVEL UP - 18
+﻿[2027.01.01-19.39.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=26 removed=0
+﻿[2027.01.01-19.39.34] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.34] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.34] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.35] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=27 removed=0
+﻿[2027.01.01-19.39.35] v1.2.0 LEVEL UP - 19
+﻿[2027.01.01-19.39.35] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.35] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.35] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.35] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.39.35] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.35] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.35] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.35] v1.2.0 Hero hit HP 312
+﻿[2027.01.01-19.39.36] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.36] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.36] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.36] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.39.36] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.39.36] v1.2.0 SKY SPAWNERS DESTROYED attacks=42 keys=0
+﻿[2027.01.01-19.39.36] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.39.36] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.39.36] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.39.36] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.39.36] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.39.36] v1.2.0 LEVEL COMPLETE - Sky pad 1 cleared, Forest Realm portal OPEN
+﻿[2027.01.01-19.39.36] v1.2.0 STORY Seal shard recovered: 4 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.39.36] v1.2.0 RETURN HUB complete=1 realm=3 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=0 forest2Done=0 desertDone=0 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.39.41] v1.2.0 SKY PASSABLE complete=1 inHub=1 keys=0 forestUnlocked=1
+﻿[2027.01.01-19.39.41] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-15-sky-exit.png
+﻿[2027.01.01-19.39.42] v1.2.0 SEED realm=4 level=1 seed=1401 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.39.42] v1.2.0 ROUTE SCALE realm=4 level=1 length=71459 units (715 m) walkAt800=89 sec (1.5 min) combatTraversalEst=6.0 min
+﻿[2027.01.01-19.39.43] v1.2.0 HIDDEN BRANCH realm=4 level=1 end=X=5216.415 Y=5791.364 Z=552.281
+﻿[2027.01.01-19.39.43] v1.2.0 ROUTE v1.2.0 Forest1 canopy helix nodes=10 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-9900.000 Z=208.000 end=X=14850.000 Y=10350.000 Z=1404.000
+﻿[2027.01.01-19.39.43] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.39.43] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.39.43] v1.2.0 STORY The Violet-Heart Blackwood Oak asked for a forest that would never be cut.
+﻿[2027.01.01-19.39.43] v1.2.0 ENTER realm=4 level=1 gens=6 pickups=14 runeIdx=8 runes=0/13 seals=4/8
+﻿[2027.01.01-19.39.43] v1.2.0 Forest Realm L1 v0.7.6 blackwood trees/root arches/violet mushrooms/fireflies, 6 spawners weakened rule, Oak foreshadow, exit to hub
+﻿[2027.01.01-19.39.43] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.39.43] v1.2.0 FOREST REALM 1 - Walk the blackwood, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.39.43] v1.2.0 FOREST ENTER realm=4 gens=6
+﻿[2027.01.01-19.39.43] v1.2.0 FOREST PASSABLE SWEEP blocked=1 hits=2
+﻿[2027.01.01-19.39.43] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.39.43] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.39.43] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-16-forest1.png
+﻿[2027.01.01-19.39.44] v1.2.0 FOREST SPAWNER ALIVE SHOT gen0 hp=78 kind=7
+﻿[2027.01.01-19.39.44] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-17-forest-spawner.png
+﻿[2027.01.01-19.39.45] v1.2.0 CORPSE RAGDOLL parts=23 corpses=1 total=28 removed=0
+﻿[2027.01.01-19.39.45] v1.2.0 LEVEL UP - 20
+﻿[2027.01.01-19.39.45] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.45] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.45] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.46] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.39.46] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=29 removed=0
+﻿[2027.01.01-19.39.46] v1.2.0 LEVEL UP - 21
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.46] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.46] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.47] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=30 removed=0
+﻿[2027.01.01-19.39.47] v1.2.0 LEVEL UP - 22
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.47] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.39.47] v1.2.0 CORPSE RAGDOLL parts=23 corpses=4 total=31 removed=0
+﻿[2027.01.01-19.39.47] v1.2.0 LEVEL UP - 23
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.47] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.47] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.48] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.39.48] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=32 removed=0
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.48] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.48] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.49] v1.2.0 CORPSE RAGDOLL parts=23 corpses=6 total=33 removed=0
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.39.49] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.39.49] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.39.49] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.39.49] v1.2.0 FOREST SPAWNERS DESTROYED attacks=50 keys=0
+﻿[2027.01.01-19.39.49] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.39.49] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.39.49] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.39.49] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.39.49] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.39.49] v1.2.0 LEVEL COMPLETE - Forest pad 1 cleared, Desert Lands portal OPEN
+﻿[2027.01.01-19.39.49] v1.2.0 STORY Seal shard recovered: 5 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.39.49] v1.2.0 RETURN HUB complete=1 realm=4 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=0 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.39.55] v1.2.0 FOREST PASSABLE complete=1 inHub=1 keys=0 desertUnlocked=1
+﻿[2027.01.01-19.39.55] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-18-forest-exit.png
+﻿[2027.01.01-19.39.56] v1.2.0 SEED realm=5 level=1 seed=1501 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.39.56] v1.2.0 ROUTE SCALE realm=5 level=1 length=88548 units (885 m) walkAt800=111 sec (1.8 min) combatTraversalEst=7.4 min
+﻿[2027.01.01-19.39.57] v1.2.0 HIDDEN BRANCH realm=5 level=1 end=X=14900.000 Y=-3735.362 Z=324.822
+﻿[2027.01.01-19.39.57] v1.2.0 ROUTE v1.2.0 Desert1 dune-belt arcs nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-15300.000 Y=-1800.000 Z=0.000 end=X=14850.000 Y=10800.000 Z=208.000
+﻿[2027.01.01-19.39.57] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.39.57] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.39.57] v1.2.0 STORY The Spider Queen asked for endless prey. Her webs cover the sands.
+﻿[2027.01.01-19.39.57] v1.2.0 ENTER realm=5 level=1 gens=6 pickups=14 runeIdx=10 runes=0/13 seals=5/8
+﻿[2027.01.01-19.39.57] v1.2.0 Desert Lands L1 v0.7.7 dunes/obelisks/cacti/web arches/egg sacs/pyramids, 6 spawners weakened rule, Spider Queen foreshadow, exit to hub
+﻿[2027.01.01-19.39.57] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.39.57] v1.2.0 DESERT LANDS 1 - Cross the burning sands, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.39.57] v1.2.0 DESERT ENTER realm=5 gens=6
+﻿[2027.01.01-19.39.57] v1.2.0 MINI-BOSS - clear the arena
+﻿[2027.01.01-19.39.57] v1.2.0 MINI-BOSS SPAWN realm=5 level=1 hp=520
+﻿[2027.01.01-19.39.57] v1.2.0 DESERT PASSABLE SWEEP blocked=1 hits=2
+﻿[2027.01.01-19.39.57] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.39.57] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.39.57] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-19-desert1.png
+﻿[2027.01.01-19.39.58] v1.2.0 DESERT SPAWNER ALIVE SHOT gen0 hp=78 kind=10
+﻿[2027.01.01-19.39.58] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-20-desert-spawner.png
+﻿[2027.01.01-19.39.59] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=34 removed=0
+﻿[2027.01.01-19.39.59] v1.2.0 LEVEL UP - 24
+﻿[2027.01.01-19.39.59] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.39.59] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.39.59] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.00] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.00] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.00] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.00] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.40.00] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=35 removed=0
+﻿[2027.01.01-19.40.00] v1.2.0 LEVEL UP - 25
+﻿[2027.01.01-19.40.00] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.00] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.00] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.01] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.01] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.01] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.01] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.40.01] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=36 removed=0
+﻿[2027.01.01-19.40.01] v1.2.0 LEVEL UP - 26
+﻿[2027.01.01-19.40.01] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.01] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.01] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.02] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.02] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.02] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.02] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.40.02] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=37 removed=0
+﻿[2027.01.01-19.40.02] v1.2.0 LEVEL UP - 27
+﻿[2027.01.01-19.40.02] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.02] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.02] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.03] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.03] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.03] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.03] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.40.03] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=38 removed=0
+﻿[2027.01.01-19.40.03] v1.2.0 LEVEL UP - 28
+﻿[2027.01.01-19.40.03] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.03] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.03] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.04] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=39 removed=0
+﻿[2027.01.01-19.40.04] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.04] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.04] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.04] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.40.04] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.04] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.04] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.05] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=40 removed=0
+﻿[2027.01.01-19.40.05] v1.2.0 LEVEL UP - 29
+﻿[2027.01.01-19.40.05] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.05] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.05] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.05] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.40.05] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.40.05] v1.2.0 DESERT SPAWNERS DESTROYED attacks=62 keys=0
+﻿[2027.01.01-19.40.05] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.40.05] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.40.05] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.40.05] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.40.05] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.40.05] v1.2.0 LEVEL COMPLETE - Desert pad 1 cleared, Ice Domain portal OPEN
+﻿[2027.01.01-19.40.05] v1.2.0 STORY Seal shard recovered: 6 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.40.05] v1.2.0 RETURN HUB complete=1 realm=5 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=0 dreamDone=0
+﻿[2027.01.01-19.40.09] v1.2.0 DESERT PASSABLE complete=1 inHub=1 keys=0 iceUnlocked=1
+﻿[2027.01.01-19.40.09] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-21-desert-exit.png
+﻿[2027.01.01-19.40.10] v1.2.0 SEED realm=6 level=1 seed=1601 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.40.10] v1.2.0 ROUTE SCALE realm=6 level=1 length=92114 units (921 m) walkAt800=115 sec (1.9 min) combatTraversalEst=7.7 min
+﻿[2027.01.01-19.40.11] v1.2.0 HIDDEN BRANCH realm=6 level=1 end=X=4247.580 Y=-2437.424 Z=565.364
+﻿[2027.01.01-19.40.11] v1.2.0 ROUTE v1.2.0 Ice1 broken-sea zigzag nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-10350.000 Z=0.000 end=X=14850.000 Y=7650.000 Z=1326.000
+﻿[2027.01.01-19.40.11] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.40.11] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.40.11] v1.2.0 STORY The Lich King asked for an ice throne that never melts.
+﻿[2027.01.01-19.40.11] v1.2.0 ENTER realm=6 level=1 gens=6 pickups=14 runeIdx=11 runes=0/13 seals=6/8
+﻿[2027.01.01-19.40.11] v1.2.0 Ice Domain L1 v0.7.8 frozen court ice banks/court statues/icicle arches/aurora, 6 spawners weakened rule, Lich King foreshadow, exit to hub
+﻿[2027.01.01-19.40.11] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.40.11] v1.2.0 ICE DOMAIN 1 - Cross the frozen court, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.40.11] v1.2.0 ICE ENTER realm=6 gens=6
+﻿[2027.01.01-19.40.11] v1.2.0 ICE PASSABLE SWEEP blocked=1 hits=4
+﻿[2027.01.01-19.40.11] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.40.11] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.40.11] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-22-ice1.png
+﻿[2027.01.01-19.40.12] v1.2.0 ICE SPAWNER ALIVE SHOT gen0 hp=78 kind=1
+﻿[2027.01.01-19.40.12] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-23-ice-spawner.png
+﻿[2027.01.01-19.40.13] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=41 removed=0
+﻿[2027.01.01-19.40.13] v1.2.0 LEVEL UP - 30
+﻿[2027.01.01-19.40.13] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.13] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.13] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.14] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.14] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.14] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.14] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.40.14] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.14] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.14] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.15] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.15] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.15] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.16] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.40.16] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=42 removed=0
+﻿[2027.01.01-19.40.16] v1.2.0 LEVEL UP - 31
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.16] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.16] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.17] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.17] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.17] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.17] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.40.17] v1.2.0 Hero hit HP 432
+﻿[2027.01.01-19.40.17] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.17] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.17] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.18] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.18] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.18] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.18] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.40.18] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.40.18] v1.2.0 ICE SPAWNERS DESTROYED attacks=72 keys=0
+﻿[2027.01.01-19.40.18] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.40.18] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.40.18] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.40.18] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.40.18] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.40.18] v1.2.0 LEVEL COMPLETE - Ice pad 1 cleared, Dream World portal OPEN
+﻿[2027.01.01-19.40.18] v1.2.0 STORY Seal shard recovered: 7 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.40.18] v1.2.0 RETURN HUB complete=1 realm=6 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=0
+﻿[2027.01.01-19.40.23] v1.2.0 ICE PASSABLE complete=1 inHub=1 keys=0 dreamUnlocked=1
+﻿[2027.01.01-19.40.23] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-24-ice-exit.png
+﻿[2027.01.01-19.40.24] v1.2.0 SEED realm=7 level=1 seed=1701 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.40.24] v1.2.0 ROUTE SCALE realm=7 level=1 length=90677 units (907 m) walkAt800=113 sec (1.9 min) combatTraversalEst=7.6 min
+﻿[2027.01.01-19.40.25] v1.2.0 HIDDEN BRANCH realm=7 level=1 end=X=5328.749 Y=5210.055 Z=675.905
+﻿[2027.01.01-19.40.25] v1.2.0 ROUTE v1.2.0 Dream1 impossible crossing loop nodes=10 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-8550.000 Z=520.000 end=X=14850.000 Y=10350.000 Z=1716.000
+﻿[2027.01.01-19.40.25] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.40.25] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.40.25] v1.2.0 STORY The Dream Weaver asked for dreams that never end.
+﻿[2027.01.01-19.40.25] v1.2.0 ENTER realm=7 level=1 gens=6 pickups=14 runeIdx=12 runes=0/13 seals=7/8
+﻿[2027.01.01-19.40.25] v1.2.0 Dream World L1 v0.7.9 split dream/nightmare mist/mirrors/loom arches/moons, 6 spawners weakened rule, Weaver foreshadow, exit to hub
+﻿[2027.01.01-19.40.25] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.40.25] v1.2.0 DREAM WORLD 1 - Walk the dream, attack the 6 spawners (no keys needed)
+﻿[2027.01.01-19.40.25] v1.2.0 DREAM ENTER realm=7 gens=6
+﻿[2027.01.01-19.40.26] v1.2.0 DREAM PASSABLE SWEEP blocked=1 hits=4
+﻿[2027.01.01-19.40.26] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.40.26] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.40.26] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-25-dream1.png
+﻿[2027.01.01-19.40.26] v1.2.0 DREAM SPAWNER ALIVE SHOT gen0 hp=78 kind=4
+﻿[2027.01.01-19.40.27] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-26-dream-spawner.png
+﻿[2027.01.01-19.40.28] v1.2.0 Spawner 0 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.28] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.28] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.28] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=43 removed=0
+﻿[2027.01.01-19.40.28] v1.2.0 LEVEL UP - 32
+﻿[2027.01.01-19.40.28] v1.2.0 Spawner 0 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.28] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.28] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.28] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.40.29] v1.2.0 Spawner 1 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.29] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.29] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.29] v1.2.0 CORPSE RAGDOLL parts=23 corpses=2 total=44 removed=0
+﻿[2027.01.01-19.40.29] v1.2.0 LEVEL UP - 33
+﻿[2027.01.01-19.40.29] v1.2.0 Spawner 1 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.29] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.29] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.29] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.40.30] v1.2.0 Spawner 2 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.30] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.30] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.30] v1.2.0 Spawner 2 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.30] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.30] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.30] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.40.31] v1.2.0 Spawner 3 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.31] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.31] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.31] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=45 removed=0
+﻿[2027.01.01-19.40.31] v1.2.0 LEVEL UP - 34
+﻿[2027.01.01-19.40.31] v1.2.0 Spawner 3 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.31] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.31] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.31] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.40.32] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=46 removed=0
+﻿[2027.01.01-19.40.32] v1.2.0 LEVEL UP - 35
+﻿[2027.01.01-19.40.32] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=47 removed=0
+﻿[2027.01.01-19.40.32] v1.2.0 LEVEL UP - 36
+﻿[2027.01.01-19.40.32] v1.2.0 Spawner 4 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.32] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.32] v1.2.0 Spawner 4 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.32] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.32] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.40.33] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=48 removed=0
+﻿[2027.01.01-19.40.33] v1.2.0 LEVEL UP - 37
+﻿[2027.01.01-19.40.33] v1.2.0 Spawner 5 hit dmg=74 hp=4/78
+﻿[2027.01.01-19.40.33] v1.2.0 Spawner HP 4 - keep attacking
+﻿[2027.01.01-19.40.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.33] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=49 removed=0
+﻿[2027.01.01-19.40.33] v1.2.0 LEVEL UP - 38
+﻿[2027.01.01-19.40.33] v1.2.0 Spawner 5 hit dmg=74 hp=0/78
+﻿[2027.01.01-19.40.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.33] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.33] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.40.33] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.40.33] v1.2.0 DREAM SPAWNERS DESTROYED attacks=84 keys=0
+﻿[2027.01.01-19.40.33] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.40.33] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.40.33] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.40.34] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.40.34] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.40.34] v1.2.0 LEVEL COMPLETE - Dream pad 1 cleared, all eight realms open - 13 runes open the Ares gate
+﻿[2027.01.01-19.40.34] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.40.34] v1.2.0 RETURN HUB complete=1 realm=7 level=1 forsakenDone=1 forsaken2Done=0 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.40.38] v1.2.0 DREAM PASSABLE complete=1 inHub=1 keys=0 dreamComplete=1
+﻿[2027.01.01-19.40.38] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-27-dream-exit.png
+﻿[2027.01.01-19.40.38] v1.2.0 SEED realm=0 level=2 seed=1002 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.40.38] v1.2.0 ROUTE SCALE realm=0 level=2 length=91337 units (913 m) walkAt800=114 sec (1.9 min) combatTraversalEst=7.6 min
+﻿[2027.01.01-19.40.39] v1.2.0 HIDDEN BRANCH realm=0 level=2 end=X=8885.640 Y=-6280.384 Z=760.701
+﻿[2027.01.01-19.40.39] v1.2.0 ROUTE v1.2.0 Forsaken2 descending spiral nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=9450.000 Z=1690.000 end=X=14850.000 Y=-10350.000 Z=104.000
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.40.39] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.40.39] v1.2.0 STORY The Bone King asked for a kingdom that never falls. His dead still kneel.
+﻿[2027.01.01-19.40.39] v1.2.0 ENTER realm=0 level=2 gens=8 pickups=14 runeIdx=1 runes=0/13 seals=8/8
+﻿[2027.01.01-19.40.39] v1.2.0 Forsaken Province L2 v0.8.0 ossuary skull stacks/cages/rib arches/blood banners, 8 spawners weakened rule, Bone King foreshadow, exit to hub
+﻿[2027.01.01-19.40.39] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.40.39] v1.2.0 FORSAKEN PROVINCE 2 - Descend the ossuary, attack the 8 spawners (no keys needed)
+﻿[2027.01.01-19.40.39] v1.2.0 FORSAKEN2 ENTER realm=0 level=2 gens=8
+﻿[2027.01.01-19.40.40] v1.2.0 FORSAKEN2 PASSABLE SWEEP blocked=1 hits=1
+﻿[2027.01.01-19.40.40] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.40.40] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.40.40] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-28-forsaken2.png
+﻿[2027.01.01-19.40.40] v1.2.0 FORSAKEN2 SPAWNER ALIVE SHOT gen0 hp=104 kind=9
+﻿[2027.01.01-19.40.41] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-29-forsaken2-spawner.png
+﻿[2027.01.01-19.40.42] v1.2.0 Spawner 0 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.42] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.42] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.42] v1.2.0 Spawner 0 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.42] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.42] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.42] v1.2.0 Spawner destroyed - 7 left
+﻿[2027.01.01-19.40.43] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=50 removed=0
+﻿[2027.01.01-19.40.43] v1.2.0 LEVEL UP - 39
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner 1 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner 2 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.43] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner 1 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner 2 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.43] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner destroyed - 6 left
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.43] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.40.43] v1.2.0 Hero hit HP 510
+﻿[2027.01.01-19.40.44] v1.2.0 Spawner 3 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.44] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.44] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.44] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=51 removed=0
+﻿[2027.01.01-19.40.44] v1.2.0 LEVEL UP - 40
+﻿[2027.01.01-19.40.44] v1.2.0 Spawner 3 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.44] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.44] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.44] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.40.45] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=52 removed=0
+﻿[2027.01.01-19.40.45] v1.2.0 LEVEL UP - 41
+﻿[2027.01.01-19.40.45] v1.2.0 Spawner 4 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.45] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.45] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.45] v1.2.0 Spawner 4 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.45] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.45] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.45] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.40.46] v1.2.0 CORPSE RAGDOLL parts=23 corpses=4 total=53 removed=0
+﻿[2027.01.01-19.40.46] v1.2.0 LEVEL UP - 42
+﻿[2027.01.01-19.40.46] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=54 removed=0
+﻿[2027.01.01-19.40.46] v1.2.0 LEVEL UP - 43
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner 5 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner 6 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.46] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.46] v1.2.0 CORPSE RAGDOLL parts=23 corpses=6 total=55 removed=0
+﻿[2027.01.01-19.40.46] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=56 removed=0
+﻿[2027.01.01-19.40.46] v1.2.0 CORPSE RAGDOLL parts=17 corpses=8 total=57 removed=0
+﻿[2027.01.01-19.40.46] v1.2.0 LEVEL UP - 44
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner 5 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner 6 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.46] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.46] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.40.47] v1.2.0 Spawner 7 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.47] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.47] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.47] v1.2.0 Hero hit HP 560
+﻿[2027.01.01-19.40.47] v1.2.0 CORPSE RAGDOLL parts=17 corpses=9 total=58 removed=0
+﻿[2027.01.01-19.40.47] v1.2.0 LEVEL UP - 45
+﻿[2027.01.01-19.40.47] v1.2.0 Spawner 7 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.47] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.47] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.47] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.40.47] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.40.47] v1.2.0 FORSAKEN2 SPAWNERS DESTROYED attacks=96 keys=0
+﻿[2027.01.01-19.40.47] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.40.47] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.40.47] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.47] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.40.48] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.40.48] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.40.48] v1.2.0 LEVEL COMPLETE - Forsaken pad 2 cleared, the Bone King stirs below
+﻿[2027.01.01-19.40.48] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.40.48] v1.2.0 RETURN HUB complete=1 realm=0 level=2 forsakenDone=1 forsaken2Done=1 mountainDone=1 mountain2Done=0 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.40.53] v1.2.0 FORSAKEN2 PASSABLE complete=1 inHub=1 keys=0 forsaken2Complete=1
+﻿[2027.01.01-19.40.53] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-30-forsaken2-exit.png
+﻿[2027.01.01-19.40.55] v1.2.0 SEED realm=1 level=2 seed=1102 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.40.55] v1.2.0 ROUTE SCALE realm=1 level=2 length=109452 units (1095 m) walkAt800=137 sec (2.3 min) combatTraversalEst=9.1 min
+﻿[2027.01.01-19.40.56] v1.2.0 HIDDEN BRANCH realm=1 level=2 end=X=9846.298 Y=8821.011 Z=1469.242
+﻿[2027.01.01-19.40.56] v1.2.0 ROUTE v1.2.0 Mountain2 storm-crown loop climb nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-10350.000 Z=0.000 end=X=14400.000 Y=10350.000 Z=2808.000
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.40.56] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.40.56] v1.2.0 STORY The Frost Giant asked for a pass no army could cross. The storm keeps his bargain.
+﻿[2027.01.01-19.40.56] v1.2.0 ENTER realm=1 level=2 gens=8 pickups=14 runeIdx=3 runes=0/13 seals=8/8
+﻿[2027.01.01-19.40.56] v1.2.0 Mountain Kingdom L1 v0.7.3 linear ascent snow/rock/pine/ice, 6 spawners weakened rule, Frost Giant foreshadow, exit to hub
+﻿[2027.01.01-19.40.56] v1.2.0 Mountain Kingdom L2 v0.8.1 storm summit avalanche chutes/icefall arches/icicles/cairns, 8 spawners weakened rule, Frost Giant foreshadow, exit to hub
+﻿[2027.01.01-19.40.56] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.40.56] v1.2.0 MOUNTAIN KINGDOM 2 - Climb the storm summit, attack the 8 spawners (no keys needed)
+﻿[2027.01.01-19.40.56] v1.2.0 MOUNTAIN2 ENTER realm=1 level=2 gens=8
+﻿[2027.01.01-19.40.56] v1.2.0 MOUNTAIN2 PASSABLE SWEEP blocked=1 hits=1
+﻿[2027.01.01-19.40.56] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.40.56] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.40.56] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-31-mountain2.png
+﻿[2027.01.01-19.40.57] v1.2.0 MOUNTAIN2 SPAWNER ALIVE SHOT gen0 hp=104 kind=2
+﻿[2027.01.01-19.40.57] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-32-mountain2-spawner.png
+﻿[2027.01.01-19.40.58] v1.2.0 Spawner 0 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.58] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.58] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner 0 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.40.59] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner destroyed - 7 left
+﻿[2027.01.01-19.40.59] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=59 removed=0
+﻿[2027.01.01-19.40.59] v1.2.0 LEVEL UP - 46
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner 1 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner 7 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.40.59] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.40.59] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner 1 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner 7 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.00] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner destroyed - 6 left
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.41.00] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=60 removed=0
+﻿[2027.01.01-19.41.00] v1.2.0 LEVEL UP - 47
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner 2 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.00] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.00] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.01] v1.2.0 Spawner 2 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.01] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.01] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.01] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.41.01] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=61 removed=0
+﻿[2027.01.01-19.41.01] v1.2.0 LEVEL UP - 48
+﻿[2027.01.01-19.41.01] v1.2.0 Spawner 3 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.01] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.01] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner 3 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.02] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.41.02] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=62 removed=0
+﻿[2027.01.01-19.41.02] v1.2.0 LEVEL UP - 49
+﻿[2027.01.01-19.41.02] v1.2.0 CORPSE RAGDOLL parts=23 corpses=5 total=63 removed=0
+﻿[2027.01.01-19.41.02] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=64 removed=0
+﻿[2027.01.01-19.41.02] v1.2.0 LEVEL UP - 50
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner 4 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner 5 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.02] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.02] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.03] v1.2.0 CORPSE RAGDOLL parts=23 corpses=7 total=65 removed=0
+﻿[2027.01.01-19.41.03] v1.2.0 CORPSE RAGDOLL parts=23 corpses=8 total=66 removed=0
+﻿[2027.01.01-19.41.03] v1.2.0 CORPSE RAGDOLL parts=17 corpses=9 total=67 removed=0
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner 4 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner 5 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.03] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner 6 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.03] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.03] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.04] v1.2.0 CORPSE RAGDOLL parts=17 corpses=10 total=68 removed=0
+﻿[2027.01.01-19.41.04] v1.2.0 COMBO x10  +50 gold
+﻿[2027.01.01-19.41.04] v1.2.0 LEVEL UP - 51
+﻿[2027.01.01-19.41.04] v1.2.0 Spawner 6 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.04] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.04] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.04] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.41.04] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.41.04] v1.2.0 MOUNTAIN2 SPAWNERS DESTROYED attacks=108 keys=0
+﻿[2027.01.01-19.41.04] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.41.04] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.41.04] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.41.04] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.41.04] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.41.04] v1.2.0 LEVEL COMPLETE - Mountain pad 2 cleared, the Frost Giant stirs above
+﻿[2027.01.01-19.41.04] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.41.04] v1.2.0 RETURN HUB complete=1 realm=1 level=2 forsakenDone=1 forsaken2Done=1 mountainDone=1 mountain2Done=1 castleDone=1 castle2Done=0 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.41.10] v1.2.0 MOUNTAIN2 PASSABLE complete=1 inHub=1 keys=0 mountain2Complete=1
+﻿[2027.01.01-19.41.10] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-33-mountain2-exit.png
+﻿[2027.01.01-19.41.12] v1.2.0 SEED realm=2 level=2 seed=1202 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.41.12] v1.2.0 ROUTE SCALE realm=2 level=2 length=106915 units (1069 m) walkAt800=134 sec (2.2 min) combatTraversalEst=8.9 min
+﻿[2027.01.01-19.41.12] v1.2.0 HIDDEN BRANCH realm=2 level=2 end=X=8438.562 Y=-9721.390 Z=981.784
+﻿[2027.01.01-19.41.12] v1.2.0 ROUTE v1.2.0 Castle2 tightening ring nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=10350.000 Z=208.000 end=X=14850.000 Y=-7200.000 Z=2340.000
+﻿[2027.01.01-19.41.13] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.41.13] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.41.13] v1.2.0 STORY The Armored Warlord asked for endless war. His banners never come down.
+﻿[2027.01.01-19.41.13] v1.2.0 ENTER realm=2 level=2 gens=8 pickups=14 runeIdx=5 runes=0/13 seals=8/8
+﻿[2027.01.01-19.41.13] v1.2.0 Castle Stronghold L1 v0.7.4 fortress carpet/towers/portcullis/banners/racks, 6 spawners weakened rule, Armored Warlord foreshadow, exit to hub
+﻿[2027.01.01-19.41.13] v1.2.0 Castle Stronghold L2 v0.8.2 inner keep armor sentinels/chandeliers/war banners/gate arches, 8 spawners weakened rule, Armored Warlord foreshadow, exit to hub
+﻿[2027.01.01-19.41.13] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.41.13] v1.2.0 CASTLE STRONGHOLD 2 - Breach the inner keep, attack the 8 spawners (no keys needed)
+﻿[2027.01.01-19.41.13] v1.2.0 CASTLE2 ENTER realm=2 level=2 gens=8
+﻿[2027.01.01-19.41.13] v1.2.0 CASTLE2 PASSABLE SWEEP blocked=0 hits=0
+﻿[2027.01.01-19.41.13] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.41.13] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.41.13] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-34-castle2.png
+﻿[2027.01.01-19.41.14] v1.2.0 CASTLE2 SPAWNER ALIVE SHOT gen1 hp=104 kind=0
+﻿[2027.01.01-19.41.14] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-35-castle2-spawner.png
+﻿[2027.01.01-19.41.15] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=69 removed=0
+﻿[2027.01.01-19.41.15] v1.2.0 LEVEL UP - 52
+﻿[2027.01.01-19.41.15] v1.2.0 Spawner 0 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.15] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.15] v1.2.0 Spawner 6 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.15] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.15] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.16] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=70 removed=0
+﻿[2027.01.01-19.41.16] v1.2.0 LEVEL UP - 53
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner 0 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner 6 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.16] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner destroyed - 7 left
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner destroyed - 6 left
+﻿[2027.01.01-19.41.16] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=71 removed=0
+﻿[2027.01.01-19.41.16] v1.2.0 LEVEL UP - 54
+﻿[2027.01.01-19.41.16] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=72 removed=0
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner 1 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.16] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.16] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.17] v1.2.0 Spawner 1 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.17] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.17] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.17] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.41.17] v1.2.0 Spawner 2 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.17] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.17] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.18] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=73 removed=0
+﻿[2027.01.01-19.41.18] v1.2.0 LEVEL UP - 55
+﻿[2027.01.01-19.41.18] v1.2.0 Spawner 2 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.18] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.18] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.18] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.41.18] v1.2.0 Spawner 3 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.18] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.18] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.19] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=74 removed=0
+﻿[2027.01.01-19.41.19] v1.2.0 LEVEL UP - 56
+﻿[2027.01.01-19.41.19] v1.2.0 Spawner 3 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.19] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.19] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.19] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.41.19] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=75 removed=0
+﻿[2027.01.01-19.41.19] v1.2.0 CORPSE RAGDOLL parts=17 corpses=8 total=76 removed=0
+﻿[2027.01.01-19.41.19] v1.2.0 Spawner 4 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.19] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.19] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.20] v1.2.0 Spawner 4 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.20] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.20] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.20] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.41.20] v1.2.0 CORPSE RAGDOLL parts=17 corpses=9 total=77 removed=0
+﻿[2027.01.01-19.41.20] v1.2.0 LEVEL UP - 57
+﻿[2027.01.01-19.41.20] v1.2.0 Spawner 5 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.20] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.20] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.21] v1.2.0 Spawner 5 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.21] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.21] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.21] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.41.21] v1.2.0 CORPSE RAGDOLL parts=23 corpses=10 total=78 removed=0
+﻿[2027.01.01-19.41.21] v1.2.0 COMBO x10  +50 gold
+﻿[2027.01.01-19.41.21] v1.2.0 LEVEL UP - 58
+﻿[2027.01.01-19.41.21] v1.2.0 Spawner 7 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.21] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.21] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.22] v1.2.0 Spawner 7 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.22] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.22] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.22] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.41.22] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.41.22] v1.2.0 CASTLE2 SPAWNERS DESTROYED attacks=122 keys=0
+﻿[2027.01.01-19.41.22] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.41.22] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.41.22] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.41.22] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.41.22] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.41.22] v1.2.0 LEVEL COMPLETE - Castle pad 2 cleared, the Armored Warlord stirs within
+﻿[2027.01.01-19.41.22] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.41.22] v1.2.0 RETURN HUB complete=1 realm=2 level=2 forsakenDone=1 forsaken2Done=1 mountainDone=1 mountain2Done=1 castleDone=1 castle2Done=1 skyDone=1 sky2Done=0 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.41.27] v1.2.0 CASTLE2 PASSABLE complete=1 inHub=1 keys=0 castle2Complete=1
+﻿[2027.01.01-19.41.27] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-36-castle2-exit.png
+﻿[2027.01.01-19.41.29] v1.2.0 SEED realm=3 level=2 seed=1302 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.41.29] v1.2.0 ROUTE SCALE realm=3 level=2 length=108137 units (1081 m) walkAt800=135 sec (2.3 min) combatTraversalEst=9.0 min
+﻿[2027.01.01-19.41.29] v1.2.0 HIDDEN BRANCH realm=3 level=2 end=X=14900.000 Y=4204.025 Z=1898.325
+﻿[2027.01.01-19.41.29] v1.2.0 ROUTE v1.2.0 Sky2 storm-crown sky loop nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-15300.000 Y=0.000 Z=1690.000 end=X=14850.000 Y=8550.000 Z=3250.000
+﻿[2027.01.01-19.41.29] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.41.29] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.41.29] v1.2.0 STORY The Vermilion-Eyes Obsidian Dragon asked for a sky no rival could claim.
+﻿[2027.01.01-19.41.29] v1.2.0 ENTER realm=3 level=2 gens=8 pickups=14 runeIdx=7 runes=0/13 seals=8/8
+﻿[2027.01.01-19.41.30] v1.2.0 Sky Dominion L1 v0.7.5 sky isles cloud sea/crystals/chains, 6 spawners weakened rule, dragon foreshadow, exit to hub
+﻿[2027.01.01-19.41.30] v1.2.0 Sky Dominion L2 v0.8.3 storm crown dragon eggs/sky sails/lightning rods/arches, 8 spawners weakened rule, Obsidian Dragon foreshadow, exit to hub
+﻿[2027.01.01-19.41.30] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.41.30] v1.2.0 SKY DOMINION 2 - Ride the storm crown, attack the 8 spawners (no keys needed)
+﻿[2027.01.01-19.41.30] v1.2.0 SKY2 ENTER realm=3 level=2 gens=8
+﻿[2027.01.01-19.41.30] v1.2.0 SKY2 PASSABLE SWEEP blocked=1 hits=1
+﻿[2027.01.01-19.41.30] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.41.30] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.41.30] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-37-sky2.png
+﻿[2027.01.01-19.41.31] v1.2.0 SKY2 SPAWNER ALIVE SHOT gen1 hp=104 kind=6
+﻿[2027.01.01-19.41.31] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-38-sky2-spawner.png
+﻿[2027.01.01-19.41.32] v1.2.0 Spawner 0 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.32] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.32] v1.2.0 CORPSE RAGDOLL parts=17 corpses=1 total=79 removed=0
+﻿[2027.01.01-19.41.32] v1.2.0 LEVEL UP - 59
+﻿[2027.01.01-19.41.32] v1.2.0 Spawner 0 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.32] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.32] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.32] v1.2.0 Spawner destroyed - 7 left
+﻿[2027.01.01-19.41.33] v1.2.0 Spawner 1 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.33] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.33] v1.2.0 Hero hit HP 710
+﻿[2027.01.01-19.41.33] v1.2.0 CORPSE RAGDOLL parts=17 corpses=2 total=80 removed=0
+﻿[2027.01.01-19.41.33] v1.2.0 LEVEL UP - 60
+﻿[2027.01.01-19.41.33] v1.2.0 Spawner 1 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.33] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.33] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.33] v1.2.0 Spawner destroyed - 6 left
+﻿[2027.01.01-19.41.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=81 removed=0
+﻿[2027.01.01-19.41.34] v1.2.0 LEVEL UP - 61
+﻿[2027.01.01-19.41.34] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=82 removed=0
+﻿[2027.01.01-19.41.34] v1.2.0 Spawner 2 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.34] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.34] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.34] v1.2.0 Spawner 2 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.34] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.34] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.34] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner 3 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner 4 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.35] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner 3 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner 4 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.35] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.35] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.41.36] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=83 removed=0
+﻿[2027.01.01-19.41.36] v1.2.0 LEVEL UP - 62
+﻿[2027.01.01-19.41.36] v1.2.0 Spawner 5 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.36] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.36] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.36] v1.2.0 CORPSE RAGDOLL parts=17 corpses=6 total=84 removed=0
+﻿[2027.01.01-19.41.36] v1.2.0 LEVEL UP - 63
+﻿[2027.01.01-19.41.36] v1.2.0 Spawner 5 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.36] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.36] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.36] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.41.37] v1.2.0 Spawner 6 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.37] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.37] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.37] v1.2.0 Spawner 6 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.37] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.37] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.37] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.41.38] v1.2.0 CORPSE RAGDOLL parts=23 corpses=7 total=85 removed=0
+﻿[2027.01.01-19.41.38] v1.2.0 LEVEL UP - 64
+﻿[2027.01.01-19.41.38] v1.2.0 CORPSE RAGDOLL parts=23 corpses=8 total=86 removed=0
+﻿[2027.01.01-19.41.38] v1.2.0 Spawner 7 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.38] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.38] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.38] v1.2.0 CORPSE RAGDOLL parts=17 corpses=9 total=87 removed=0
+﻿[2027.01.01-19.41.38] v1.2.0 Spawner 7 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.38] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.38] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.38] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.41.38] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.41.38] v1.2.0 SKY2 SPAWNERS DESTROYED attacks=136 keys=0
+﻿[2027.01.01-19.41.39] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.41.39] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.41.39] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.41.39] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.41.39] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.41.39] v1.2.0 LEVEL COMPLETE - Sky pad 2 cleared, the Obsidian Dragon stirs above
+﻿[2027.01.01-19.41.39] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.41.39] v1.2.0 RETURN HUB complete=1 realm=3 level=2 forsakenDone=1 forsaken2Done=1 mountainDone=1 mountain2Done=1 castleDone=1 castle2Done=1 skyDone=1 sky2Done=1 forestDone=1 forest2Done=0 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.41.44] v1.2.0 SKY2 PASSABLE complete=1 inHub=1 keys=0 sky2Complete=1
+﻿[2027.01.01-19.41.44] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-39-sky2-exit.png
+﻿[2027.01.01-19.41.45] v1.2.0 SEED realm=4 level=2 seed=1402 mode=FIXED-LOCKED diabloBeaten=0
+﻿[2027.01.01-19.41.45] v1.2.0 ROUTE SCALE realm=4 level=2 length=97114 units (971 m) walkAt800=121 sec (2.0 min) combatTraversalEst=8.1 min
+﻿[2027.01.01-19.41.46] v1.2.0 HIDDEN BRANCH realm=4 level=2 end=X=7353.137 Y=2000.123 Z=578.866
+﻿[2027.01.01-19.41.46] v1.2.0 ROUTE v1.2.0 Forest2 heartwood root twist nodes=11 arenas=1 minibossNode=6 shortcuts=2 hidden=1 start=X=-14850.000 Y=-10350.000 Z=156.000 end=X=14850.000 Y=8550.000 Z=1352.000
+﻿[2027.01.01-19.41.46] v1.2.0 Level1 dressing v0.5.7 edges dense centre runner/rune circles flat passable
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_Sarcophagus slots=7
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_DeadTree slots=5
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_Banner slots=5
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Cross slots=5
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_Tombstone_Pointed slots=6
+﻿[2027.01.01-19.41.46] v1.2.0 ENV MULTI SM_FR_Forsaken_BoneThroneDais slots=9
+﻿[2027.01.01-19.41.46] v1.2.0 STORY The Violet-Heart Blackwood Oak asked for a forest that would never be cut.
+﻿[2027.01.01-19.41.46] v1.2.0 ENTER realm=4 level=2 gens=8 pickups=14 runeIdx=9 runes=0/13 seals=8/8
+﻿[2027.01.01-19.41.46] v1.2.0 Forest Realm L1 v0.7.6 blackwood trees/root arches/violet mushrooms/fireflies, 6 spawners weakened rule, Oak foreshadow, exit to hub
+﻿[2027.01.01-19.41.46] v1.2.0 Forest Realm L2 v0.8.4 heartwood deep heart-crystals/totems/mushroom rings/thorn arches, 8 spawners weakened rule, Oak foreshadow, exit to hub
+﻿[2027.01.01-19.41.46] v1.2.0 Level1 v0.7.2 12 spawner kinds procedural, density pass. Level1 built v0.5.7 dressing/enemies/spawners. Level1 built v0.3.9 BIG 7800x6400 center lane clear, 3 spawners attackable no key gate, pickups
+﻿[2027.01.01-19.41.46] v1.2.0 FOREST REALM 2 - Enter the heartwood deep, attack the 8 spawners (no keys needed)
+﻿[2027.01.01-19.41.46] v1.2.0 FOREST2 ENTER realm=4 level=2 gens=8
+﻿[2027.01.01-19.41.47] v1.2.0 FOREST2 PASSABLE SWEEP blocked=1 hits=5
+﻿[2027.01.01-19.41.47] v1.2.0 Green Jester needs health
+﻿[2027.01.01-19.41.47] v1.2.0 ANNOUNCER PLAY Green Jester needs health
+﻿[2027.01.01-19.41.47] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-40-forest2.png
+﻿[2027.01.01-19.41.48] v1.2.0 FOREST2 SPAWNER ALIVE SHOT gen2 hp=104 kind=2
+﻿[2027.01.01-19.41.48] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-41-forest2-spawner.png
+﻿[2027.01.01-19.41.49] v1.2.0 CORPSE RAGDOLL parts=23 corpses=1 total=88 removed=0
+﻿[2027.01.01-19.41.49] v1.2.0 LEVEL UP - 65
+﻿[2027.01.01-19.41.49] v1.2.0 Spawner 0 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.49] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.49] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.49] v1.2.0 Spawner 0 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.49] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.49] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.49] v1.2.0 Spawner destroyed - 7 left
+﻿[2027.01.01-19.41.50] v1.2.0 Spawner 1 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.50] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.50] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.50] v1.2.0 Spawner 1 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.50] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.50] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.50] v1.2.0 Spawner destroyed - 6 left
+﻿[2027.01.01-19.41.51] v1.2.0 CORPSE RAGDOLL parts=23 corpses=2 total=89 removed=0
+﻿[2027.01.01-19.41.51] v1.2.0 LEVEL UP - 66
+﻿[2027.01.01-19.41.51] v1.2.0 Spawner 2 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.51] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.51] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.51] v1.2.0 Spawner 2 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.51] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.51] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.51] v1.2.0 Spawner destroyed - 5 left
+﻿[2027.01.01-19.41.51] v1.2.0 Hero hit HP 780
+﻿[2027.01.01-19.41.52] v1.2.0 Spawner 3 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.52] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.52] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.52] v1.2.0 Spawner 3 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.52] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.52] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.52] v1.2.0 Spawner destroyed - 4 left
+﻿[2027.01.01-19.41.53] v1.2.0 CORPSE RAGDOLL parts=17 corpses=3 total=90 removed=0
+﻿[2027.01.01-19.41.53] v1.2.0 LEVEL UP - 67
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner 4 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner 5 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.53] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.53] v1.2.0 CORPSE RAGDOLL parts=17 corpses=4 total=91 removed=0
+﻿[2027.01.01-19.41.53] v1.2.0 LEVEL UP - 68
+﻿[2027.01.01-19.41.53] v1.2.0 CORPSE RAGDOLL parts=17 corpses=5 total=92 removed=0
+﻿[2027.01.01-19.41.53] v1.2.0 CORPSE RAGDOLL parts=23 corpses=6 total=93 removed=0
+﻿[2027.01.01-19.41.53] v1.2.0 CORPSE RAGDOLL parts=17 corpses=7 total=94 removed=0
+﻿[2027.01.01-19.41.53] v1.2.0 LEVEL UP - 69
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner 4 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner 5 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.53] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner destroyed - 3 left
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.53] v1.2.0 Spawner destroyed - 2 left
+﻿[2027.01.01-19.41.54] v1.2.0 CORPSE RAGDOLL parts=17 corpses=8 total=95 removed=0
+﻿[2027.01.01-19.41.54] v1.2.0 LEVEL UP - 70
+﻿[2027.01.01-19.41.54] v1.2.0 Spawner 6 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.54] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.54] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.54] v1.2.0 Spawner 6 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.54] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.54] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.54] v1.2.0 Spawner destroyed - 1 left
+﻿[2027.01.01-19.41.55] v1.2.0 Spawner 7 hit dmg=74 hp=30/104
+﻿[2027.01.01-19.41.55] v1.2.0 Spawner HP 30 - keep attacking
+﻿[2027.01.01-19.41.55] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.55] v1.2.0 Spawner 7 hit dmg=74 hp=0/104
+﻿[2027.01.01-19.41.55] v1.2.0 Attack melee class=0 hit=1
+﻿[2027.01.01-19.41.55] v1.2.0 Spawner destroyed
+﻿[2027.01.01-19.41.55] v1.2.0 Spawner destroyed - 0 left
+﻿[2027.01.01-19.41.55] v1.2.0 All spawners destroyed - exit pad open
+﻿[2027.01.01-19.41.55] v1.2.0 FOREST2 SPAWNERS DESTROYED attacks=150 keys=0
+﻿[2027.01.01-19.41.56] v1.2.0 HUB EPIC v1.2.0 dome+spire, 14 floating islands+waterfalls, south lava field (concept 9/10)
+﻿[2027.01.01-19.41.56] v1.2.0 HUB SCALE v1.2.0 mega colonnade r=5300/3900 h=2600 + broken sky ring r=5800 z=3400
+﻿[2027.01.01-19.41.56] v1.2.0 Hub v0.7.2 promenade ring, grand colonnade, buttresses, 8 realm statues, candle ring, tile grid
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_SealPlatform_Center slots=13
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forsaken slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forsaken slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Mountain slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Mountain slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Castle slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Castle slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Sky slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Sky slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Forest slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Forest slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Desert slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Desert slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Ice slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Ice slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_LevelPad_Dream slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Hub_BossArch_Dream slots=6
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Ares slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 ENV MULTI SM_FR_Finale_Gate_Diablo slots=4
+﻿[2027.01.01-19.41.56] v1.2.0 Hub built v0.5.9 single-instance guard twin-stick retest spawner-alive shot ghoul/tree/floor tone. Hub built v0.5.8 moss/runner tone fix ghoul scale. Hub built v0.5.7 Level1 dressing density edges, 4 enemy silhouettes, spawner readability, centre floor detail passable. Hub built v0.5.5 floor tiles mid-size. Hub built v0.5.4 floor tile repeat inverted big tiles. Hub built v0.5.3 distinct hero silhouettes/props per class, Level1 checker-green floor fix larger tiles dimmer soul-fire. Hub built v0.5.2 exposure dialed back half (bias0.55 sun1.95 sky0.38 sat1.12), sign titles unclipped pitch45 west of taller board. Hub built v0.5.1 exposure fix sign lights bright text taller price boards class stats/colors. Hub built v0.5.0 store logic wired gold heal/potion/upgrade/weapon/change-character F interact, brighter signs+prices, edge declutter. Hub built v0.4.9 simplified beam material no fresnel, signs shifted nave-ward. Hub built v0.4.8 sign/rune text pitch+ facing camera, beam emissive*opacity. Hub built v0.4.7 upright store signs yaw180 + HUD proximity prompt, translucent additive beams, rune numbers 118, south gate pylons/rings/chains, banners/awnings dressing. Hub built v0.4.6 labels yaw-90 readable top-down. Hub built v0.4.5 root-origin fix env/text/spawners at true positions, slim cylinder beams. Hub built v0.4.4 rib stubs no spine/disc shadow, store floor+sign labels, cone beams no lollipop, hero 1.3x camera 3050. Hub built v0.4.3 space sky no atmosphere, portal sheets removed, beams slim/dim, camera 3800/-52. Hub built v0.4.2 FLOATING CHURCH center oval X inlay, church store gold/potions/upgrades/weapons/change-character, SEVEN bridges to realm circles with teleporter pads, Dream sealed, SOUTH Ares-Diablo track with 13-rune circle
+﻿[2027.01.01-19.41.56] v1.2.0 Hub built v0.4.0 FLOATING CHURCH center oval 5400x3500, SEVEN bridges to realm circles, Dream bridge sealed, gated portals (Forsaken open), 13-rune circle at Ares altar, space-time backdrop
+﻿[2027.01.01-19.41.56] v1.2.0 LEVEL COMPLETE - Forest pad 2 cleared, the Blackwood Oak wakes below
+﻿[2027.01.01-19.41.56] v1.2.0 STORY Seal shard recovered: 8 of 8. Runes 0 of 13. The Ares gate stays shut.
+﻿[2027.01.01-19.41.56] v1.2.0 RETURN HUB complete=1 realm=4 level=2 forsakenDone=1 forsaken2Done=1 mountainDone=1 mountain2Done=1 castleDone=1 castle2Done=1 skyDone=1 sky2Done=1 forestDone=1 forest2Done=1 desertDone=1 iceDone=1 dreamDone=1
+﻿[2027.01.01-19.42.01] v1.2.0 FOREST2 PASSABLE complete=1 inHub=1 keys=0 forest2Complete=1
+﻿[2027.01.01-19.42.01] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-42-forest2-exit.png
+﻿[2027.01.01-19.42.02] v1.2.0 Green hero DOWNED - respawn in 3
+﻿[2027.01.01-19.42.02] v1.2.0 Hero died deaths=1
+﻿[2027.01.01-19.42.02] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-05-death.png
+﻿[2027.01.01-19.42.04] v1.2.0 Green hero respawned - deaths 1
+﻿[2027.01.01-19.42.04] v1.2.0 Hero respawned
+﻿[2027.01.01-19.42.05] v1.2.0 TEST DONE hub=1 enemies=0 gens=0 hp=830 deaths=1 dead=0 complete=1 forsaken2Complete=1 mountainComplete=1 mountain2Complete=1 castleComplete=1 castle2Complete=1 skyComplete=1 sky2Complete=1 forestComplete=1 forest2Complete=1 desertComplete=1 iceComplete=1 dreamComplete=1
+﻿[2027.01.01-19.42.05] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-06-final.png
+﻿[2027.01.01-19.42.06] v1.2.0 SAVE APPLY runes=0/13 seals=8/8 gold=11050
+﻿[2027.01.01-19.42.06] v1.2.0 V120 SAVE ROUNDTRIP PASS gold=11050 runes=0/13 seals=8/8 comboBest=11
+﻿[2027.01.01-19.42.06] v1.2.0 V120 SYSTEMS intro=1 story=1 pause=1 block=1 strong=1 combo=1 secretDoor=1 save=1 ragdoll=1 corpsesNeverRemoved=1 corpsesTotal=95 finaleRunes=0/13
+﻿[2027.01.01-19.42.06] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-43-v120-final.png
+﻿[2027.01.01-19.42.07] v1.2.0 FLOW 5/5 ENDING CREDITS
+﻿[2027.01.01-19.42.07] v1.2.0 Screenshot ../../../ForbiddenRealms/Saved/Screenshots/fr-44-ending-credits.png

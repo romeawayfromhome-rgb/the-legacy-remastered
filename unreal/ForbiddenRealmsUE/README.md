@@ -11,7 +11,11 @@ v0.3.2: fixed spring-arm camera (pawn-control rotation flattened it), death mech
 (mottled stone, flagstone seams, moss, cracks, rubble). Still primitive meshes —
 not PS5/Elden Ring bar yet; shared-skeleton skinned meshes are the next step
 (see ../../shared-skeleton-spec.md). 9/10 gate applies.
-v0.3.3 (local prep, NOT compiled/packaged yet): darker Elden-style stone palette,
+v0.3.3 (VERIFIED on Randy Dec 27 2026: BUILD_EXIT=0, PACKAGE_EXIT=0 -NoUBA,
+-FRTest screenshots fr-01..06 + log in ../screenshots/, TEST DONE deaths=1;
+zone-tinted palette build, hero FBX synced to FBXHeroes/ but NOT imported -
+4.5/10 balloon meshes, no anim clips, import would regress to T-pose; see
+../V033-IMPORT-PLAN.md. Clifford scores: hub 4/10, level 3-4/10, below gate): darker Elden-style stone palette,
 zone color differentiation (hub lanes realm-tinted, finale blood-dark, Forsaken
 Level 1 spawn warm-ash / mid green-grey / exit deep-green with gold thresholds),
 per-surface PBR material kinds (Stone/Metal/Cloth/Bone/Wood/Flesh/Glow) plumbed
